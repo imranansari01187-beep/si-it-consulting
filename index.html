@@ -42,16 +42,16 @@
         extend: {
           colors: {
             corp: {
-              navy: '#10205A',
-              deep: '#070E2E',
+              navy: '#0F2156',
+              deep: '#07102E',
               teal: '#0078A8',
-              tealDark: '#005B82',
+              tealLight: '#0EA5E9',
               plum: '#86126E',
               plumHover: '#6B0C57',
               copper: '#C76926',
               copperHover: '#AD571B',
-              ice: '#EEF2F6',
-              slateText: '#475569'
+              gold: '#D99B26',
+              ice: '#EEF3F8'
             }
           },
           fontFamily: {
@@ -72,7 +72,39 @@
       color: #1E293B;
     }
 
-    /* Cosmic Starry Executive Footer Background */
+    /* Inspiring Dawn Horizon Hero Canvas (Airy Executive White + Subtle Rising Light) */
+    .hero-atmosphere {
+      background:
+        radial-gradient(ellipse 65% 55% at 88% 12%, rgba(0, 120, 168, 0.11), transparent 65%),
+        radial-gradient(ellipse 45% 45% at 72% 45%, rgba(217, 155, 38, 0.08), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 8% 85%, rgba(15, 33, 86, 0.05), transparent 60%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8FAFD 100%);
+    }
+
+    /* Executive Skyline & Global Vision Visual Panel */
+    .vision-panel {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(217, 155, 38, 0.30), transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(0, 120, 168, 0.38), transparent 55%),
+        linear-gradient(160deg, #071235 0%, #0F2156 54%, #091840 100%);
+    }
+
+    /* Executive Teal Quote Banner with Rising Light Rays */
+    .teal-banner {
+      background:
+        radial-gradient(ellipse 70% 110% at 50% 0%, rgba(56, 189, 248, 0.25), transparent 70%),
+        linear-gradient(100deg, #005E86 0%, #0078A8 50%, #00577D 100%);
+    }
+
+    /* Motivational Ambition Banner (Architectural Ascending Light) */
+    .ambition-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(217, 155, 38, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(0, 120, 168, 0.28), transparent 50%),
+        linear-gradient(135deg, #07102E 0%, #0F2156 60%, #142B6E 100%);
+    }
+
+    /* Cosmic Starry Executive Footer */
     .starry-footer {
       background-color: #050922;
       background-image:
@@ -85,49 +117,67 @@
         radial-gradient(2px 2px at 78% 16%, rgba(255,255,255,0.6), transparent),
         radial-gradient(1px 1px at 89% 46%, rgba(196,181,253,0.55), transparent),
         radial-gradient(1.5px 1.5px at 93% 82%, rgba(255,255,255,0.65), transparent),
-        radial-gradient(1px 1px at 14% 88%, rgba(255,255,255,0.45), transparent),
-        radial-gradient(1.5px 1.5px at 51% 42%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(circle at 20% 50%, rgba(49, 46, 129, 0.35), transparent 55%),
-        radial-gradient(circle at 80% 30%, rgba(14, 116, 144, 0.25), transparent 50%),
+        radial-gradient(circle at 20% 50%, rgba(49, 46, 129, 0.30), transparent 55%),
+        radial-gradient(circle at 80% 30%, rgba(14, 116, 144, 0.24), transparent 50%),
         linear-gradient(180deg, #060B28 0%, #030617 100%);
     }
 
-    /* Subtle Hero Architectural Card Pattern */
-    .corridor-visual {
-      background:
-        radial-gradient(circle at 80% 20%, rgba(0, 120, 168, 0.45), transparent 55%),
-        radial-gradient(circle at 15% 85%, rgba(134, 18, 110, 0.35), transparent 55%),
-        linear-gradient(155deg, #0B1742 0%, #10205A 52%, #07102E 100%);
-    }
-
-    /* Executive Teal Quote Banner */
-    .teal-banner {
-      background: linear-gradient(95deg, #006B96 0%, #007EB0 50%, #00648E 100%);
-    }
-
-    /* Smooth Card Hover */
+    /* Smooth Card Lift */
     .corp-card {
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .corp-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 20px 35px -15px rgba(16, 32, 90, 0.14);
+      box-shadow: 0 22px 38px -16px rgba(15, 33, 86, 0.16);
     }
   </style>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-corp-plum selection:text-white">
 
-  <!-- CLEAN EXECUTIVE HEADER (White Enterprise Nav) -->
+  <!-- TOP EXECUTIVE TRUST STRIP -->
+  <div class="bg-corp-deep text-slate-300 text-[11px] py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="tracking-wide"><strong class="text-white">24–48 Hr Shortlist SLA</strong> &bull; Enterprise IT, Core Engineering &amp; India Corporate Staffing</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 text-slate-400 font-medium">
+        <span>USA (C2C / W2 / MSP)</span>
+        <span>&bull;</span>
+        <span>Dubai / UAE</span>
+        <span>&bull;</span>
+        <span>Pan-India Desk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLEAN EXECUTIVE HEADER WITH UNIQUE SI ARCHITECTURAL CREST -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Brand Wordmark (Two-Tone Navy + Copper like Fortune Enterprise Firms) -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="relative w-11 h-11 flex items-center justify-center">
-          <svg viewBox="0 0 48 48" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="48" height="48" rx="10" fill="#10205A"/>
-            <path d="M8 31C16 20 28 15 41 13C32 19 23 24 15 35L8 31Z" fill="#0095CE" opacity="0.9"/>
-            <path d="M13 35C21 26 30 22 40 20C33 25 26 29 19 37L13 35Z" fill="#C76926"/>
-            <text x="11" y="24" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" letter-spacing="0.5">SI</text>
+      <!-- 100% Original Brand Signature: SI Hexagonal Summit Crest -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="relative w-12 h-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <svg viewBox="0 0 56 56" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SI IT Consulting Signature Crest">
+            <defs>
+              <linearGradient id="crestBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0F2156"/>
+                <stop offset="100%" stop-color="#07102E"/>
+              </linearGradient>
+              <linearGradient id="crestAccent" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0078A8"/>
+                <stop offset="100%" stop-color="#D99B26"/>
+              </linearGradient>
+            </defs>
+            <!-- Precision Hexagonal Shield -->
+            <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="url(#crestBg)" stroke="url(#crestAccent)" stroke-width="2.2"/>
+            <!-- Subtle Inner Architectural Frame -->
+            <polygon points="28,7 46,17.5 46,38.5 28,49 10,38.5 10,17.5" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+            <!-- Ascending Precision Pillars at Base (Growth & 3 Markets) -->
+            <rect x="17" y="38" width="5" height="4" rx="1" fill="#0EA5E9"/>
+            <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#D99B26"/>
+            <rect x="34" y="33" width="5" height="9" rx="1" fill="#10B981"/>
+            <!-- Bold Custom SI Monogram -->
+            <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17" letter-spacing="1.2">SI</text>
           </svg>
         </div>
         <div class="leading-tight">
@@ -135,18 +185,18 @@
             <span class="text-corp-navy">SI IT</span>
             <span class="text-corp-copper font-semibold ml-1">CONSULTING</span>
           </div>
-          <div class="text-[10px] font-semibold tracking-[0.2em] uppercase text-slate-500">Global Staffing &amp; Talent Solutions</div>
+          <div class="text-[10px] font-semibold tracking-[0.22em] uppercase text-slate-500">Global Staffing &amp; Talent Solutions</div>
         </div>
       </a>
 
       <!-- Uppercase Enterprise Navigation -->
       <nav class="hidden lg:flex items-center gap-8 text-[12px] font-bold tracking-[0.12em] uppercase text-slate-800">
-        <a href="#about" class="hover:text-corp-teal transition flex items-center gap-1">Company <span class="text-[9px] text-slate-400">&#9662;</span></a>
-        <a href="#divisions" class="hover:text-corp-teal transition flex items-center gap-1">Tech &amp; Divisions <span class="text-[9px] text-slate-400">&#9662;</span></a>
+        <a href="#about" class="hover:text-corp-teal transition">Company</a>
+        <a href="#divisions" class="hover:text-corp-teal transition">3 Divisions</a>
+        <a href="#vision" class="hover:text-corp-teal transition">Our Vision</a>
         <a href="#standards" class="hover:text-corp-teal transition">Standards</a>
         <a href="#mandates" class="hover:text-corp-teal transition">Mandates</a>
         <a href="#leadership" class="hover:text-corp-teal transition">Leadership</a>
-        <a href="#hire" class="hover:text-corp-teal transition">Connections</a>
       </nav>
 
       <!-- Right Actions -->
@@ -157,7 +207,7 @@
         <a href="#hire" class="inline-flex items-center px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-corp-plum hover:bg-corp-plumHover rounded-md shadow-sm transition">
           Work With Us
         </a>
-        <!-- Mobile Menu Button -->
+        <!-- Mobile Menu Toggle -->
         <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-md text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -167,81 +217,118 @@
     <!-- Mobile Dropdown -->
     <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3 text-xs font-bold uppercase tracking-widest text-slate-700">
       <a href="#about" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Company</a>
-      <a href="#divisions" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Tech &amp; Divisions</a>
-      <a href="#standards" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Standards &amp; Practices</a>
+      <a href="#divisions" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">3 Divisions</a>
+      <a href="#vision" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Our Vision</a>
+      <a href="#standards" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Standards</a>
       <a href="#mandates" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Active Mandates</a>
       <a href="#leadership" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Leadership</a>
       <a href="#hire" onclick="this.parentElement.classList.add('hidden')" class="block py-1 text-corp-plum">Work With Us</a>
     </div>
   </header>
 
-  <!-- EDITORIAL HERO SECTION (Inspired by Clean White Enterprise Architecture + Soaring Constellation Motif) -->
-  <section id="about" class="relative bg-white overflow-hidden pt-10 pb-20 lg:pt-14 lg:pb-24">
-    <!-- Signature Sweeping Constellation Wing Graphic (Original Vector Art in Deep Navy & Starry Dots) -->
-    <div class="pointer-events-none select-none hidden md:block absolute top-0 right-0 w-[68%] lg:w-[62%] max-w-4xl opacity-95" aria-hidden="true">
-      <svg viewBox="0 0 920 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+  <!-- EDITORIAL HERO SECTION WITH ORIGINAL INSPIRING ARCHITECTURAL HORIZON & ASCENDING SUMMIT GRAPHIC (ZERO BIRDS) -->
+  <section id="about" class="hero-atmosphere relative overflow-hidden pt-10 pb-20 lg:pt-14 lg:pb-24">
+    <!-- 100% Original Inspiring Background Artwork: Rising Corporate Skyline + Golden Dawn Light Rays + Global Corridor Arcs -->
+    <div class="pointer-events-none select-none hidden md:block absolute top-0 right-0 w-[68%] lg:w-[62%] max-w-4xl h-full" aria-hidden="true">
+      <svg viewBox="0 0 920 520" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover object-right-top">
         <defs>
-          <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#060D2E"/>
-            <stop offset="55%" stop-color="#10205A"/>
-            <stop offset="100%" stop-color="#0A3B66"/>
+          <radialGradient id="dawnSun" cx="78%" cy="22%" r="48%">
+            <stop offset="0%" stop-color="#D99B26" stop-opacity="0.22"/>
+            <stop offset="45%" stop-color="#0078A8" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="towerGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0F2156" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#0F2156" stop-opacity="0.02"/>
+          </linearGradient>
+          <linearGradient id="towerGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0078A8" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#0078A8" stop-opacity="0.02"/>
+          </linearGradient>
+          <linearGradient id="arcFlow" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0F2156" stop-opacity="0.04"/>
+            <stop offset="50%" stop-color="#0078A8" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#D99B26" stop-opacity="0.55"/>
           </linearGradient>
         </defs>
-        <!-- Sweeping Abstract Flight / Global Reach Silhouette -->
-        <path d="M48 34C178 48 310 92 435 152C522 194 612 206 725 186C798 173 868 186 920 212C835 232 745 256 648 258C605 259 565 278 525 316C485 280 432 254 378 242C412 222 440 202 454 185C335 142 195 92 48 34Z" fill="url(#wingGrad)"/>
-        <path d="M120 18C235 45 348 92 460 148C356 108 240 68 102 38L120 18Z" fill="#0B1642" opacity="0.88"/>
-        <path d="M72 62C195 86 310 124 418 174C305 138 185 104 68 78L72 62Z" fill="#10205A" opacity="0.8"/>
-        <!-- Starry Constellation Nodes inside the Sweep -->
-        <g fill="#FFFFFF">
-          <circle cx="195" cy="76" r="1.8" opacity="0.9"/>
-          <circle cx="248" cy="94" r="1.4" opacity="0.75"/>
-          <circle cx="312" cy="122" r="2.1" opacity="0.9"/>
-          <circle cx="368" cy="144" r="1.5" opacity="0.8"/>
-          <circle cx="430" cy="176" r="2.2" opacity="0.95"/>
-          <circle cx="496" cy="204" r="1.7" opacity="0.85"/>
-          <circle cx="548" cy="222" r="2.4" opacity="0.95"/>
-          <circle cx="615" cy="216" r="1.6" opacity="0.8"/>
-          <circle cx="688" cy="212" r="2.0" opacity="0.9"/>
-          <circle cx="764" cy="205" r="1.6" opacity="0.8"/>
-          <circle cx="835" cy="208" r="1.8" opacity="0.85"/>
-          <circle cx="498" cy="258" r="1.6" opacity="0.8"/>
-          <circle cx="526" cy="284" r="1.4" opacity="0.75"/>
+
+        <!-- Soft Rising Horizon Dawn Glow -->
+        <rect x="0" y="0" width="920" height="520" fill="url(#dawnSun)"/>
+
+        <!-- Subtle Architectural Dawn Rays (Symbolizing Ambition & Forward Momentum) -->
+        <g stroke="#0078A8" stroke-opacity="0.08" stroke-width="1.2">
+          <line x1="720" y1="115" x2="260" y2="20"/>
+          <line x1="720" y1="115" x2="180" y2="145"/>
+          <line x1="720" y1="115" x2="290" y2="290"/>
+          <line x1="720" y1="115" x2="460" y2="390"/>
+          <line x1="720" y1="115" x2="900" y2="320"/>
         </g>
-        <!-- Subtle Connecting Constellation Lines -->
-        <g stroke="#38BDF8" stroke-width="0.8" opacity="0.45">
-          <line x1="195" y1="76" x2="312" y2="122"/>
-          <line x1="312" y1="122" x2="430" y2="176"/>
-          <line x1="430" y1="176" x2="548" y2="222"/>
-          <line x1="548" y1="222" x2="688" y2="212"/>
-          <line x1="688" y1="212" x2="835" y2="208"/>
-          <line x1="548" y1="222" x2="498" y2="258"/>
+
+        <!-- Modern Glass Skyscraper Architectural Silhouette (Global Business Hubs) -->
+        <g>
+          <polygon points="510,360 510,170 555,145 555,360" fill="url(#towerGrad1)"/>
+          <polygon points="565,360 565,120 620,96 620,360" fill="url(#towerGrad2)"/>
+          <polygon points="632,360 632,148 682,148 682,360" fill="url(#towerGrad1)"/>
+          <polygon points="695,360 695,78 758,52 758,360" fill="url(#towerGrad2)"/>
+          <polygon points="772,360 772,112 830,132 830,360" fill="url(#towerGrad1)"/>
+          <polygon points="842,360 842,160 895,142 895,360" fill="url(#towerGrad2)"/>
+          <!-- Subtle Architectural Window Lines on Tallest Tower -->
+          <g stroke="#0F2156" stroke-opacity="0.12" stroke-width="1">
+            <line x1="706" y1="100" x2="748" y2="85"/>
+            <line x1="706" y1="122" x2="748" y2="107"/>
+            <line x1="706" y1="144" x2="748" y2="129"/>
+            <line x1="706" y1="166" x2="748" y2="151"/>
+            <line x1="706" y1="188" x2="748" y2="173"/>
+            <line x1="576" y1="142" x2="610" y2="128"/>
+            <line x1="576" y1="164" x2="610" y2="150"/>
+            <line x1="576" y1="186" x2="610" y2="172"/>
+          </g>
+        </g>
+
+        <!-- Upward Ascending Trajectory Arcs (Connecting Global Talent to Opportunity) -->
+        <path d="M140 330 Q 430 140 855 82" stroke="url(#arcFlow)" stroke-width="2.2" fill="none"/>
+        <path d="M210 365 Q 500 205 875 138" stroke="#0F2156" stroke-opacity="0.18" stroke-width="1.4" stroke-dasharray="6 6" fill="none"/>
+
+        <!-- Precision Brand Crest Watermark Node at Apex -->
+        <g transform="translate(855, 82)">
+          <circle r="18" fill="#D99B26" fill-opacity="0.14"/>
+          <circle r="9" fill="#FFFFFF" stroke="#D99B26" stroke-width="2"/>
+          <circle r="3.5" fill="#0F2156"/>
+        </g>
+        <g transform="translate(592, 160)">
+          <circle r="11" fill="#FFFFFF" stroke="#0078A8" stroke-opacity="0.55" stroke-width="1.6"/>
+          <circle r="4" fill="#0078A8"/>
+        </g>
+        <g transform="translate(360, 232)">
+          <circle r="9" fill="#FFFFFF" stroke="#0F2156" stroke-opacity="0.35" stroke-width="1.5"/>
+          <circle r="3.5" fill="#0F2156"/>
         </g>
       </svg>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <!-- Top Breadcrumb + Trust Badges Row -->
+      <!-- Top Breadcrumb + Delivery SLA Badges -->
       <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-10">
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-corp-navy mb-2">
-            HOME &nbsp;|&nbsp; GLOBAL STAFFING &amp; CONSULTING
+          <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-corp-teal mb-2">
+            HOME &nbsp;|&nbsp; GLOBAL STAFFING &amp; TALENT CONSULTING
           </div>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-light text-corp-navy tracking-tight leading-tight">
-            About <span class="font-normal">SI Staffing</span>
+            Where Ambition Meets <span class="font-bold">Global Opportunity.</span>
           </h1>
         </div>
 
-        <!-- Executive Delivery Badges (Honest, Zero Fake Certifications) -->
-        <div class="flex flex-wrap items-center gap-3 md:mt-16">
+        <!-- Clean Honest Operational Badges -->
+        <div class="flex flex-wrap items-center gap-3 md:mt-6">
           <div class="bg-white/95 backdrop-blur border border-slate-200 shadow-md rounded-xl px-4 py-2.5 flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full bg-corp-teal/15 text-corp-teal flex items-center justify-center font-extrabold text-xs">SLA</span>
+            <span class="w-8 h-8 rounded-lg bg-corp-teal/15 text-corp-teal flex items-center justify-center font-extrabold text-xs">SLA</span>
             <div class="leading-tight">
               <div class="text-xs font-extrabold text-corp-navy">24–48 HR</div>
-              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Shortlist Delivery</div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Vetted Shortlists</div>
             </div>
           </div>
           <div class="bg-white/95 backdrop-blur border border-slate-200 shadow-md rounded-xl px-4 py-2.5 flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full bg-corp-navy/10 text-corp-navy flex items-center justify-center font-extrabold text-xs">6+</span>
+            <span class="w-8 h-8 rounded-lg bg-corp-navy/10 text-corp-navy flex items-center justify-center font-extrabold text-xs">6+</span>
             <div class="leading-tight">
               <div class="text-xs font-extrabold text-corp-navy">US &amp; MSP</div>
               <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Years Leadership</div>
@@ -250,61 +337,111 @@
         </div>
       </div>
 
-      <!-- Main Asymmetric Editorial Grid (Left Visual Pillar + Right Bold Navy Statement & Plum CTAs) -->
+      <!-- Main Asymmetric Editorial Grid (Left Inspiring Skyline Corridor Card + Right Bold Mission & Plum CTAs) -->
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <!-- Left Executive Visual Showcase Card -->
+        <!-- Left Inspiring Visual Card (Illuminated Skyline + Global Desks) -->
         <div class="lg:col-span-4">
-          <div class="corridor-visual rounded-xl p-7 text-white shadow-2xl relative overflow-hidden border border-slate-800">
-            <!-- Subtle Grid Lines -->
-            <div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px); background-size: 28px 28px;"></div>
-            <div class="relative z-10">
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white/10 text-[10px] font-bold uppercase tracking-widest text-cyan-300 mb-6">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                Active Global Delivery Corridors
+          <div class="vision-panel rounded-2xl overflow-hidden text-white shadow-2xl border border-slate-800 relative">
+            <!-- Inspiring Illuminated City & Sunrise Bridge Artwork Header -->
+            <div class="relative h-40 w-full overflow-hidden border-b border-white/10">
+              <svg viewBox="0 0 420 175" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cardSky" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#071235"/>
+                    <stop offset="55%" stop-color="#0F2D6B"/>
+                    <stop offset="100%" stop-color="#006A96"/>
+                  </linearGradient>
+                  <radialGradient id="cardSunrise" cx="76%" cy="32%" r="48%">
+                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.72"/>
+                    <stop offset="45%" stop-color="#C76926" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#0F2156" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="420" height="175" fill="url(#cardSky)"/>
+                <rect width="420" height="175" fill="url(#cardSunrise)"/>
+                <!-- Rising Architectural Horizon Towers -->
+                <rect x="24" y="96" width="28" height="79" fill="#060D28" fill-opacity="0.75"/>
+                <rect x="60" y="72" width="36" height="103" fill="#08153E" fill-opacity="0.88"/>
+                <rect x="104" y="88" width="26" height="87" fill="#060D28" fill-opacity="0.7"/>
+                <polygon points="140,175 140,50 182,36 182,175" fill="#091A4A" fill-opacity="0.92"/>
+                <rect x="192" y="76" width="34" height="99" fill="#061030" fill-opacity="0.82"/>
+                <polygon points="236,175 236,64 272,54 272,175" fill="#0B225C" fill-opacity="0.9"/>
+                <rect x="282" y="92" width="32" height="83" fill="#060D28" fill-opacity="0.75"/>
+                <polygon points="324,175 324,42 362,56 362,175" fill="#091B4C" fill-opacity="0.88"/>
+                <rect x="372" y="84" width="34" height="91" fill="#060D28" fill-opacity="0.8"/>
+                <!-- Warm Illuminated Window Lights (Motivating Hustle & Excellence) -->
+                <g fill="#FDE68A" fill-opacity="0.78">
+                  <rect x="150" y="60" width="22" height="2"/>
+                  <rect x="150" y="72" width="16" height="2"/>
+                  <rect x="150" y="84" width="22" height="2"/>
+                  <rect x="150" y="96" width="18" height="2"/>
+                  <rect x="68" y="86" width="20" height="2"/>
+                  <rect x="68" y="98" width="14" height="2"/>
+                  <rect x="244" y="74" width="18" height="2"/>
+                  <rect x="244" y="86" width="20" height="2"/>
+                  <rect x="332" y="66" width="18" height="2"/>
+                  <rect x="332" y="78" width="14" height="2"/>
+                </g>
+                <!-- Glowing Global Bridge Arc Across Skyline -->
+                <path d="M12 142 Q 210 52 408 118" stroke="#38BDF8" stroke-width="1.8" stroke-opacity="0.85" fill="none"/>
+                <circle cx="160" cy="96" r="3.5" fill="#FDE68A"/>
+                <circle cx="290" cy="92" r="3.5" fill="#38BDF8"/>
+              </svg>
+              <div class="absolute bottom-3 left-5 right-5 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-slate-950/70 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-amber-300 border border-white/10">
+                  Global Talent Corridors
+                </span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-cyan-200">USA &bull; UAE &bull; IND</span>
+              </div>
+            </div>
+
+            <!-- Corridor Cards Body -->
+            <div class="p-6 space-y-3.5">
+              <div class="p-3.5 rounded-lg bg-white/10 backdrop-blur border border-white/10">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span>UNITED STATES (USA)</span>
+                  <span class="text-cyan-300">EST / CST / PST</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">C2C, W2 Hourly, MSP/VMS &amp; Direct Hire</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-white/10 backdrop-blur border border-white/10">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span>DUBAI &amp; UAE (GCC)</span>
+                  <span class="text-amber-300">GST Desk</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">Enterprise IT, Civil/BIM &amp; EPC Mobilization</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-white/10 backdrop-blur border border-white/10">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span>PAN-INDIA HUB</span>
+                  <span class="text-emerald-300">IST Desk</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">All IT Tech, Core Engineering &amp; Non-Tech</div>
               </div>
 
-              <div class="space-y-4 mb-7">
-                <div class="p-3.5 rounded-lg bg-white/10 backdrop-blur border border-white/10">
-                  <div class="flex items-center justify-between text-xs font-bold">
-                    <span>UNITED STATES (USA)</span>
-                    <span class="text-cyan-300">EST / CST / PST</span>
-                  </div>
-                  <div class="text-[11px] text-slate-300 mt-1">C2C, W2 Hourly, MSP/VMS &amp; Direct Hire</div>
-                </div>
-                <div class="p-3.5 rounded-lg bg-white/10 backdrop-blur border border-white/10">
-                  <div class="flex items-center justify-between text-xs font-bold">
-                    <span>DUBAI &amp; UAE (GCC)</span>
-                    <span class="text-amber-300">GST Desk</span>
-                  </div>
-                  <div class="text-[11px] text-slate-300 mt-1">Enterprise IT, Civil/BIM &amp; EPC Mobilization</div>
-                </div>
-                <div class="p-3.5 rounded-lg bg-white/10 backdrop-blur border border-white/10">
-                  <div class="flex items-center justify-between text-xs font-bold">
-                    <span>PAN-INDIA HUB</span>
-                    <span class="text-emerald-300">IST Desk</span>
-                  </div>
-                  <div class="text-[11px] text-slate-300 mt-1">All IT Tech, Core Engineering &amp; Non-Tech</div>
-                </div>
-              </div>
-
-              <div class="pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-slate-300">
-                <span><strong>3</strong> Specialized Divisions</span>
-                <span><strong>100%</strong> Pre-Vetted Profiles</span>
+              <div class="pt-3 border-t border-white/15 flex items-center justify-between text-[11px] text-slate-300">
+                <span><strong class="text-white">3</strong> Dedicated Divisions</span>
+                <span><strong class="text-white">100%</strong> Pre-Vetted Talent</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Right Editorial Mission Statement + Signature Plum Action Buttons -->
-        <div class="lg:col-span-8 lg:pt-8">
-          <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-corp-navy leading-[1.42] mb-6">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] font-bold uppercase tracking-wider text-corp-navy mb-5">
+            <span class="w-2 h-2 rounded-full bg-corp-copper"></span>
+            Built for Speed, Technical Depth &amp; Ethical Hiring
+          </div>
+
+          <h2 class="text-xl sm:text-2xl lg:text-[27px] font-bold text-corp-navy leading-[1.42] mb-5">
             SI IT Consulting &amp; Staffing is a precision-driven global provider of Enterprise IT recruitment, Core Engineering talent, and Pan-India Corporate staffing solutions across the USA, Dubai, and India.
           </h2>
-          <p class="text-base sm:text-lg font-light text-slate-600 leading-relaxed mb-9">
-            We are committed to delivering vetted, interview-ready professionals who reduce hiring friction, accelerate project timelines, and uphold high ethical recruiting standards across software, cloud, core engineering, and corporate business functions.
+          <p class="text-base sm:text-lg font-light text-slate-600 leading-relaxed mb-8">
+            Great companies are built by great people. We combine 6+ years of US staffing &amp; MSP delivery leadership with disciplined Boolean sourcing to connect forward-thinking enterprises with motivated, interview-ready professionals—within 24 to 48 hours.
           </p>
 
-          <!-- Signature 3 Plum/Magenta Buttons (Direct Executive Inspiration) -->
+          <!-- Signature 3 Plum/Magenta Executive Buttons -->
           <div class="flex flex-wrap items-center gap-3.5">
             <a href="#hire" class="px-6 py-3.5 rounded bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-[0.12em] shadow-md transition">
               Work With Us
@@ -322,10 +459,10 @@
   </section>
 
   <!-- FULL-WIDTH EXECUTIVE TEAL QUOTE BANNER -->
-  <section class="teal-banner text-white py-14 sm:py-16 px-4">
-    <div class="max-w-5xl mx-auto text-center">
+  <section class="teal-banner text-white py-14 sm:py-16 px-4 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
       <blockquote class="text-xl sm:text-2xl lg:text-[28px] font-semibold italic leading-snug tracking-tight">
-        &ldquo;Real staffing excellence isn&rsquo;t about forwarding dozens of unscreened resumes&mdash;it is about technical calibration, ethical vetting, and delivering the exact specialist your mission demands.&rdquo;
+        &ldquo;Real staffing excellence isn&rsquo;t about forwarding dozens of unscreened resumes&mdash;it is about technical calibration, ethical vetting, and empowering people and businesses to reach their highest potential.&rdquo;
       </blockquote>
       <div class="mt-5 text-sm sm:text-base font-medium text-cyan-100 tracking-wide">
         &mdash; Sohrab Ansari &amp; Imran Ansari, Co-Founders, SI IT Consulting &amp; Staffing
@@ -364,7 +501,7 @@
         </div>
       </div>
 
-      <!-- Clean Enterprise Capability Seals Strip (Honest Operational Pillars) -->
+      <!-- Clean Operational Pillar Badges -->
       <div class="pt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 items-center text-center">
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
           <div class="text-corp-navy font-extrabold text-sm tracking-tight">US C2C / W2</div>
@@ -385,6 +522,59 @@
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 col-span-2 sm:col-span-1">
           <div class="text-emerald-700 font-extrabold text-sm tracking-tight">PAN-INDIA</div>
           <div class="text-[11px] text-slate-500 mt-0.5">IT, Engg &amp; Non-Tech Desk</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSPIRING MOTIVATIONAL VISION BANNER (Ascending Summit Light Artwork — Zero Birds) -->
+  <section id="vision" class="ambition-banner relative overflow-hidden py-20 text-white">
+    <!-- Subtle Geometric Ascending Horizon Background Art -->
+    <div class="pointer-events-none select-none absolute inset-0 opacity-30" aria-hidden="true">
+      <svg viewBox="0 0 1440 420" preserveAspectRatio="none" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ascending Horizon Ridge & Progress Grid -->
+        <path d="M0 360 L 290 255 L 540 305 L 870 155 L 1160 220 L 1440 85 L 1440 420 L 0 420 Z" fill="#0EA5E9" fill-opacity="0.16"/>
+        <path d="M0 390 L 360 290 L 670 335 L 1010 190 L 1440 120 L 1440 420 L 0 420 Z" fill="#D99B26" fill-opacity="0.12"/>
+        <!-- Precision Guiding Trajectory Line -->
+        <polyline points="0,350 290,255 540,305 870,155 1160,220 1440,85" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2" fill="none"/>
+        <circle cx="870" cy="155" r="6" fill="#FDE68A"/>
+        <circle cx="1160" cy="220" r="5" fill="#38BDF8"/>
+        <circle cx="290" cy="255" r="5" fill="#38BDF8"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-amber-300 mb-3">
+            <span class="w-6 h-[2px] bg-amber-400"></span>
+            Driven By Purpose &amp; Growth
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight mb-5">
+            Every Right Hire Transforms a Team. Every Right Role Transforms a Career.
+          </h2>
+          <p class="text-base sm:text-lg text-slate-300 font-light leading-relaxed max-w-2xl">
+            We believe great talent exists everywhere—from ambitious engineers in Bengaluru and Pune to enterprise cloud architects in Dallas and project leaders in Dubai. Our mission is to bridge borders with discipline, honesty, and relentless execution.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl bg-white/10 backdrop-blur border border-white/15">
+            <div class="text-amber-300 text-xs font-bold uppercase tracking-widest mb-1.5">01. Accountability</div>
+            <p class="text-xs text-slate-200 leading-relaxed">Partner-led delivery on every single requirement—zero ghosting, honest feedback, clear timelines.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-white/10 backdrop-blur border border-white/15">
+            <div class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-1.5">02. Precision</div>
+            <p class="text-xs text-slate-200 leading-relaxed">Deep Boolean X-Ray sourcing and B.Tech-backed technical vetting before any resume is shared.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-white/10 backdrop-blur border border-white/15">
+            <div class="text-emerald-300 text-xs font-bold uppercase tracking-widest mb-1.5">03. Velocity</div>
+            <p class="text-xs text-slate-200 leading-relaxed">Synchronized EST, GST, and IST recruiting pods delivering calibrated shortlists within 24–48 hours.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-white/10 backdrop-blur border border-white/15">
+            <div class="text-pink-300 text-xs font-bold uppercase tracking-widest mb-1.5">04. Partnership</div>
+            <p class="text-xs text-slate-200 leading-relaxed">Long-term relationships with US Prime Vendors, Dubai enterprises, and Indian growth leaders.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -515,7 +705,7 @@
     </div>
   </section>
 
-  <!-- QUALIFICATIONS & RECRUITING BEST PRACTICES (Direct Inspiration from BI's Clean Two-Column Layout) -->
+  <!-- STANDARDS & RECRUITING BEST PRACTICES -->
   <section id="standards" class="py-20 bg-white border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-12 items-start">
@@ -540,7 +730,7 @@
     </div>
   </section>
 
-  <!-- ACTIVE & EVERGREEN TALENT MANDATES (Interactive Filterable Board) -->
+  <!-- ACTIVE & EVERGREEN TALENT MANDATES -->
   <section id="mandates" class="py-20 bg-corp-ice border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
@@ -684,17 +874,25 @@
     </div>
   </section>
 
-  <!-- WARM COPPER / AMBER PRE-FOOTER CALLOUT BAND (Inspired by BI's Signature Orange Band) -->
-  <section class="bg-corp-copper text-white py-10 px-4">
+  <!-- WARM COPPER PRE-FOOTER CALLOUT BAND WITH UNIQUE SI HEXAGONAL CREST (ZERO BIRDS) -->
+  <section class="bg-corp-copper text-white py-11 px-4">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-5">
-        <!-- Crisp White Flight-Path Emblem -->
-        <svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0 text-white" fill="currentColor" aria-hidden="true">
-          <path d="M8 46C18 32 32 22 54 14C44 26 36 36 28 50L22 39L8 46Z" opacity="0.95"/>
-          <circle cx="52" cy="14" r="3"/>
+        <!-- Matching White SI Hexagonal Summit Sign -->
+        <svg viewBox="0 0 56 56" class="w-13 h-13 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="28,3 50,15.5 50,40.5 28,53 6,40.5 6,15.5" stroke="#FFFFFF" stroke-width="2.2" fill="#FFFFFF" fill-opacity="0.12"/>
+          <rect x="17" y="37" width="4.5" height="4" rx="1" fill="#FFFFFF"/>
+          <rect x="25.5" y="34.5" width="4.5" height="6.5" rx="1" fill="#FFFFFF"/>
+          <rect x="34" y="32" width="4.5" height="9" rx="1" fill="#FFFFFF"/>
+          <text x="28" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="1">SI</text>
         </svg>
-        <div class="text-xl sm:text-2xl font-semibold tracking-tight">
-          Explore all the talent pathways that lead to partnering with us&hellip;
+        <div>
+          <div class="text-xl sm:text-2xl font-bold tracking-tight">
+            Your next breakthrough hire&mdash;or global career leap&mdash;starts here.
+          </div>
+          <div class="text-xs sm:text-sm text-orange-100 mt-0.5">
+            Partner with SI IT Consulting &amp; Staffing across USA, Dubai, and India.
+          </div>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-3">
@@ -708,7 +906,7 @@
     </div>
   </section>
 
-  <!-- DEEP COSMIC STARRY EXECUTIVE FOOTER (Inspired by BI's Starfield Footer) -->
+  <!-- DEEP COSMIC STARRY EXECUTIVE FOOTER -->
   <footer class="starry-footer text-slate-300 pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 pb-12 border-b border-white/10">
@@ -716,7 +914,7 @@
           <h4 class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white mb-4">Company</h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
             <li><a href="#about" class="hover:text-cyan-300 transition">Home</a></li>
-            <li><a href="#about" class="hover:text-cyan-300 transition">About SI Staffing</a></li>
+            <li><a href="#vision" class="hover:text-cyan-300 transition">Our Vision &amp; Values</a></li>
             <li><a href="#leadership" class="hover:text-cyan-300 transition">Meet the Leadership</a></li>
             <li><a href="#standards" class="hover:text-cyan-300 transition">Standards &amp; SLA</a></li>
           </ul>
@@ -762,10 +960,16 @@
           </ul>
         </div>
 
-        <!-- Right Brand Mark & Delivery Desks -->
+        <!-- Right Brand Crest & Delivery Desks -->
         <div class="col-span-2 md:col-span-1 lg:text-right">
-          <div class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-white text-corp-navy font-extrabold text-lg mb-3">
-            SI
+          <div class="inline-block mb-3">
+            <svg viewBox="0 0 56 56" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="28,3 50,15.5 50,40.5 28,53 6,40.5 6,15.5" fill="#FFFFFF"/>
+              <rect x="17" y="37" width="4.5" height="4" rx="1" fill="#0078A8"/>
+              <rect x="25.5" y="34.5" width="4.5" height="6.5" rx="1" fill="#C76926"/>
+              <rect x="34" y="32" width="4.5" height="9" rx="1" fill="#10B981"/>
+              <text x="28" y="29" text-anchor="middle" fill="#0F2156" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="1">SI</text>
+            </svg>
           </div>
           <div class="text-xs font-bold text-cyan-300">Global Delivery Operations</div>
           <div class="text-[11px] text-slate-400 mt-1 leading-relaxed">
