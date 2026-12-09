@@ -221,12 +221,33 @@
         <a href="#hire" class="nav-link whitespace-nowrap transition-colors">Contact</a>
       </nav>
 
-      <!-- Action Buttons (Strictly Single-Line with Visual Separator) -->
+      <!-- Action Buttons (Clean Single-Line with Separate Portals Dropdown) -->
       <div class="flex items-center gap-2.5 shrink-0">
         <span class="nav-divider hidden xl:inline-block w-px h-5 mr-1.5 transition-colors" aria-hidden="true"></span>
-        <a href="portal.html" class="cv-btn hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full whitespace-nowrap transition" title="Employee & Founder Workspace">
-          Employee Login
-        </a>
+
+        <!-- Separate Portals Login Dropdown -->
+        <div class="relative hidden md:block" id="portalDropdownWrap">
+          <button type="button" onclick="document.getElementById('portalDropdownMenu').classList.toggle('hidden')" class="cv-btn inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full whitespace-nowrap transition">
+            <span>Portals Login</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="portalDropdownMenu" class="hidden absolute right-0 mt-2.5 w-60 bg-white rounded-2xl shadow-2xl border border-slate-200 py-2 z-50 text-left">
+            <div class="px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Select Workspace</div>
+            <a href="candidate-login.html" class="block px-4 py-2.5 hover:bg-purple-50 transition">
+              <div class="text-xs font-bold text-corp-plum">Candidate Portal &rarr;</div>
+              <div class="text-[10px] text-slate-500">Apply &amp; track application status</div>
+            </a>
+            <a href="employee-login.html" class="block px-4 py-2.5 hover:bg-cyan-50 transition border-t border-slate-100">
+              <div class="text-xs font-bold text-corp-teal">Employee / Recruiter Login &rarr;</div>
+              <div class="text-[10px] text-slate-500">Assigned JDs, pipeline &amp; active status</div>
+            </a>
+            <a href="founder-login.html" class="block px-4 py-2.5 hover:bg-amber-50 transition border-t border-slate-100">
+              <div class="text-xs font-bold text-corp-navy">Founder Super Login &rarr;</div>
+              <div class="text-[10px] text-amber-700 font-semibold">Sohrab &amp; Imran Only</div>
+            </a>
+          </div>
+        </div>
+
         <button onclick="openApplyModal('Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India')" class="cv-btn hidden sm:inline-flex items-center px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full whitespace-nowrap transition">
           Submit CV
         </button>
@@ -247,7 +268,11 @@
       <a href="#vision" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Vision &amp; Mission</a>
       <a href="#mandates" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Active Mandates</a>
       <a href="#leadership" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Leadership</a>
-      <a href="portal.html" class="block py-1 text-corp-teal">Employee &amp; Founder Login</a>
+      <div class="pt-2 mt-2 border-t border-slate-200 space-y-2">
+        <a href="candidate-login.html" class="block py-1 text-corp-plum">Candidate Portal Login</a>
+        <a href="employee-login.html" class="block py-1 text-corp-teal">Employee / Recruiter Login</a>
+        <a href="founder-login.html" class="block py-1 text-corp-navy">Founder Super Login (Sohrab &amp; Imran)</a>
+      </div>
       <a href="#hire" onclick="this.parentElement.classList.add('hidden')" class="block py-1 text-corp-plum">Work With Us</a>
     </div>
   </header>
@@ -256,14 +281,12 @@
   <!-- 1. AUTO-PLAYING VIDEO HERO WITH SWEEPING ORGANIC WAVE                 -->
   <!-- ===================================================================== -->
   <section class="relative min-h-[88vh] sm:min-h-[92vh] flex items-center justify-center overflow-hidden bg-corp-deep">
-    <!-- Real Human Corporate Teamwork Fallback Photo -->
     <img
       src="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=1600"
       alt="Dedicated corporate staffing and engineering discussion"
       class="absolute inset-0 w-full h-full object-cover hero-fallback-motion opacity-70"
     />
 
-    <!-- Auto-Playing Real Human Teamwork Video Background -->
     <video
       id="heroVideo"
       autoplay
@@ -277,10 +300,8 @@
       <source src="https://assets.mixkit.co/videos/4661/4661-720.mp4" type="video/mp4" />
     </video>
 
-    <!-- Rich Cinematic Dark Navy Vignette Overlay -->
     <div class="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-corp-deep/65 to-slate-950/85"></div>
 
-    <!-- Hero Centerpiece Copy -->
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-20 pb-28">
       <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-200 mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -305,14 +326,12 @@
         </a>
       </div>
 
-      <!-- Subtle Video Pause/Play Control Pill -->
       <button onclick="toggleHeroVideo()" id="videoToggleBtn" class="mt-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/35 hover:bg-black/55 border border-white/20 text-[11px] font-medium text-slate-200 backdrop-blur transition">
         <span id="videoToggleDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
         <span id="videoToggleText">Pause Ambient Video</span>
       </button>
     </div>
 
-    <!-- Sweeping White Organic Wave Divider -->
     <div class="absolute bottom-0 left-0 right-0 z-20 leading-none pointer-events-none">
       <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="w-full h-20 sm:h-28 lg:h-36 fill-white">
         <path d="M0,48 C280,0 520,145 840,118 C1100,96 1280,18 1440,86 L1440,160 L0,160 Z"></path>
@@ -327,7 +346,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-        <!-- LEFT COLUMN: Company Overview + Authentic Human Photos + Honest Metrics -->
+        <!-- LEFT COLUMN -->
         <div class="lg:col-span-6 space-y-8">
           <div>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
@@ -346,7 +365,6 @@
             </div>
           </div>
 
-          <!-- Real Human Photo 1: Authentic Collaborative Office Discussion -->
           <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-100">
             <img
               src="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=1200"
@@ -356,7 +374,6 @@
             />
           </div>
 
-          <!-- Real Human Photo 2: Close-up Hands Planning & Reviewing Notes -->
           <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-100">
             <img
               src="https://images.pexels.com/photos/3184431/pexels-photo-3184431.jpeg?auto=compress&cs=tinysrgb&w=1200"
@@ -366,7 +383,6 @@
             />
           </div>
 
-          <!-- Authoring Precision Hiring Stories + Honest Stat Icons Grid -->
           <div class="pt-4">
             <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
               Authoring Precision Hiring Stories
@@ -375,7 +391,6 @@
               In a market crowded with keyword-matching resume forwarders, we add practitioner judgment from Day One—pairing structured Boolean X-Ray sourcing with domain-calibrated 10-minute screening calls and sharp rate alignment.
             </p>
 
-            <!-- 5 Honest SI Operational Stat Icons -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
               <div>
                 <div class="w-12 h-12 rounded-full bg-corp-teal text-white flex items-center justify-center mb-3 shadow-md">
@@ -420,18 +435,14 @@
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: Vertical Teal Timeline with Dark Circular Badges -->
+        <!-- RIGHT COLUMN: Vertical Timeline -->
         <div class="lg:col-span-6 lg:pl-6">
           <div class="relative pr-8 sm:pr-12">
-            <!-- Continuous Vertical Teal Line -->
             <div class="absolute top-6 bottom-6 right-5 sm:right-7 w-0.5 bg-corp-teal/80"></div>
 
             <div class="space-y-7">
-              <!-- Milestone Badge 1 -->
               <div class="relative flex items-center justify-end">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">
-                  MSP
-                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">MSP</div>
               </div>
               <div class="relative pr-8 sm:pr-10">
                 <span class="absolute top-1/2 -translate-y-1/2 -right-3.5 sm:-right-1.5 w-3 h-3 rounded-full bg-corp-teal ring-4 ring-white"></span>
@@ -442,11 +453,8 @@
                 </div>
               </div>
 
-              <!-- Milestone Badge 2 -->
               <div class="relative flex items-center justify-end pt-2">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">
-                  ENGG
-                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">ENGG</div>
               </div>
               <div class="relative pr-8 sm:pr-10">
                 <span class="absolute top-1/2 -translate-y-1/2 -right-3.5 sm:-right-1.5 w-3 h-3 rounded-full bg-corp-teal ring-4 ring-white"></span>
@@ -457,11 +465,8 @@
                 </div>
               </div>
 
-              <!-- Milestone Badge 3 -->
               <div class="relative flex items-center justify-end pt-2">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">
-                  USA
-                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">USA</div>
               </div>
               <div class="relative pr-8 sm:pr-10">
                 <span class="absolute top-1/2 -translate-y-1/2 -right-3.5 sm:-right-1.5 w-3 h-3 rounded-full bg-corp-teal ring-4 ring-white"></span>
@@ -472,11 +477,8 @@
                 </div>
               </div>
 
-              <!-- Milestone Badge 4 -->
               <div class="relative flex items-center justify-end pt-2">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">
-                  DUBAI
-                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">DUBAI</div>
               </div>
               <div class="relative pr-8 sm:pr-10">
                 <span class="absolute top-1/2 -translate-y-1/2 -right-3.5 sm:-right-1.5 w-3 h-3 rounded-full bg-corp-teal ring-4 ring-white"></span>
@@ -487,11 +489,8 @@
                 </div>
               </div>
 
-              <!-- Milestone Badge 5 -->
               <div class="relative flex items-center justify-end pt-2">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">
-                  INDIA
-                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10">INDIA</div>
               </div>
               <div class="relative pr-8 sm:pr-10">
                 <span class="absolute top-1/2 -translate-y-1/2 -right-3.5 sm:-right-1.5 w-3 h-3 rounded-full bg-corp-teal ring-4 ring-white"></span>
@@ -502,11 +501,8 @@
                 </div>
               </div>
 
-              <!-- Milestone Badge 6 -->
               <div class="relative flex items-center justify-end pt-2">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-corp-navy text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10 ring-4 ring-cyan-100">
-                  2035
-                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-corp-navy text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center shadow-md z-10 ring-4 ring-cyan-100">2035</div>
               </div>
               <div class="relative pr-8 sm:pr-10">
                 <span class="absolute top-1/2 -translate-y-1/2 -right-3.5 sm:-right-1.5 w-3 h-3 rounded-full bg-corp-copper ring-4 ring-white"></span>
@@ -528,14 +524,12 @@
   <!-- 3. WAVY HUMAN TEAMWORK BANNER WITH TRANSLUCENT BLOBS                  -->
   <!-- ===================================================================== -->
   <section class="relative overflow-hidden my-6">
-    <!-- Top Organic White Wave Mask -->
     <div class="absolute top-0 left-0 right-0 z-20 leading-none pointer-events-none">
       <svg viewBox="0 0 1440 130" preserveAspectRatio="none" class="w-full h-16 sm:h-24 fill-white">
         <path d="M0,0 L1440,0 L1440,42 C1120,130 780,10 420,86 C210,130 80,68 0,32 Z"></path>
       </svg>
     </div>
 
-    <!-- Real Smiling & Celebrating Human Team Photo -->
     <div class="relative min-h-[500px] sm:min-h-[560px] flex items-center py-28">
       <img
         src="https://images.pexels.com/photos/7698814/pexels-photo-7698814.jpeg?auto=compress&cs=tinysrgb&w=1600"
@@ -545,12 +539,10 @@
       />
       <div class="absolute inset-0 bg-gradient-to-r from-slate-950/45 via-slate-900/35 to-slate-950/65"></div>
 
-      <!-- Floating Translucent Organic Accent Blobs -->
       <div class="pointer-events-none hidden md:block absolute top-16 right-[28%] w-52 h-44 blob-magenta opacity-75 mix-blend-multiply"></div>
       <div class="pointer-events-none hidden md:block absolute top-8 right-[6%] w-64 h-64 blob-teal opacity-65"></div>
       <div class="pointer-events-none hidden md:block absolute bottom-10 right-[18%] w-56 h-44 blob-amber opacity-75"></div>
 
-      <!-- Right-Aligned Dark Glass Editorial Overlay Card -->
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex justify-end">
         <div class="max-w-xl bg-slate-950/65 backdrop-blur-md border border-white/15 rounded-2xl p-8 sm:p-10 text-white shadow-2xl">
           <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-300 mb-3">Human-First Recruiting</div>
@@ -567,7 +559,6 @@
       </div>
     </div>
 
-    <!-- Bottom Organic White Wave Mask -->
     <div class="absolute bottom-0 left-0 right-0 z-20 leading-none pointer-events-none">
       <svg viewBox="0 0 1440 130" preserveAspectRatio="none" class="w-full h-16 sm:h-24 fill-white">
         <path d="M0,78 C320,140 620,12 960,72 C1190,112 1340,56 1440,26 L1440,130 L0,130 Z"></path>
@@ -581,7 +572,6 @@
   <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-12 items-center pb-16 border-b border-slate-200">
-        <!-- Left Statement -->
         <div class="lg:col-span-5">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 leading-tight mb-4">
             Future is brighter when your team is prepared
@@ -594,7 +584,6 @@
           </a>
         </div>
 
-        <!-- Right 2x2 Minimalist Line-Icon Pillars -->
         <div class="lg:col-span-7 grid sm:grid-cols-2 gap-8">
           <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 text-corp-navy flex items-center justify-center shrink-0">
@@ -638,7 +627,6 @@
         </div>
       </div>
 
-      <!-- 3-Column Sub-Highlights Strip -->
       <div class="pt-12 grid md:grid-cols-3 gap-8">
         <div>
           <h3 class="font-bold text-slate-900 text-lg mb-2">Obsessed with hiring quality</h3>
@@ -666,9 +654,7 @@
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Who We Serve</h2>
       </div>
 
-      <!-- Asymmetric Real-Photo Bento Grid -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <!-- Tile 1: Enterprise IT & Cloud -->
         <div class="bento-tile md:col-span-4 relative h-56 rounded-xl overflow-hidden shadow-md group cursor-pointer" onclick="prefillClientForm('Enterprise IT & Digital')">
           <img src="https://images.pexels.com/photos/12899156/pexels-photo-12899156.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Software developer working in office" class="w-full h-full object-cover" loading="lazy" />
           <div class="absolute inset-0 bg-slate-950/65 group-hover:bg-corp-navy/75 transition flex flex-col items-center justify-center p-5 text-center">
@@ -677,7 +663,6 @@
           </div>
         </div>
 
-        <!-- Tile 2: Tall Center Feature — Core Industrial & Plant Engineering -->
         <div class="bento-tile md:col-span-4 md:row-span-2 relative h-64 md:h-auto min-h-[260px] rounded-xl overflow-hidden shadow-md group cursor-pointer" onclick="prefillClientForm('Core Engineering & Industrial')">
           <img src="https://images.pexels.com/photos/21812143/pexels-photo-21812143.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Electrical and plant engineer inspecting industrial panel" class="w-full h-full object-cover" loading="lazy" />
           <div class="absolute inset-0 bg-corp-teal/75 group-hover:bg-corp-navy/80 transition flex flex-col items-center justify-center p-6 text-center">
@@ -686,7 +671,6 @@
           </div>
         </div>
 
-        <!-- Tile 3: Civil, BIM & Construction -->
         <div class="bento-tile md:col-span-4 relative h-56 rounded-xl overflow-hidden shadow-md group cursor-pointer" onclick="prefillClientForm('Core Engineering & Industrial')">
           <img src="https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Civil engineering construction and infrastructure" class="w-full h-full object-cover" loading="lazy" />
           <div class="absolute inset-0 bg-slate-950/60 group-hover:bg-corp-navy/75 transition flex flex-col items-center justify-center p-5 text-center">
@@ -695,7 +679,6 @@
           </div>
         </div>
 
-        <!-- Tile 4: Semiconductors & Embedded -->
         <div class="bento-tile md:col-span-4 relative h-56 rounded-xl overflow-hidden shadow-md group cursor-pointer" onclick="prefillClientForm('Core Engineering & Industrial')">
           <img src="https://images.pexels.com/photos/19895773/pexels-photo-19895773.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Embedded systems and electronics engineer at workbench" class="w-full h-full object-cover" loading="lazy" />
           <div class="absolute inset-0 bg-corp-navy/75 group-hover:bg-corp-teal/80 transition flex flex-col items-center justify-center p-5 text-center">
@@ -704,7 +687,6 @@
           </div>
         </div>
 
-        <!-- Tile 5: India Non-Tech & Corporate -->
         <div class="bento-tile md:col-span-4 relative h-56 rounded-xl overflow-hidden shadow-md group cursor-pointer" onclick="prefillClientForm('India Non-Tech & Corporate')">
           <img src="https://images.pexels.com/photos/4344860/pexels-photo-4344860.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Corporate business executives collaborating" class="w-full h-full object-cover" loading="lazy" />
           <div class="absolute inset-0 bg-corp-teal/80 group-hover:bg-corp-plum/80 transition flex flex-col items-center justify-center p-5 text-center">
@@ -757,7 +739,7 @@
           </div>
         </div>
 
-        <!-- Division 2 (Sharpened with AutoCAD, Revit BIM, STAAD-Pro & Civil/Construction Vetting) -->
+        <!-- Division 2 -->
         <div class="corp-card rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between">
           <div>
             <div class="h-1.5 bg-corp-teal"></div>
@@ -820,7 +802,6 @@
   <section id="vision" class="py-20 bg-white border-t border-slate-100 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
 
-      <!-- Block 1: Our Long-Standing Vision -->
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6 relative">
           <div class="pointer-events-none absolute -bottom-6 -left-6 w-40 h-40 opacity-35" style="background-image: radial-gradient(#0E7490 1.5px, transparent 1.5px); background-size: 14px 14px;"></div>
@@ -850,7 +831,6 @@
         </div>
       </div>
 
-      <!-- Block 2: Our Relentless Mission & Standards -->
       <div id="standards" class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6 order-2 lg:order-1">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mb-3">
@@ -906,7 +886,6 @@
         </div>
       </div>
 
-      <!-- Division Filter Tabs -->
       <div class="flex flex-wrap gap-2 mb-8">
         <button onclick="setDivisionFilter('ALL')" data-div="ALL" class="div-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-corp-navy text-white shadow-sm transition">All Mandates</button>
         <button onclick="setDivisionFilter('Enterprise IT')" data-div="Enterprise IT" class="div-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-slate-700 border border-slate-300 hover:border-corp-navy transition">Enterprise IT &amp; Tech</button>
@@ -919,12 +898,11 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 9. LEADERSHIP (SHARPENED CREDENTIALS) + CLIENT INTAKE PORTAL          -->
+  <!-- 9. LEADERSHIP + CLIENT INTAKE PORTAL                                  -->
   <!-- ===================================================================== -->
   <section id="leadership" class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-12 items-start">
-        <!-- Founding Leadership Column -->
         <div class="lg:col-span-5">
           <div class="text-xs font-bold uppercase tracking-[0.2em] text-corp-teal mb-2">Founding Leadership</div>
           <h2 class="font-display text-3xl font-bold text-corp-navy mb-4">Accountable Partner-Led Delivery</h2>
@@ -933,7 +911,6 @@
           </p>
 
           <div class="space-y-5">
-            <!-- Sohrab Ansari — Sharpened Pedigree Card -->
             <div class="p-6 rounded-2xl bg-slate-50 border-l-4 border-corp-navy shadow-sm">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <h3 class="text-lg font-bold text-corp-navy">Sohrab Ansari</h3>
@@ -958,7 +935,6 @@
               </div>
             </div>
 
-            <!-- Imran Ansari Card -->
             <div class="p-6 rounded-2xl bg-slate-50 border-l-4 border-corp-teal shadow-sm">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <h3 class="text-lg font-bold text-corp-navy">Imran Ansari</h3>
@@ -977,7 +953,6 @@
           </div>
         </div>
 
-        <!-- Client Requirement Intake Form -->
         <div id="hire" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xl p-7 sm:p-9">
           <div class="mb-6">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-corp-plum mb-1">Client &amp; Prime Vendor Intake</div>
@@ -1052,12 +1027,11 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 10. RARE MINIMALIST B&W LINE-ART CAREER CALLOUT                       -->
+  <!-- 10. MINIMALIST B&W LINE-ART CAREER CALLOUT                            -->
   <!-- ===================================================================== -->
   <section class="py-20 bg-slate-50/70 border-t border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-12 gap-10 items-center">
-        <!-- Tasteful Clean Minimalist Black-Ink Line Drawing -->
         <div class="md:col-span-6 flex justify-center">
           <svg viewBox="0 0 480 340" class="w-full max-w-md h-auto text-slate-900" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Professionals discussing work at a clean desk">
             <rect x="118" y="34" width="215" height="190" stroke-width="1.6"/>
@@ -1087,7 +1061,6 @@
           </svg>
         </div>
 
-        <!-- Right Copy + CTA Pill -->
         <div class="md:col-span-6">
           <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-[1.14] mb-5">
             Bring Your Perspective and Passion to Our Network
@@ -1095,16 +1068,21 @@
           <p class="text-base text-slate-600 font-light leading-relaxed mb-8">
             Whether you are an enterprise architect, civil/structural BIM engineer, corporate leader, or recruiting partner—join the SI IT Consulting &amp; Staffing global network across the USA, Dubai, and India.
           </p>
-          <button onclick="openApplyModal('Join SI Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India')" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-corp-teal hover:bg-corp-navy text-white text-xs font-bold uppercase tracking-wider shadow-md transition">
-            Join Our Network &raquo;
-          </button>
+          <div class="flex flex-wrap gap-3">
+            <a href="candidate-login.html" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-corp-teal hover:bg-corp-navy text-white text-xs font-bold uppercase tracking-wider shadow-md transition">
+              Candidate Portal &raquo;
+            </a>
+            <button onclick="openApplyModal('Join SI Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-corp-navy text-corp-navy hover:bg-corp-navy hover:text-white text-xs font-bold uppercase tracking-wider transition">
+              Quick Submit CV
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 11. DRAMATIC DARK WAVY CLOSING QUOTE BAND (SI CO-FOUNDERS QUOTE)      -->
+  <!-- 11. DRAMATIC DARK WAVY CLOSING QUOTE BAND                             -->
   <!-- ===================================================================== -->
   <section class="relative bg-black text-white overflow-hidden">
     <div class="relative z-20 leading-none pointer-events-none bg-transparent">
@@ -1128,9 +1106,9 @@
         <a href="#hire" class="px-7 py-3 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-widest shadow-lg transition">
           Partner With Us
         </a>
-        <button onclick="openApplyModal('General Talent Pipeline', 'Enterprise IT & Digital', 'Global')" class="px-7 py-3 rounded-full border border-white/40 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-widest transition">
-          Submit Resume
-        </button>
+        <a href="candidate-login.html" class="px-7 py-3 rounded-full border border-white/40 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-widest transition">
+          Candidate Portal
+        </a>
       </div>
     </div>
 
@@ -1186,22 +1164,15 @@
         </div>
 
         <div>
-          <h4 class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white mb-4">Team Ops</h4>
-          <ul class="space-y-2.5 text-xs text-slate-300">
-            <li>
-              <a href="portal.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-corp-teal hover:bg-cyan-600 text-white font-semibold transition">
-                Employee Login &rarr;
-              </a>
-            </li>
-            <li>
-              <button onclick="toggleAtsDrawer()" class="hover:text-cyan-300 transition text-left">
-                Quick Mini-ATS Drawer
-              </button>
-            </li>
+          <h4 class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white mb-4">Workspaces</h4>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><a href="candidate-login.html" class="hover:text-fuchsia-300 transition font-semibold">Candidate Portal &rarr;</a></li>
+            <li><a href="employee-login.html" class="hover:text-cyan-300 transition font-semibold">Employee Login &rarr;</a></li>
+            <li><a href="founder-login.html" class="hover:text-amber-300 transition font-semibold text-amber-200">Founder Super Login &rarr;</a></li>
+            <li><button onclick="toggleAtsDrawer()" class="hover:text-cyan-300 transition text-left text-[11px] text-slate-400">Quick Mini-ATS Drawer</button></li>
           </ul>
         </div>
 
-        <!-- Right SI Hexagonal Crest -->
         <div class="col-span-2 md:col-span-1 lg:text-right">
           <div class="inline-block mb-3">
             <svg viewBox="0 0 56 56" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1629,6 +1600,15 @@
       a.download = `si-it-consulting-${currentAtsTab}.csv`;
       a.click();
     }
+
+    // Close Portals dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      const wrap = document.getElementById('portalDropdownWrap');
+      const menu = document.getElementById('portalDropdownMenu');
+      if (wrap && menu && !wrap.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
 
     renderJobs();
     refreshAtsUI();
