@@ -96,6 +96,7 @@
     #mainHeader.header-transparent .cv-btn { color: #FFFFFF; border-color: rgba(255,255,255,0.45); }
     #mainHeader.header-transparent .cv-btn:hover { background: rgba(255,255,255,0.12); border-color: #FFFFFF; }
     #mainHeader.header-transparent .mobile-toggle { color: #FFFFFF; }
+    #mainHeader.header-transparent .nav-divider { background-color: rgba(255, 255, 255, 0.25); }
 
     #mainHeader.header-solid .nav-link { color: #1E293B; }
     #mainHeader.header-solid .nav-link:hover { color: #0E7490; }
@@ -104,6 +105,7 @@
     #mainHeader.header-solid .cv-btn { color: #0F2156; border-color: #CBD5E1; }
     #mainHeader.header-solid .cv-btn:hover { border-color: #0F2156; background: #F8FAFC; }
     #mainHeader.header-solid .mobile-toggle { color: #0F2156; }
+    #mainHeader.header-solid .nav-divider { background-color: #CBD5E1; }
 
     /* Subtle Ken Burns motion on Hero fallback photo */
     @keyframes subtleZoom {
@@ -176,11 +178,11 @@
 
   <!-- STICKY NAVIGATION -->
   <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 header-transparent">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 xl:gap-6">
       <!-- SI IT Consulting Unique Hexagonal Summit Crest Logo -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="relative w-11 h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-          <svg viewBox="0 0 56 56" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SI IT Consulting Logo">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="relative w-10 h-10 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <svg viewBox="0 0 56 56" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SI IT Consulting Logo">
             <defs>
               <linearGradient id="siCrestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#0F2156"/>
@@ -199,45 +201,46 @@
             <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17" letter-spacing="1.2">SI</text>
           </svg>
         </div>
-        <div class="leading-tight">
-          <div class="text-lg sm:text-xl tracking-tight font-extrabold">
+        <div class="leading-tight whitespace-nowrap">
+          <div class="text-base sm:text-lg tracking-tight font-extrabold whitespace-nowrap">
             <span class="brand-primary transition-colors">SI IT</span>
             <span class="text-corp-copper font-semibold ml-1">CONSULTING</span>
           </div>
-          <div class="brand-sub text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors">Global Staffing &amp; Talent</div>
+          <div class="brand-sub text-[9.5px] font-semibold tracking-[0.16em] uppercase whitespace-nowrap transition-colors">Global Staffing &amp; Talent</div>
         </div>
       </a>
 
-      <!-- Clean Uppercase Nav Links -->
-      <nav class="hidden lg:flex items-center gap-7 text-[12px] font-bold tracking-[0.14em] uppercase">
-        <a href="#overview" class="nav-link transition-colors">About</a>
-        <a href="#divisions" class="nav-link transition-colors">3 Divisions</a>
-        <a href="#industries" class="nav-link transition-colors">Who We Serve</a>
-        <a href="#vision" class="nav-link transition-colors">Vision</a>
-        <a href="#mandates" class="nav-link transition-colors">Mandates</a>
-        <a href="#leadership" class="nav-link transition-colors">Leadership</a>
-        <a href="#hire" class="nav-link transition-colors">Contact</a>
+      <!-- Clean Single-Line Uppercase Nav Links -->
+      <nav class="hidden xl:flex items-center gap-5 2xl:gap-7 text-[11px] font-bold tracking-[0.1em] uppercase">
+        <a href="#overview" class="nav-link whitespace-nowrap transition-colors">About</a>
+        <a href="#divisions" class="nav-link whitespace-nowrap transition-colors">3 Divisions</a>
+        <a href="#industries" class="nav-link whitespace-nowrap transition-colors">Who We Serve</a>
+        <a href="#vision" class="nav-link whitespace-nowrap transition-colors">Vision</a>
+        <a href="#mandates" class="nav-link whitespace-nowrap transition-colors">Mandates</a>
+        <a href="#leadership" class="nav-link whitespace-nowrap transition-colors">Leadership</a>
+        <a href="#hire" class="nav-link whitespace-nowrap transition-colors">Contact</a>
       </nav>
 
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2">
-        <a href="portal.html" class="cv-btn hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full transition" title="Employee & Founder Workspace">
+      <!-- Action Buttons (Strictly Single-Line with Visual Separator) -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="nav-divider hidden xl:inline-block w-px h-5 mr-1.5 transition-colors" aria-hidden="true"></span>
+        <a href="portal.html" class="cv-btn hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full whitespace-nowrap transition" title="Employee & Founder Workspace">
           Employee Login
         </a>
-        <button onclick="openApplyModal('Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India')" class="cv-btn hidden sm:inline-flex items-center px-3 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full transition">
+        <button onclick="openApplyModal('Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India')" class="cv-btn hidden sm:inline-flex items-center px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full whitespace-nowrap transition">
           Submit CV
         </button>
-        <a href="#hire" class="inline-flex items-center px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-white bg-corp-plum hover:bg-corp-plumHover rounded-full shadow-md transition">
+        <a href="#hire" class="inline-flex items-center px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-white bg-corp-plum hover:bg-corp-plumHover rounded-full shadow-md whitespace-nowrap transition">
           Work With Us
         </a>
-        <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="mobile-toggle lg:hidden p-2 rounded-md" aria-label="Menu">
+        <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="mobile-toggle xl:hidden p-2 rounded-md" aria-label="Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3 text-xs font-bold uppercase tracking-widest text-slate-800 shadow-xl">
+    <!-- Mobile / Tablet Menu -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3 text-xs font-bold uppercase tracking-widest text-slate-800 shadow-xl">
       <a href="#overview" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">About &amp; Overview</a>
       <a href="#divisions" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">3 Hiring Divisions</a>
       <a href="#industries" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Who We Serve</a>
