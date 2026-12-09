@@ -220,8 +220,11 @@
       </nav>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-2.5">
-        <button onclick="openApplyModal('Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India')" class="cv-btn hidden sm:inline-flex items-center px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full transition">
+      <div class="flex items-center gap-2">
+        <a href="portal.html" class="cv-btn hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full transition" title="Employee & Founder Workspace">
+          Employee Login
+        </a>
+        <button onclick="openApplyModal('Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India')" class="cv-btn hidden sm:inline-flex items-center px-3 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full transition">
           Submit CV
         </button>
         <a href="#hire" class="inline-flex items-center px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-white bg-corp-plum hover:bg-corp-plumHover rounded-full shadow-md transition">
@@ -241,6 +244,7 @@
       <a href="#vision" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Vision &amp; Mission</a>
       <a href="#mandates" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Active Mandates</a>
       <a href="#leadership" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Leadership</a>
+      <a href="portal.html" class="block py-1 text-corp-teal">Employee &amp; Founder Login</a>
       <a href="#hire" onclick="this.parentElement.classList.add('hidden')" class="block py-1 text-corp-plum">Work With Us</a>
     </div>
   </header>
@@ -1182,11 +1186,15 @@
           <h4 class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white mb-4">Team Ops</h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
             <li>
-              <button onclick="toggleAtsDrawer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-corp-teal text-cyan-300 hover:text-white font-semibold transition">
-                Founder Mini-ATS
+              <a href="portal.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-corp-teal hover:bg-cyan-600 text-white font-semibold transition">
+                Employee Login &rarr;
+              </a>
+            </li>
+            <li>
+              <button onclick="toggleAtsDrawer()" class="hover:text-cyan-300 transition text-left">
+                Quick Mini-ATS Drawer
               </button>
             </li>
-            <li class="text-[11px] text-slate-400">Live Gmail &amp; CSV Sync</li>
           </ul>
         </div>
 
@@ -1624,4 +1632,3 @@
   </script>
 </body>
 </html>
-
