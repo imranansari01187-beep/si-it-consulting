@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Client Hiring Room | SI IT Consulting &amp; Staffing</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            corp: {
+              navy: '#0F2156',
+              deep: '#050A1F',
+              teal: '#0E7490',
+              plum: '#86126E',
+              plumHover: '#6B0C57',
+              gold: '#D99B26',
+              ice: '#F3F6FA'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; color: #1E293B; background: #F3F6FA; }
+    .room-bg {
+      background-color: #050A1F;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(14, 116, 144, 0.30), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(217, 155, 38, 0.22), transparent 45%),
+        linear-gradient(155deg, #050A1F 0%, #0F2156 58%, #04091B 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-corp-teal selection:text-white">
+
+  <!-- 1. ZERO-LOGIN PASSCODE GATE -->
+  <section id="gateView" class="min-h-screen room-bg flex flex-col justify-between p-4 sm:p-8">
+    <div class="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <svg viewBox="0 0 56 56" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#38BDF8" stroke-width="2.4"/>
+          <rect x="17" y="38" width="5" height="4" rx="1" fill="#0EA5E9"/>
+          <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#D99B26"/>
+          <rect x="34" y="33" width="5" height="9" rx="1" fill="#10B981"/>
+          <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
+        </svg>
+        <div class="leading-tight">
+          <div class="text-base sm:text-lg font-extrabold tracking-tight text-white">SI IT <span class="text-sky-400 font-semibold">CONSULTING</span></div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300">Zero-Login Client Hiring Room</div>
+        </div>
+      </a>
+      <a href="index.html" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-slate-200 transition">&larr; Main Website</a>
+    </div>
+
+    <div class="max-w-5xl mx-auto w-full my-8 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 text-white space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Live Anti-Proxy Shortlist
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+          No Email Clutter. <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-amber-200">Just Verified Talent.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Review your curated blind scorecards, watch 60-second camera-on technical intros, inspect honest Joining Certainty Risk Meters, and approve interviews in one click—with zero account setup.
+        </p>
+        <div class="grid sm:grid-cols-3 gap-3 pt-1 text-xs">
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="font-bold text-emerald-300 mb-0.5">&#9989; SI Verified</div>
+            <div class="text-slate-300 text-[11px]">ID + live camera anti-proxy check</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="font-bold text-sky-300 mb-0.5">&#127909; 60s Intro</div>
+            <div class="text-slate-300 text-[11px]">Hear candidate before booking</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="font-bold text-amber-300 mb-0.5">&#128202; Risk Meter</div>
+            <div class="text-slate-300 text-[11px]">Honest notice &amp; buyout score</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-white rounded-2xl shadow-2xl p-7 sm:p-9 border-t-4 border-corp-gold">
+        <div class="mb-6">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-corp-teal">Private Client Access</div>
+          <h2 class="font-display text-2xl font-bold text-corp-navy mt-1">Open Your Live Hiring Room</h2>
+          <p class="text-xs text-slate-500 mt-1">Enter the Mandate ID and Passcode shared by your SI IT Consulting Account Lead.</p>
+        </div>
+
+        <form onsubmit="handleOpenRoom(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Mandate ID</label>
+            <input id="inputMandateId" type="text" required placeholder="e.g., SI-ENG-202" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-teal focus:outline-none uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Client Passcode</label>
+            <input id="inputPasscode" type="text" required placeholder="e.g., SI2026" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-teal focus:outline-none" />
+          </div>
+          <div id="gateError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"></div>
+          <button id="openRoomBtn" type="submit" class="w-full py-3 rounded-full bg-corp-navy hover:bg-corp-teal text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
+            Unlock Live Shortlist &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto w-full text-center text-[11px] text-slate-400">
+      &copy; 2026 SI IT Consulting &amp; Staffing &bull; Candidate personal contact info stays protected until interview approval.
+    </div>
+  </section>
+
+  <!-- 2. LIVE CLIENT HIRING ROOM DASHBOARD -->
+  <div id="roomView" class="hidden min-h-screen flex flex-col">
+    <header class="bg-corp-deep text-white border-b border-white/10 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 56 56" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#38BDF8" stroke-width="2.4"/>
+            <rect x="17" y="38" width="5" height="4" rx="1" fill="#0EA5E9"/>
+            <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#D99B26"/>
+            <rect x="34" y="33" width="5" height="9" rx="1" fill="#10B981"/>
+            <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
+          </svg>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="roomMandateTitle" class="font-display text-base sm:text-lg font-bold text-white">Mandate Room</h1>
+              <span id="roomMandateIdBadge" class="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold"></span>
+            </div>
+            <p id="roomMandateSub" class="text-[11px] text-slate-300"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshRoom()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">&#8635; Refresh Live</button>
+          <button onclick="lockRoom()" class="px-3.5 py-1.5 rounded-full bg-red-500/20 hover:bg-red-500/35 text-xs font-bold text-red-200 transition">Exit Room</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-8 py-7 space-y-6 flex-1">
+      <!-- TOP SUMMARY & MARKET REALITY PULSE -->
+      <div class="grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 grid grid-cols-3 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-slate-50">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Shortlisted</div>
+            <div id="kpiTotal" class="text-2xl font-extrabold text-corp-navy mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50">
+            <div class="text-[10px] font-bold uppercase text-emerald-700">SI Verified</div>
+            <div id="kpiVerified" class="text-2xl font-extrabold text-emerald-700 mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50">
+            <div class="text-[10px] font-bold uppercase text-amber-800">Approved</div>
+            <div id="kpiApproved" class="text-2xl font-extrabold text-amber-700 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-gradient-to-r from-amber-50 to-sky-50 rounded-2xl border border-amber-200/80 shadow-sm p-5">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-corp-navy">&#128225; Pre-Search Market Reality Pulse</span>
+            <span id="roomRateBadge" class="px-2.5 py-0.5 rounded-full bg-corp-navy text-white text-[10px] font-bold"></span>
+          </div>
+          <p id="roomMarketPulse" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- CANDIDATE BLIND SCORECARDS -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-display text-lg font-bold text-corp-navy">Vetted Candidate Shortlist (Blind Profiles)</h2>
+          <span class="text-[11px] text-slate-500">Click <strong>Approve for Interview</strong> to notify SI IT Consulting instantly and unlock interview scheduling.</span>
+        </div>
+        <div id="candidatesContainer" class="grid lg:grid-cols-2 gap-6"></div>
+      </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-[11px] text-slate-500">
+      SI IT Consulting &amp; Staffing &bull; Live Client Room &bull; All candidate personal contact details remain confidential until interview approval.
+    </footer>
+  </div>
+
+  <!-- DECISION MODAL (APPROVE OR REJECT WITH REASON) -->
+  <div id="decisionModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative border-t-4 border-corp-navy">
+      <button onclick="closeDecisionModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">&times;</button>
+      <h3 id="decModalTitle" class="font-display text-lg font-bold text-corp-navy mb-1">Confirm Client Decision</h3>
+      <p id="decModalSub" class="text-xs text-slate-500 mb-4"></p>
+      <form onsubmit="submitDecision(event)" class="space-y-4 text-xs">
+        <input type="hidden" id="decCandidateId" />
+        <input type="hidden" id="decType" />
+        <div>
+          <label id="decNoteLabel" class="block font-bold uppercase text-slate-600 mb-1.5">Notes / Interview Slots or Rejection Reason *</label>
+          <textarea id="decFeedback" rows="3" required placeholder="e.g., Available for 30-min technical round Tuesday 2 PM EST / Rate slightly above budget..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-teal focus:outline-none"></textarea>
+        </div>
+        <button id="decSubmitBtn" type="submit" class="w-full py-2.5 rounded-full bg-corp-navy hover:bg-corp-teal text-white font-bold uppercase tracking-wider transition">
+          Confirm &amp; Sync to SI Desk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://gncbszbmuuzgrxgcxvmn.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let activeMandateId = '';
+    let activePasscode = '';
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function maskName(fullName, id) {
+      const parts = (fullName || 'Candidate').trim().split(/\s+/);
+      const first = parts[0] || 'Candidate';
+      const lastInit = parts[1] ? parts[1][0].toUpperCase() + '.' : '';
+      return `${first} ${lastInit} (${id})`;
+    }
+
+    function riskPill(risk) {
+      if (risk === 'Red') return `<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-bold text-[10px]">&#128308; High Joining Risk</span>`;
+      if (risk === 'Amber') return `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">&#128993; Moderate Risk</span>`;
+      return `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">&#128994; High Joining Certainty</span>`;
+    }
+
+    async function handleOpenRoom(e) {
+      e.preventDefault();
+      const mid = document.getElementById('inputMandateId').value.trim().toUpperCase();
+      const code = document.getElementById('inputPasscode').value.trim();
+      await loadClientRoom(mid, code);
+    }
+
+    async function loadClientRoom(mandateId, passcode) {
+      const err = document.getElementById('gateError');
+      const btn = document.getElementById('openRoomBtn');
+      err.classList.add('hidden');
+      btn.disabled = true; btn.textContent = 'Verifying Access...';
+
+      const { data, error } = await sb.rpc('get_client_room_data', {
+        p_mandate_id: mandateId,
+        p_passcode: passcode
+      });
+
+      btn.disabled = false; btn.textContent = 'Unlock Live Shortlist →';
+
+      if (error || !data || data.error) {
+        err.textContent = (data && data.error) || (error && error.message) || 'Invalid Mandate ID or Passcode.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      activeMandateId = mandateId;
+      activePasscode = passcode;
+      renderRoom(data.mandate, data.candidates || []);
+      document.getElementById('gateView').classList.add('hidden');
+      document.getElementById('roomView').classList.remove('hidden');
+    }
+
+    async function refreshRoom() {
+      if (activeMandateId && activePasscode) {
+        await loadClientRoom(activeMandateId, activePasscode);
+      }
+    }
+
+    function lockRoom() {
+      activeMandateId = '';
+      activePasscode = '';
+      document.getElementById('roomView').classList.add('hidden');
+      document.getElementById('gateView').classList.remove('hidden');
+    }
+
+    function renderRoom(m, list) {
+      document.getElementById('roomMandateTitle').textContent = m.title;
+      document.getElementById('roomMandateIdBadge').textContent = `${m.id} • ${m.market}`;
+      document.getElementById('roomMandateSub').textContent = `${m.client} • ${m.division} • ${m.location}`;
+      document.getElementById('roomRateBadge').textContent = `Target Budget: ${m.rate}`;
+      document.getElementById('roomMarketPulse').textContent = m.market_pulse || 'Active search calibrated by SI IT Consulting technical leads. Every profile below has passed a live 10-minute screening call, rate alignment, and anti-proxy check.';
+
+      document.getElementById('kpiTotal').textContent = list.length;
+      document.getElementById('kpiVerified').textContent = list.filter(c => c.si_verified).length;
+      document.getElementById('kpiApproved').textContent = list.filter(c => c.client_decision === 'Approved for Interview').length;
+
+      const wrap = document.getElementById('candidatesContainer');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-2">
+          <div class="text-2xl">&#128269;</div>
+          <div class="font-display font-bold text-corp-navy">Calibration &amp; Vetting In Progress</div>
+          <p class="text-xs text-slate-500 max-w-md mx-auto">Our recruiting desk is currently conducting 10-minute technical screenings and live anti-proxy checks for this mandate. Verified top-3 scorecards will appear here automatically.</p>
+        </div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(c => {
+        const ratings = (c.skill_ratings || '').split(',').map(s => s.trim()).filter(Boolean);
+        const isApproved = c.client_decision === 'Approved for Interview';
+        const isRejected = c.client_decision === 'Rejected';
+
+        return `
+          <article class="bg-white rounded-2xl border ${isApproved ? 'border-emerald-400 ring-2 ring-emerald-100' : (isRejected ? 'border-red-200 opacity-75' : 'border-slate-200')} shadow-sm p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <!-- HEADER -->
+              <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="font-display text-lg font-bold text-corp-navy">${esc(maskName(c.candidate_name, c.id))}</h3>
+                    ${c.si_verified ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold border border-emerald-300">&#9989; SI Verified</span>' : '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Screened</span>'}
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5">${esc(c.location)} &bull; ${esc(c.work_auth)}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Pre-Negotiated Rate</div>
+                  <div class="text-sm font-extrabold text-corp-teal">${esc(c.expected_rate)}</div>
+                </div>
+              </div>
+
+              <!-- SKILL RATINGS + JOINING RISK METER -->
+              <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-corp-navy mb-2">Skill-by-Skill Scorecard</div>
+                  ${ratings.length ? `<div class="space-y-1">${ratings.map(r => {
+                    const [k, v] = r.split(':');
+                    return `<div class="flex justify-between gap-2 text-[11px]"><span class="text-slate-700">${esc(k)}</span><strong class="text-corp-teal">${esc(v || 'Verified')}</strong></div>`;
+                  }).join('')}</div>` : `<div class="text-[11px] text-slate-600">${esc(c.skills)}</div>`}
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-corp-navy">Joining Certainty Meter</div>
+                  <div>${riskPill(c.joining_risk)}</div>
+                  <p class="text-[11px] text-slate-600 leading-snug">${esc(c.risk_notes || 'Notice period, buyout flexibility, and compensation expectations confirmed.')}</p>
+                </div>
+              </div>
+
+              <!-- 4-LINE CALIBRATION NOTE -->
+              <div class="p-3.5 rounded-xl bg-sky-50/50 border border-sky-100 text-xs">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-corp-navy mb-1">Technical Calibration Summary</div>
+                <p class="text-slate-700 leading-relaxed whitespace-pre-line">${esc(c.notes)}</p>
+              </div>
+
+              <!-- 60-SEC VIDEO + RESUME LINKS -->
+              <div class="flex flex-wrap gap-2">
+                ${c.video_intro_url ? `<a href="${esc(c.video_intro_url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-bold transition">&#127909; Watch 60-Sec Video Intro</a>` : `<span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold">60-Sec Video Pending</span>`}
+                ${c.resume_url ? `<a href="${esc(c.resume_url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 border border-slate-300 text-corp-navy text-[11px] font-bold transition">&#128196; Open Resume PDF</a>` : ''}
+              </div>
+            </div>
+
+            <!-- CLIENT 1-CLICK DECISION BAR -->
+            <div class="pt-4 border-t border-slate-100">
+              ${isApproved ? `
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                  <strong>&#9989; Approved for Interview</strong>
+                  ${c.client_feedback ? `<div class="text-[11px] mt-0.5 text-emerald-800">Note: ${esc(c.client_feedback)}</div>` : ''}
+                </div>
+              ` : isRejected ? `
+                <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900">
+                  <strong>&#10060; Passed / Rejected</strong>
+                  ${c.client_feedback ? `<div class="text-[11px] mt-0.5 text-red-800">Reason: ${esc(c.client_feedback)}</div>` : ''}
+                </div>
+              ` : `
+                <div class="flex flex-wrap gap-2.5">
+                  <button onclick="openDecisionModal('${esc(c.id)}', 'Approved for Interview', '${esc(maskName(c.candidate_name, c.id))}')" class="flex-1 py-2.5 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider shadow-sm transition">
+                    &#9989; Approve for Interview
+                  </button>
+                  <button onclick="openDecisionModal('${esc(c.id)}', 'Rejected', '${esc(maskName(c.candidate_name, c.id))}')" class="py-2.5 px-4 rounded-full bg-white hover:bg-red-50 border border-red-300 text-red-700 text-xs font-bold uppercase tracking-wider transition">
+                    Reject + Reason
+                  </button>
+                </div>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDecisionModal(candId, decisionType, label) {
+      document.getElementById('decCandidateId').value = candId;
+      document.getElementById('decType').value = decisionType;
+      document.getElementById('decFeedback').value = '';
+      const isApp = decisionType === 'Approved for Interview';
+      document.getElementById('decModalTitle').textContent = isApp ? `Approve ${label} for Interview` : `Pass on ${label}`;
+      document.getElementById('decModalSub').textContent = isApp
+        ? 'Share preferred interview time slots or panel details. Our desk will lock the invite immediately.'
+        : 'A 1-line reason helps our recruiting desk calibrate the very next batch accurately.';
+      document.getElementById('decNoteLabel').textContent = isApp ? 'Preferred Interview Slots / Notes *' : 'Rejection Reason (For Calibration) *';
+      document.getElementById('decSubmitBtn').className = isApp
+        ? 'w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase tracking-wider transition'
+        : 'w-full py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider transition';
+      document.getElementById('decisionModal').classList.remove('hidden');
+    }
+
+    function closeDecisionModal() {
+      document.getElementById('decisionModal').classList.add('hidden');
+    }
+
+    async function submitDecision(e) {
+      e.preventDefault();
+      const btn = document.getElementById('decSubmitBtn');
+      btn.disabled = true; btn.textContent = 'Syncing Decision...';
+
+      const { data, error } = await sb.rpc('submit_client_decision', {
+        p_mandate_id: activeMandateId,
+        p_passcode: activePasscode,
+        p_candidate_id: document.getElementById('decCandidateId').value,
+        p_decision: document.getElementById('decType').value,
+        p_feedback: document.getElementById('decFeedback').value.trim()
+      });
+
+      btn.disabled = false; btn.textContent = 'Confirm & Sync to SI Desk';
+      if (error || (data && data.error)) {
+        return alert((data && data.error) || error.message);
+      }
+      closeDecisionModal();
+      await refreshRoom();
+    }
+
+    // Auto-unlock if shared via 1-click link: client-room.html?mandate=SI-ENG-202&code=SI2026
+    (function autoUnlockFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      const mid = p.get('mandate');
+      const code = p.get('code');
+      if (mid) document.getElementById('inputMandateId').value = mid.toUpperCase();
+      if (code) document.getElementById('inputPasscode').value = code;
+      if (mid && code) loadClientRoom(mid.toUpperCase(), code);
+    })();
+  </script>
+</body>
+</html>
