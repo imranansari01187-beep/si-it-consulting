@@ -36,8 +36,9 @@
   }
   </script>
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS & Supabase Cloud SDK -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -172,6 +173,11 @@
       transform: translateY(-4px);
       box-shadow: 0 22px 38px -16px rgba(15, 33, 86, 0.15);
     }
+
+    /* Highlighted Shareable Job Card (?job=...) */
+    .job-shared-highlight {
+      box-shadow: 0 0 0 3px #D99B26, 0 22px 38px -14px rgba(15, 33, 86, 0.22);
+    }
   </style>
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-corp-plum selection:text-white">
@@ -231,15 +237,19 @@
             <span>Portals Login</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div id="portalDropdownMenu" class="hidden absolute right-0 mt-2.5 w-60 bg-white rounded-2xl shadow-2xl border border-slate-200 py-2 z-50 text-left">
-            <div class="px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Select Workspace</div>
-            <a href="candidate-login.html" class="block px-4 py-2.5 hover:bg-purple-50 transition">
+          <div id="portalDropdownMenu" class="hidden absolute right-0 mt-2.5 w-64 bg-white rounded-2xl shadow-2xl border border-slate-200 py-2 z-50 text-left">
+            <div class="px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Select Cloud Workspace</div>
+            <a href="client-room.html" class="block px-4 py-2.5 hover:bg-emerald-50 transition">
+              <div class="text-xs font-bold text-emerald-700">Live Client Hiring Room &rarr;</div>
+              <div class="text-[10px] text-slate-500">Zero-login shortlist, 60s video &amp; 1-click approve</div>
+            </a>
+            <a href="candidate-login.html" class="block px-4 py-2.5 hover:bg-purple-50 transition border-t border-slate-100">
               <div class="text-xs font-bold text-corp-plum">Candidate Portal &rarr;</div>
-              <div class="text-[10px] text-slate-500">Apply &amp; track application status</div>
+              <div class="text-[10px] text-slate-500">Upload PDF resume &amp; track 5-stage progress</div>
             </a>
             <a href="employee-login.html" class="block px-4 py-2.5 hover:bg-cyan-50 transition border-t border-slate-100">
               <div class="text-xs font-bold text-corp-teal">Employee / Recruiter Login &rarr;</div>
-              <div class="text-[10px] text-slate-500">Assigned JDs, pipeline &amp; active status</div>
+              <div class="text-[10px] text-slate-500">AI Boolean kit, scorecards &amp; live status</div>
             </a>
             <a href="founder-login.html" class="block px-4 py-2.5 hover:bg-amber-50 transition border-t border-slate-100">
               <div class="text-xs font-bold text-corp-navy">Founder Super Login &rarr;</div>
@@ -248,7 +258,7 @@
           </div>
         </div>
 
-        <button onclick="openApplyModal('Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India')" class="cv-btn hidden sm:inline-flex items-center px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full whitespace-nowrap transition">
+        <button onclick="openApplyModal('Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India', '')" class="cv-btn hidden sm:inline-flex items-center px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider border rounded-full whitespace-nowrap transition">
           Submit CV
         </button>
         <a href="#hire" class="inline-flex items-center px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-white bg-corp-plum hover:bg-corp-plumHover rounded-full shadow-md whitespace-nowrap transition">
@@ -269,6 +279,7 @@
       <a href="#mandates" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Active Mandates</a>
       <a href="#leadership" onclick="this.parentElement.classList.add('hidden')" class="block py-1 hover:text-corp-teal">Leadership</a>
       <div class="pt-2 mt-2 border-t border-slate-200 space-y-2">
+        <a href="client-room.html" class="block py-1 text-emerald-700">Live Client Hiring Room (Zero-Login)</a>
         <a href="candidate-login.html" class="block py-1 text-corp-plum">Candidate Portal Login</a>
         <a href="employee-login.html" class="block py-1 text-corp-teal">Employee / Recruiter Login</a>
         <a href="founder-login.html" class="block py-1 text-corp-navy">Founder Super Login (Sohrab &amp; Imran)</a>
@@ -305,7 +316,7 @@
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-20 pb-28">
       <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-200 mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        USA (MSP &bull; C2C &bull; W2) &bull; Dubai (UAE) &bull; Pan-India Delivery
+        USA (MSP &bull; Split-Desk &bull; C2C/W2) &bull; Dubai (UAE) &bull; Pan-India Delivery
       </div>
 
       <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-extrabold text-white tracking-tight leading-[1.06] uppercase drop-shadow-lg mb-6">
@@ -314,7 +325,7 @@
       </h1>
 
       <p class="text-base sm:text-lg lg:text-xl text-slate-200 font-light max-w-3xl mx-auto leading-relaxed mb-9">
-        End-to-end <strong class="text-white font-semibold">Enterprise IT</strong>, <strong class="text-white font-semibold">Core Engineering (AutoCAD, Revit BIM &amp; STAAD-Pro)</strong>, and <strong class="text-white font-semibold">India Corporate Non-Tech</strong> recruitment—backed by Business Integra Group / MSP delivery pedigree within 24&ndash;48 hours.
+        End-to-end <strong class="text-white font-semibold">Enterprise IT</strong>, <strong class="text-white font-semibold">Core Engineering (AutoCAD, Revit BIM &amp; STAAD-Pro)</strong>, and <strong class="text-white font-semibold">India Corporate Non-Tech</strong> recruitment—delivered with SI Verified anti-proxy scorecards &amp; Zero-Login Client Hiring Rooms within 24&ndash;48 hours.
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-4">
@@ -323,6 +334,9 @@
         </a>
         <a href="#mandates" class="px-7 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white text-xs font-bold uppercase tracking-[0.14em] transition">
           Explore Active Mandates
+        </a>
+        <a href="client-room.html" class="px-6 py-3.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 backdrop-blur-md border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-[0.14em] transition">
+          Live Client Room
         </a>
       </div>
 
@@ -388,7 +402,7 @@
               Authoring Precision Hiring Stories
             </h3>
             <p class="text-sm text-slate-600 leading-relaxed mb-8">
-              In a market crowded with keyword-matching resume forwarders, we add practitioner judgment from Day One—pairing structured Boolean X-Ray sourcing with domain-calibrated 10-minute screening calls and sharp rate alignment.
+              In a market crowded with keyword-matching resume forwarders, we add practitioner judgment from Day One—pairing structured Boolean X-Ray sourcing with live anti-proxy video screening, honest Joining Risk Meters, and sharp rate alignment.
             </p>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
@@ -428,8 +442,8 @@
                 <div class="w-12 h-12 rounded-full bg-corp-teal text-white flex items-center justify-center mb-3 shadow-md">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
-                <div class="text-2xl font-extrabold text-slate-900">100%</div>
-                <div class="text-xs text-slate-500 mt-0.5">Human-screened &amp; verified submittals</div>
+                <div class="text-2xl font-extrabold text-slate-900">SI Verified</div>
+                <div class="text-xs text-slate-500 mt-0.5">Anti-proxy video &amp; blind scorecard standard</div>
               </div>
             </div>
           </div>
@@ -472,8 +486,8 @@
                 <span class="absolute top-1/2 -translate-y-1/2 -right-3.5 sm:-right-1.5 w-3 h-3 rounded-full bg-corp-teal ring-4 ring-white"></span>
                 <div class="bg-slate-100/90 hover:bg-corp-ice transition rounded-xl p-5 sm:p-6 text-right border border-slate-200/70">
                   <div class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-1">North America Delivery</div>
-                  <div class="text-base sm:text-lg font-bold text-slate-900">US Enterprise IT &amp; Core Engineering Desk</div>
-                  <p class="text-xs text-slate-600 mt-1">Supporting Tier-1 Prime Vendors &amp; MSPs across C2C, W2 Hourly, Contract-to-Hire &amp; Direct Hire in EST, CST &amp; PST.</p>
+                  <div class="text-base sm:text-lg font-bold text-slate-900">US Enterprise IT &amp; Split-Desk Partner</div>
+                  <p class="text-xs text-slate-600 mt-1">Supporting Tier-1 Prime Vendors &amp; US boutique agencies across Offshore Split-Desk, C2C/W2 &amp; Direct Hire in EST, CST &amp; PST.</p>
                 </div>
               </div>
 
@@ -577,7 +591,7 @@
             Future is brighter when your team is prepared
           </h2>
           <p class="text-base text-slate-600 font-light leading-relaxed mb-7">
-            We help US Prime Vendors, Dubai EPC firms, and Indian enterprises navigate urgent hiring mandates with calibrated shortlists, verified technical screening, and zero resume clutter.
+            We help US Prime Vendors, Dubai EPC firms, and Indian enterprises navigate urgent hiring mandates with calibrated shortlists, live Client Hiring Rooms, and zero resume clutter.
           </p>
           <a href="#standards" class="inline-flex items-center px-6 py-2.5 rounded-full border-2 border-corp-teal text-corp-teal hover:bg-corp-teal hover:text-white text-xs font-bold uppercase tracking-wider transition">
             Our Standards &rarr;
@@ -590,8 +604,8 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-slate-900 text-base mb-1">Enterprise MSP &amp; Vendor Rigor</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">Built on Business Integra Group / People Integra MSP standards for SLA compliance and client coordination.</p>
+              <h3 class="font-bold text-slate-900 text-base mb-1">Zero-Login Live Client Hiring Room</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">Review blind scorecards, 60-sec video intros, and approve interviews in 1 click without email clutter.</p>
             </div>
           </div>
 
@@ -600,8 +614,8 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-slate-900 text-base mb-1">Engineer-Led Technical Vetting</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">B.Tech Civil Engineering leadership with verified AutoCAD, Revit BIM &amp; STAAD-Pro expertise screening every technical profile.</p>
+              <h3 class="font-bold text-slate-900 text-base mb-1">&ldquo;SI Verified&rdquo; Anti-Proxy Vetting</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">Live camera ID checks, 60-second unedited project intros, and practitioner technical calibration on every submittal.</p>
             </div>
           </div>
 
@@ -610,8 +624,8 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-slate-900 text-base mb-1">Rate Negotiation &amp; Deal Closure</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">Sharp C2C, W2, and Direct Hire rate alignment honed across three US staffing firms—minimizing offer drop-offs.</p>
+              <h3 class="font-bold text-slate-900 text-base mb-1">Joining Certainty &amp; Risk Meter</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">Honest Green / Amber / Red notice, buyout, relocation, and competing-offer scoring to stop post-offer drop-offs.</p>
             </div>
           </div>
 
@@ -620,8 +634,8 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-slate-900 text-base mb-1">Transparency in Everything We Do</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">Clear bill rates, verified visa/notice status, and honest 4-line assessment summaries on every submittal.</p>
+              <h3 class="font-bold text-slate-900 text-base mb-1">Pre-Search Market Reality Pulse</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">Day-1 salary/rate reality checks and 1-page blind scorecards so hiring managers decide in 20 seconds.</p>
             </div>
           </div>
         </div>
@@ -842,8 +856,8 @@
           <ul class="space-y-3 text-sm text-slate-700">
             <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-corp-teal/15 text-corp-teal flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span><span><strong class="text-corp-navy">MSP &amp; Tier-1 Vendor Alignment:</strong> Submittals formatted to Business Integra Group / enterprise VMS compliance standards.</span></li>
             <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-corp-teal/15 text-corp-teal flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span><span><strong class="text-corp-navy">Domain-Accurate Engineering Screening:</strong> Direct validation of AutoCAD, Revit BIM, STAAD-Pro, CAD/CAM &amp; site execution depth.</span></li>
-            <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-corp-teal/15 text-corp-teal flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span><span><strong class="text-corp-navy">Branded Blind Submittals &amp; Rate Lock:</strong> Standardized 4-line assessment cover sheets with pre-negotiated C2C/W2/CTC rates.</span></li>
-            <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-corp-teal/15 text-corp-teal flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span><span><strong class="text-corp-navy">Verified Visa &amp; Notice Reliability:</strong> Pre-checked USC/GC/H1B/EAD authorization and India notice-period transparency.</span></li>
+            <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-corp-teal/15 text-corp-teal flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span><span><strong class="text-corp-navy">1-Page Blind Scorecards &amp; 60s Video:</strong> Standardized 4-line assessment cover sheets with anti-proxy verification &amp; pre-locked rates.</span></li>
+            <li class="flex items-start gap-3"><span class="w-5 h-5 rounded-full bg-corp-teal/15 text-corp-teal flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span><span><strong class="text-corp-navy">Verified Visa &amp; Joining Risk Transparency:</strong> Pre-checked USC/GC/H1B/EAD status and honest India/Dubai buyout readiness.</span></li>
           </ul>
         </div>
 
@@ -864,15 +878,15 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 8. ACTIVE & EVERGREEN TALENT MANDATES (INTERACTIVE JOB BOARD)         -->
+  <!-- 8. ACTIVE & EVERGREEN TALENT MANDATES (LIVE SUPABASE CLOUD JOB BOARD) -->
   <!-- ===================================================================== -->
   <section id="mandates" class="py-20 bg-corp-ice border-y border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-corp-teal mb-1">Continuous Sourcing Desk</div>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-corp-teal mb-1">Live Cloud Sourcing Desk</div>
           <h2 class="font-display text-3xl font-bold text-corp-navy">Active &amp; Evergreen Talent Mandates</h2>
-          <p class="text-sm text-slate-600 mt-1">High-demand roles across USA, Dubai, and India where our sourcing pods continuously build pre-vetted pipelines.</p>
+          <p class="text-sm text-slate-600 mt-1">Synced live from Founder HQ across USA, Dubai, and India. Apply with PDF resume or copy a direct shareable job link.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -886,6 +900,12 @@
         </div>
       </div>
 
+      <!-- Direct Shared URL Banner (?job=...) -->
+      <div id="sharedJobBanner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="text-amber-950"><strong>Direct Mandate Link Opened:</strong> Highlighted first below for quick application.</div>
+        <button onclick="clearSharedJob()" class="px-3.5 py-1.5 rounded-full bg-white border border-amber-300 font-bold text-amber-900 hover:bg-amber-100 transition">Show All Mandates</button>
+      </div>
+
       <div class="flex flex-wrap gap-2 mb-8">
         <button onclick="setDivisionFilter('ALL')" data-div="ALL" class="div-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-corp-navy text-white shadow-sm transition">All Mandates</button>
         <button onclick="setDivisionFilter('Enterprise IT')" data-div="Enterprise IT" class="div-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-slate-700 border border-slate-300 hover:border-corp-navy transition">Enterprise IT &amp; Tech</button>
@@ -893,12 +913,14 @@
         <button onclick="setDivisionFilter('India Non-Tech')" data-div="India Non-Tech" class="div-tab px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-slate-700 border border-slate-300 hover:border-corp-navy transition">India Non-Tech &amp; Corporate</button>
       </div>
 
-      <div id="jobsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="jobsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-sm text-slate-500">Loading live cloud mandates...</div>
+      </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 9. LEADERSHIP + CLIENT INTAKE PORTAL                                  -->
+  <!-- 9. LEADERSHIP + CLIENT INTAKE PORTAL (DIRECT TO SUPABASE FOUNDER HQ)  -->
   <!-- ===================================================================== -->
   <section id="leadership" class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -957,7 +979,7 @@
           <div class="mb-6">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-corp-plum mb-1">Client &amp; Prime Vendor Intake</div>
             <h3 class="font-display text-2xl font-bold text-corp-navy">Submit a Hiring Requirement</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">Share your mandate details below to receive calibrated profiles within 24&ndash;48 hours.</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Routes directly into Founder HQ. Receive a Pre-Search Market Pulse and calibrated shortlists within 24&ndash;48 hours.</p>
           </div>
 
           <form id="clientForm" onsubmit="handleClientSubmit(event)" class="space-y-4">
@@ -996,13 +1018,14 @@
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Market *</label>
                 <select name="market" required class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-corp-teal focus:outline-none">
                   <option value="USA">USA</option>
-                  <option value="Dubai / UAE">Dubai / UAE</option>
+                  <option value="Dubai">Dubai / UAE</option>
                   <option value="India">India</option>
                 </select>
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Model *</label>
                 <select name="engagement" required class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-corp-teal focus:outline-none">
+                  <option value="Offshore Split-Desk / RPO">Offshore Split-Desk / RPO</option>
                   <option value="US C2C / W2 Contract">US C2C / W2 Contract</option>
                   <option value="Contract-to-Hire">Contract-to-Hire</option>
                   <option value="Permanent / Direct Hire">Permanent / Direct Hire</option>
@@ -1016,7 +1039,7 @@
               <textarea name="jd_details" rows="3" required placeholder="Share role title, location/hybrid policy, key skills, and target bill rate or CTC band..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-corp-teal focus:outline-none"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-3.5 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
+            <button id="clientSubmitBtn" type="submit" class="w-full py-3.5 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
               Submit Requirement to Recruiting Desk
             </button>
             <p id="clientFormStatus" class="text-xs font-semibold text-center hidden"></p>
@@ -1072,7 +1095,7 @@
             <a href="candidate-login.html" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-corp-teal hover:bg-corp-navy text-white text-xs font-bold uppercase tracking-wider shadow-md transition">
               Candidate Portal &raquo;
             </a>
-            <button onclick="openApplyModal('Join SI Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-corp-navy text-corp-navy hover:bg-corp-navy hover:text-white text-xs font-bold uppercase tracking-wider transition">
+            <button onclick="openApplyModal('Join SI Global Talent Network', 'Enterprise IT & Digital', 'USA / Dubai / India', '')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-corp-navy text-corp-navy hover:bg-corp-navy hover:text-white text-xs font-bold uppercase tracking-wider transition">
               Quick Submit CV
             </button>
           </div>
@@ -1106,8 +1129,8 @@
         <a href="#hire" class="px-7 py-3 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-widest shadow-lg transition">
           Partner With Us
         </a>
-        <a href="candidate-login.html" class="px-7 py-3 rounded-full border border-white/40 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-widest transition">
-          Candidate Portal
+        <a href="client-room.html" class="px-7 py-3 rounded-full border border-amber-300/50 hover:bg-amber-400/20 text-amber-200 text-xs font-bold uppercase tracking-widest transition">
+          Live Client Room
         </a>
       </div>
     </div>
@@ -1120,7 +1143,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 12. COSMIC STARRY EXECUTIVE FOOTER                                    -->
+  <!-- 12. COSMIC STARRY EXECUTIVE FOOTER (CLEAN — NO EXPOSED MINI-ATS)      -->
   <!-- ===================================================================== -->
   <footer class="starry-footer text-slate-300 pt-14 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1148,7 +1171,7 @@
         <div>
           <h4 class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white mb-4">Global Desks</h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
-            <li><a href="#mandates" class="hover:text-cyan-300 transition">USA (C2C / W2 / MSP)</a></li>
+            <li><a href="#mandates" class="hover:text-cyan-300 transition">USA (Split-Desk / C2C / W2)</a></li>
             <li><a href="#mandates" class="hover:text-cyan-300 transition">Dubai &amp; UAE (GCC)</a></li>
             <li><a href="#mandates" class="hover:text-cyan-300 transition">Pan-India Domestic</a></li>
           </ul>
@@ -1158,18 +1181,18 @@
           <h4 class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white mb-4">Connections</h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
             <li><a href="#hire" class="hover:text-cyan-300 transition">Submit Requirement</a></li>
-            <li><button onclick="openApplyModal('General Talent Pipeline', 'Enterprise IT & Digital', 'Global')" class="hover:text-cyan-300 transition">Submit Resume</button></li>
+            <li><button onclick="openApplyModal('General Talent Pipeline', 'Enterprise IT & Digital', 'Global', '')" class="hover:text-cyan-300 transition">Submit Resume (PDF)</button></li>
             <li><a href="#mandates" class="hover:text-cyan-300 transition">Active Mandates</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white mb-4">Workspaces</h4>
+          <h4 class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white mb-4">Cloud Workspaces</h4>
           <ul class="space-y-2 text-xs text-slate-300">
+            <li><a href="client-room.html" class="hover:text-emerald-300 transition font-semibold text-emerald-300">Live Client Hiring Room &rarr;</a></li>
             <li><a href="candidate-login.html" class="hover:text-fuchsia-300 transition font-semibold">Candidate Portal &rarr;</a></li>
             <li><a href="employee-login.html" class="hover:text-cyan-300 transition font-semibold">Employee Login &rarr;</a></li>
             <li><a href="founder-login.html" class="hover:text-amber-300 transition font-semibold text-amber-200">Founder Super Login &rarr;</a></li>
-            <li><button onclick="toggleAtsDrawer()" class="hover:text-cyan-300 transition text-left text-[11px] text-slate-400">Quick Mini-ATS Drawer</button></li>
           </ul>
         </div>
 
@@ -1194,25 +1217,37 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
         <div class="flex items-center gap-3">
-          <a href="#hire" class="w-8 h-8 rounded-full bg-corp-teal/25 hover:bg-corp-teal text-white flex items-center justify-center font-bold transition" title="LinkedIn / Connect">in</a>
-          <a href="#hire" class="w-8 h-8 rounded-full bg-white/10 hover:bg-corp-plum text-white flex items-center justify-center font-bold transition" title="Contact Desk">@</a>
+          <!-- Replace with your exact LinkedIn Company Page URL when live -->
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="w-8 h-8 rounded-full bg-corp-teal/25 hover:bg-corp-teal text-white flex items-center justify-center font-bold transition" title="LinkedIn Company Page">in</a>
+          <a href="mailto:hello@siitconsulting.com" class="w-8 h-8 rounded-full bg-white/10 hover:bg-corp-plum text-white flex items-center justify-center font-bold transition" title="Email SI IT Consulting">@</a>
         </div>
         <div>&copy; 2026 SI IT Consulting &amp; Staffing. All Rights Reserved.</div>
       </div>
     </div>
   </footer>
 
-  <!-- CANDIDATE APPLY MODAL -->
+  <!-- CANDIDATE APPLY MODAL (DIRECT SUPABASE CLOUD + PDF RESUME UPLOAD + CAL.COM LINK) -->
   <div id="applyModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto border-t-4 border-corp-plum">
       <button onclick="closeApplyModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">&times;</button>
-      <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-corp-teal">Candidate Fast-Track</div>
+      <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-corp-teal">Candidate Cloud Fast-Track</div>
       <h3 id="applyModalTitle" class="font-display text-xl font-bold text-corp-navy mt-1">Apply for Mandate</h3>
-      <p id="applyModalSub" class="text-xs text-slate-500 mb-5">Submit your details for rapid recruiter screening.</p>
+      <p id="applyModalSub" class="text-xs text-slate-500 mb-5">Upload your PDF/DOCX resume directly into our live recruiting desk.</p>
 
-      <form id="candidateForm" onsubmit="handleCandidateSubmit(event)" class="space-y-4">
+      <!-- SUCCESS STATE WITH CAL.COM SCREENING BOOKING -->
+      <div id="applySuccessBox" class="hidden p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs space-y-3">
+        <div class="font-display font-bold text-emerald-900 text-base">&#9989; Profile &amp; Resume Uploaded to Cloud ATS!</div>
+        <p class="text-emerald-800 leading-relaxed">Our recruiting desk has received your profile. To fast-track your <strong>SI Verified</strong> calibration, book a 10-minute screening call or sign in to the Candidate Portal with the same email to track live progress.</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a id="calScreeningLink" href="https://cal.com/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-corp-navy hover:bg-corp-teal text-white font-bold transition">Book 10-Min Screening Slot &rarr;</a>
+          <a href="candidate-login.html" class="px-4 py-2 rounded-full bg-white border border-emerald-300 text-emerald-900 font-bold hover:bg-emerald-100 transition">Track Live Status</a>
+        </div>
+      </div>
+
+      <form id="candidateForm" onsubmit="handleCandidateSubmit(event)" class="space-y-3.5">
         <input type="hidden" id="applyJobTitle" name="job_title" />
-        <div class="grid sm:grid-cols-2 gap-4">
+        <input type="hidden" id="applyMandateId" name="mandate_id" />
+        <div class="grid sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name *</label>
             <input type="text" name="full_name" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
@@ -1222,78 +1257,61 @@
             <input type="email" name="email" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
         </div>
-        <div class="grid sm:grid-cols-2 gap-4">
+        <div class="grid sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone / WhatsApp *</label>
             <input type="text" name="phone" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Current City &amp; Country *</label>
-            <input type="text" name="location" required placeholder="e.g., Austin TX / Pune India" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
+            <input type="text" name="location" required placeholder="e.g., Austin TX / Dubai / Pune" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
         </div>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Hiring Division *</label>
-            <select id="applyDivision" name="division" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
-              <option value="Enterprise IT & Digital">Enterprise IT &amp; Digital</option>
-              <option value="Core Engineering & Industrial">Core Engineering &amp; Industrial</option>
-              <option value="India Non-Tech & Corporate">India Non-Tech &amp; Corporate</option>
-            </select>
-          </div>
+        <div class="grid sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Work Auth / Notice Period *</label>
             <input type="text" name="work_auth" required placeholder="USC / H1B / 15 Days Notice" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
           </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Expected Rate / CTC *</label>
+            <input type="text" name="expected_rate" required placeholder="$75/hr C2C / 18 LPA" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
+          </div>
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Skills, Experience, LinkedIn &amp; Rate/CTC *</label>
-          <textarea name="summary" rows="3" required placeholder="Years of exp, core skills, LinkedIn URL, expected hourly rate or annual CTC..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg"></textarea>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Core Technical Skills *</label>
+          <input type="text" name="skills" required placeholder="e.g., AWS, Kubernetes OR AutoCAD, Revit BIM, STAAD-Pro" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white font-bold text-xs uppercase tracking-widest transition">
-          Submit Candidate Profile
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Upload Resume (PDF / DOCX) *</label>
+          <input id="candidateResumeFile" type="file" accept=".pdf,.doc,.docx" required class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-slate-50" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Brief Project Highlight &amp; LinkedIn *</label>
+          <textarea name="summary" rows="2" required placeholder="Years of exp, key project delivered, and LinkedIn URL..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg"></textarea>
+        </div>
+        <button id="candidateSubmitBtn" type="submit" class="w-full py-3 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white font-bold text-xs uppercase tracking-widest transition">
+          Submit Profile &amp; Upload Resume
         </button>
         <p id="candidateFormStatus" class="text-xs font-semibold text-center hidden"></p>
       </form>
     </div>
   </div>
 
-  <!-- FOUNDER MINI-ATS & WEB3FORMS CONSOLE DRAWER -->
-  <div id="atsDrawer" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex justify-end">
-    <div class="bg-white w-full max-w-2xl h-full overflow-y-auto p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-corp-teal">Internal Operations Console</span>
-          <h3 class="font-display text-xl font-bold text-corp-navy">Founder Mini-ATS &amp; Live Gmail Setup</h3>
-        </div>
-        <button onclick="toggleAtsDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">&times;</button>
-      </div>
-
-      <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 mb-6">
-        <div class="text-xs font-bold text-corp-navy mb-1">Connect Live Gmail Notifications (Free Web3Forms)</div>
-        <p class="text-xs text-slate-600 mb-3">Paste your free Access Key from <strong>web3forms.com</strong> so every Client &amp; Candidate submission forwards straight to your Gmail while also saving locally below.</p>
-        <div class="flex gap-2">
-          <input id="web3KeyInput" type="text" placeholder="Paste Web3Forms Access Key here..." class="flex-1 px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg" />
-          <button onclick="saveWeb3Key()" class="px-4 py-2 bg-corp-navy text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-corp-teal">Save</button>
-        </div>
-        <p id="keySavedMsg" class="text-[11px] text-emerald-700 font-semibold mt-1.5 hidden">Access Key saved! Live Gmail routing is active.</p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div class="flex gap-2">
-          <button onclick="switchAtsTab('candidates')" id="tabCandidates" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-corp-navy text-white">Candidates (<span id="candCount">0</span>)</button>
-          <button onclick="switchAtsTab('clients')" id="tabClients" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Client Leads (<span id="clientCount">0</span>)</button>
-        </div>
-        <button onclick="exportAtsCsv()" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-600 text-white hover:bg-emerald-700">
-          Export CSV
-        </button>
-      </div>
-
-      <div id="atsList" class="space-y-3"></div>
-    </div>
-  </div>
-
   <script>
+    // =========================================================================
+    // SUPABASE CLOUD CONFIG
+    // =========================================================================
+    const SUPABASE_URL = 'https://gncbszbmuuzgrxgcxvmn.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
+    const CAL_BOOKING_URL = 'https://cal.com/'; // <-- Replace with your real Cal.com / Calendly link when ready
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    document.getElementById('calScreeningLink').href = CAL_BOOKING_URL;
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
     // Header Transparent-to-Solid Scroll Behavior
     const headerEl = document.getElementById('mainHeader');
     function updateHeaderOnScroll() {
@@ -1324,93 +1342,49 @@
       }
     }
 
-    // Active & Evergreen Mandates Data
-    const MANDATES = [
-      {
-        id: 'SI-IT-101',
-        title: 'Senior AWS Cloud & Kubernetes Architect',
-        division: 'Enterprise IT',
-        market: 'USA',
-        location: 'Dallas, TX (Hybrid)',
-        model: 'C2C / W2 ($80–$90/hr)',
-        skills: ['AWS', 'EKS / Kubernetes', 'Terraform', 'CI/CD']
-      },
-      {
-        id: 'SI-IT-102',
-        title: 'Java Microservices & Spring Boot Lead',
-        division: 'Enterprise IT',
-        market: 'India',
-        location: 'Bengaluru / Hyderabad',
-        model: 'Permanent (22–30 LPA)',
-        skills: ['Java 17', 'Spring Boot', 'Kafka', 'AWS']
-      },
-      {
-        id: 'SI-IT-103',
-        title: 'SAP S/4HANA FICO Functional Consultant',
-        division: 'Enterprise IT',
-        market: 'Dubai',
-        location: 'Dubai, UAE (On-Site)',
-        model: 'Direct Hire / Relocation',
-        skills: ['SAP FICO', 'S/4HANA', 'GL/AP/AR', 'GCC VAT']
-      },
-      {
-        id: 'SI-ENG-201',
-        title: 'Senior Mechanical Design Engineer (EV & CAD)',
-        division: 'Core Engineering',
-        market: 'India',
-        location: 'Pune / Chennai',
-        model: 'Permanent (10–16 LPA)',
-        skills: ['SolidWorks', 'AutoCAD', 'CATIA V5', 'GD&T']
-      },
-      {
-        id: 'SI-ENG-202',
-        title: 'Civil & Structural BIM Project Engineer',
-        division: 'Core Engineering',
-        market: 'Dubai',
-        location: 'Dubai / Abu Dhabi, UAE',
-        model: 'Project Contract / Direct',
-        skills: ['Revit BIM', 'STAAD-Pro', 'AutoCAD Civil 3D', 'EPC']
-      },
-      {
-        id: 'SI-ENG-203',
-        title: 'Controls & PLC/SCADA Automation Engineer',
-        division: 'Core Engineering',
-        market: 'USA',
-        location: 'Detroit, MI (On-Site)',
-        model: 'C2C / W2 ($65–$75/hr)',
-        skills: ['Allen-Bradley PLC', 'SCADA', 'Robotics', 'Manufacturing']
-      },
-      {
-        id: 'SI-NT-301',
-        title: 'Enterprise B2B SaaS Sales Manager',
-        division: 'India Non-Tech',
-        market: 'India',
-        location: 'Bengaluru / Gurugram',
-        model: 'Permanent (12–18 LPA)',
-        skills: ['B2B Sales', 'Enterprise Closing', 'CRM', 'Key Accounts']
-      },
-      {
-        id: 'SI-NT-302',
-        title: 'Chartered Accountant (FP&A & Audit Lead)',
-        division: 'India Non-Tech',
-        market: 'India',
-        location: 'Mumbai / Delhi NCR',
-        model: 'Permanent (14–20 LPA)',
-        skills: ['CA Qualified', 'FP&A', 'GST & Tax', 'Statutory Audit']
-      },
-      {
-        id: 'SI-NT-303',
-        title: 'Supply Chain & Procurement Operations Lead',
-        division: 'India Non-Tech',
-        market: 'India',
-        location: 'Ahmedabad / Hyderabad',
-        model: 'Permanent (9–14 LPA)',
-        skills: ['Vendor Mgmt', 'Logistics', 'SAP MM', 'Inventory Ops']
-      }
+    // Fallback Evergreen Mandates (only used if cloud table is empty)
+    const FALLBACK_MANDATES = [
+      { id: 'SI-IT-101', title: 'Senior AWS Cloud & Kubernetes Architect', division: 'Enterprise IT', market: 'USA', location: 'Dallas, TX (Hybrid)', rate: 'C2C / W2 ($80–$90/hr)', skills: ['AWS', 'EKS / Kubernetes', 'Terraform', 'CI/CD'] },
+      { id: 'SI-ENG-202', title: 'Civil & Structural BIM Project Engineer', division: 'Core Engineering', market: 'Dubai', location: 'Dubai / Abu Dhabi, UAE', rate: 'Project Contract / Direct', skills: ['Revit BIM', 'STAAD-Pro', 'AutoCAD Civil 3D', 'EPC'] },
+      { id: 'SI-NT-301', title: 'Enterprise B2B SaaS Sales Manager', division: 'India Non-Tech', market: 'India', location: 'Bengaluru / Gurugram', rate: 'Permanent (12–18 LPA)', skills: ['B2B Sales', 'Enterprise Closing', 'CRM', 'Key Accounts'] }
     ];
 
+    let liveMandates = [];
     let activeDivision = 'ALL';
-    let currentAtsTab = 'candidates';
+    let sharedJobId = (new URLSearchParams(window.location.search).get('job') || '').toUpperCase();
+
+    function normalizeDivision(divText) {
+      const d = String(divText || '').toLowerCase();
+      if (d.includes('eng') || d.includes('bim') || d.includes('epc') || d.includes('civil') || d.includes('mech')) return 'Core Engineering';
+      if (d.includes('non-tech') || d.includes('non tech') || d.includes('corp') || d.includes('sales') || d.includes('finance')) return 'India Non-Tech';
+      return 'Enterprise IT';
+    }
+
+    async function loadCloudMandates() {
+      const { data, error } = await sb.from('mandates')
+        .select('id, title, division, market, location, rate, priority, skills, created_at')
+        .eq('is_public', true)
+        .order('created_at', { ascending: false });
+
+      if (!error && data && data.length > 0) {
+        liveMandates = data;
+      } else {
+        liveMandates = FALLBACK_MANDATES;
+      }
+      renderJobs();
+
+      if (sharedJobId && liveMandates.some(m => m.id.toUpperCase() === sharedJobId)) {
+        document.getElementById('sharedJobBanner').classList.remove('hidden');
+        document.getElementById('mandates').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function clearSharedJob() {
+      sharedJobId = '';
+      document.getElementById('sharedJobBanner').classList.add('hidden');
+      window.history.replaceState({}, '', window.location.pathname + '#mandates');
+      renderJobs();
+    }
 
     function setDivisionFilter(div) {
       activeDivision = div;
@@ -1429,12 +1403,18 @@
       const mkt = document.getElementById('marketFilter').value;
       const grid = document.getElementById('jobsGrid');
 
-      const filtered = MANDATES.filter(job => {
-        const matchDiv = activeDivision === 'ALL' || job.division === activeDivision;
-        const matchMkt = mkt === 'ALL' || job.market === mkt;
-        const matchText = !q || job.title.toLowerCase().includes(q) || job.location.toLowerCase().includes(q) || job.skills.some(s => s.toLowerCase().includes(q));
+      let filtered = liveMandates.filter(job => {
+        const normDiv = normalizeDivision(job.division);
+        const skillsArr = Array.isArray(job.skills) ? job.skills : String(job.skills || '').split(',').map(s => s.trim()).filter(Boolean);
+        const matchDiv = activeDivision === 'ALL' || normDiv === activeDivision;
+        const matchMkt = mkt === 'ALL' || String(job.market || '').toLowerCase().includes(mkt.toLowerCase());
+        const matchText = !q || (job.title || '').toLowerCase().includes(q) || (job.location || '').toLowerCase().includes(q) || skillsArr.some(s => s.toLowerCase().includes(q));
         return matchDiv && matchMkt && matchText;
       });
+
+      if (sharedJobId) {
+        filtered.sort((a, b) => (b.id.toUpperCase() === sharedJobId ? 1 : 0) - (a.id.toUpperCase() === sharedJobId ? 1 : 0));
+      }
 
       if (!filtered.length) {
         grid.innerHTML = '<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-sm text-slate-500">No matching mandates found. Submit your resume to join our priority global talent pipeline.</div>';
@@ -1442,29 +1422,47 @@
       }
 
       grid.innerHTML = filtered.map(job => {
-        const accent = job.division === 'Enterprise IT' ? 'border-t-corp-navy text-corp-navy bg-blue-50' : (job.division === 'Core Engineering' ? 'border-t-corp-teal text-corp-teal bg-cyan-50' : 'border-t-corp-copper text-corp-copper bg-orange-50');
-        const borderTop = accent.split(' ')[0];
+        const normDiv = normalizeDivision(job.division);
+        const skillsArr = Array.isArray(job.skills) ? job.skills : String(job.skills || '').split(',').map(s => s.trim()).filter(Boolean);
+        const isShared = sharedJobId && job.id.toUpperCase() === sharedJobId;
+        const accent = normDiv === 'Enterprise IT' ? 'border-t-corp-navy text-corp-navy bg-blue-50' : (normDiv === 'Core Engineering' ? 'border-t-corp-teal text-corp-teal bg-cyan-50' : 'border-t-corp-copper text-corp-copper bg-orange-50');
+        const borderTop = isShared ? 'border-t-corp-gold job-shared-highlight' : accent.split(' ')[0];
         const badgeStyle = accent.split(' ').slice(1).join(' ');
-        const safeTitle = job.title.replace(/'/g, "\\'");
+        const shareUrl = `${window.location.origin}${window.location.pathname}?job=${encodeURIComponent(job.id)}`;
+        const safeTitle = esc(job.title).replace(/'/g, "\\'");
+
         return `
           <div class="corp-card bg-white rounded-2xl border border-slate-200 border-t-4 ${borderTop} p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeStyle}">${job.division}</span>
-                <span class="text-xs font-bold text-slate-500">${job.market}</span>
+                <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeStyle}">${esc(job.division)}</span>
+                <span class="text-xs font-bold text-slate-500">${esc(job.market)}</span>
               </div>
-              <h3 class="font-bold text-corp-navy text-base mb-1.5">${job.title}</h3>
-              <p class="text-xs text-slate-500 mb-4">${job.location} &bull; <strong class="text-slate-700">${job.model}</strong></p>
+              <h3 class="font-bold text-corp-navy text-base mb-1.5">${esc(job.title)}</h3>
+              <p class="text-xs text-slate-500 mb-4">${esc(job.location)} &bull; <strong class="text-slate-700">${esc(job.rate || job.model || '')}</strong></p>
               <div class="flex flex-wrap gap-1.5 mb-5">
-                ${job.skills.map(s => `<span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded-full text-[11px] font-medium">${s}</span>`).join('')}
+                ${skillsArr.map(s => `<span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded-full text-[11px] font-medium">${esc(s)}</span>`).join('')}
               </div>
             </div>
-            <button onclick="openApplyModal('${safeTitle}', '${job.division}', '${job.market}')" class="w-full py-2.5 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-wider transition">
-              Apply Now (${job.id})
-            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="openApplyModal('${safeTitle}', '${esc(job.division)}', '${esc(job.market)}', '${esc(job.id)}')" class="flex-1 py-2.5 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-wider transition">
+                Apply (${esc(job.id)})
+              </button>
+              <button onclick="copyJobLink('${esc(shareUrl)}', this)" class="px-3.5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-corp-navy text-xs font-bold transition" title="Copy direct job link for LinkedIn/WhatsApp">
+                Share
+              </button>
+            </div>
           </div>
         `;
       }).join('');
+    }
+
+    function copyJobLink(url, btn) {
+      navigator.clipboard.writeText(url).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => btn.textContent = old, 1600);
+      });
     }
 
     function prefillClientForm(division) {
@@ -1472,14 +1470,14 @@
       document.getElementById('hire').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function openApplyModal(title, division, market) {
+    function openApplyModal(title, division, market, mandateId) {
       document.getElementById('applyModalTitle').textContent = title;
       document.getElementById('applyModalSub').textContent = `${division} • ${market} Pipeline`;
       document.getElementById('applyJobTitle').value = `${title} (${market})`;
-      const divSelect = document.getElementById('applyDivision');
-      for (let opt of divSelect.options) {
-        if (opt.value.includes(division)) divSelect.value = opt.value;
-      }
+      document.getElementById('applyMandateId').value = mandateId || '';
+      document.getElementById('applySuccessBox').classList.add('hidden');
+      document.getElementById('candidateForm').classList.remove('hidden');
+      document.getElementById('candidateFormStatus').classList.add('hidden');
       document.getElementById('applyModal').classList.remove('hidden');
     }
 
@@ -1487,118 +1485,100 @@
       document.getElementById('applyModal').classList.add('hidden');
     }
 
-    async function sendToWeb3Forms(payload) {
-      const key = localStorage.getItem('si_web3forms_key');
-      if (!key) return;
-      try {
-        await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ access_key: key, ...payload })
-        });
-      } catch (e) {
-        console.warn('Web3Forms sync skipped:', e);
-      }
-    }
-
+    // Client Intake -> Directly into Supabase client_inquiries (Founder HQ Inbox)
     async function handleClientSubmit(e) {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      const entry = Object.fromEntries(fd.entries());
-      entry.id = 'CL-' + Date.now().toString().slice(-5);
-      entry.date = new Date().toLocaleDateString();
-
-      const existing = JSON.parse(localStorage.getItem('si_ats_clients') || '[]');
-      existing.unshift(entry);
-      localStorage.setItem('si_ats_clients', JSON.stringify(existing));
-
-      await sendToWeb3Forms({ subject: `Client Mandate: ${entry.company_name} (${entry.division})`, ...entry });
-
+      const btn = document.getElementById('clientSubmitBtn');
       const status = document.getElementById('clientFormStatus');
-      status.textContent = 'Requirement received! Our founding delivery desk will respond with calibrated profiles within 24–48 hours.';
-      status.className = 'text-xs font-semibold text-center text-emerald-700 mt-2 block';
-      e.target.reset();
-      refreshAtsUI();
-    }
+      btn.disabled = true;
+      btn.textContent = 'Sending to Founder HQ...';
+      status.classList.add('hidden');
 
-    async function handleCandidateSubmit(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const entry = Object.fromEntries(fd.entries());
-      entry.id = 'CN-' + Date.now().toString().slice(-5);
-      entry.date = new Date().toLocaleDateString();
+      const fd = Object.fromEntries(new FormData(e.target).entries());
+      const combinedDetails = `Division: ${fd.division} | Phone: ${fd.phone}\n${fd.jd_details.trim()}`;
 
-      const existing = JSON.parse(localStorage.getItem('si_ats_candidates') || '[]');
-      existing.unshift(entry);
-      localStorage.setItem('si_ats_candidates', JSON.stringify(existing));
+      const { error } = await sb.from('client_inquiries').insert({
+        id: 'INQ-' + Date.now().toString().slice(-5),
+        company_name: fd.company_name.trim(),
+        contact_name: fd.contact_name.trim(),
+        contact_email: fd.email.trim().toLowerCase(),
+        market: fd.market,
+        hiring_model: fd.engagement,
+        role_details: combinedDetails,
+        status: 'New'
+      });
 
-      await sendToWeb3Forms({ subject: `Candidate Submission: ${entry.full_name} - ${entry.job_title}`, ...entry });
+      btn.disabled = false;
+      btn.textContent = 'Submit Requirement to Recruiting Desk';
 
-      const status = document.getElementById('candidateFormStatus');
-      status.textContent = 'Profile submitted! Our sourcing team will reach out shortly.';
-      status.className = 'text-xs font-semibold text-center text-emerald-700 mt-2 block';
-      e.target.reset();
-      refreshAtsUI();
-      setTimeout(closeApplyModal, 1400);
-    }
-
-    function toggleAtsDrawer() {
-      const drawer = document.getElementById('atsDrawer');
-      drawer.classList.toggle('hidden');
-      document.getElementById('web3KeyInput').value = localStorage.getItem('si_web3forms_key') || '';
-      refreshAtsUI();
-    }
-
-    function saveWeb3Key() {
-      const val = document.getElementById('web3KeyInput').value.trim();
-      localStorage.setItem('si_web3forms_key', val);
-      document.getElementById('keySavedMsg').classList.remove('hidden');
-    }
-
-    function switchAtsTab(tab) {
-      currentAtsTab = tab;
-      document.getElementById('tabCandidates').className = tab === 'candidates' ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-corp-navy text-white' : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700';
-      document.getElementById('tabClients').className = tab === 'clients' ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-corp-navy text-white' : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700';
-      refreshAtsUI();
-    }
-
-    function refreshAtsUI() {
-      const cands = JSON.parse(localStorage.getItem('si_ats_candidates') || '[]');
-      const clients = JSON.parse(localStorage.getItem('si_ats_clients') || '[]');
-      document.getElementById('candCount').textContent = cands.length;
-      document.getElementById('clientCount').textContent = clients.length;
-
-      const list = document.getElementById('atsList');
-      const items = currentAtsTab === 'candidates' ? cands : clients;
-
-      if (!items.length) {
-        list.innerHTML = `<div class="text-xs text-slate-500 text-center py-10 border border-dashed border-slate-300 rounded-xl">No ${currentAtsTab} recorded yet. Submit a test form on the website to verify live tracking.</div>`;
+      if (error) {
+        status.textContent = 'Could not submit inquiry: ' + error.message;
+        status.className = 'text-xs font-semibold text-center text-red-600 mt-2 block';
         return;
       }
 
-      list.innerHTML = items.map(item => `
-        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-corp-navy">${item.full_name || item.company_name}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-corp-navy font-semibold">${item.division}</span>
-          </div>
-          <div class="text-slate-600">${item.job_title || (item.market + ' • ' + item.engagement)}</div>
-          <div class="text-slate-500">${item.email} &bull; ${item.phone} &bull; ${item.date}</div>
-          <div class="text-slate-700 pt-1">${item.summary || item.jd_details}</div>
-        </div>
-      `).join('');
+      status.textContent = 'Requirement received in Founder HQ! Sohrab or Imran will respond within 4 business hours with a Market Pulse & Live Hiring Room.';
+      status.className = 'text-xs font-semibold text-center text-emerald-700 mt-2 block';
+      e.target.reset();
     }
 
-    function exportAtsCsv() {
-      const items = JSON.parse(localStorage.getItem(currentAtsTab === 'candidates' ? 'si_ats_candidates' : 'si_ats_clients') || '[]');
-      if (!items.length) return alert('No records to export yet.');
-      const headers = Object.keys(items[0]);
-      const csv = [headers.join(','), ...items.map(row => headers.map(h => JSON.stringify(row[h] || '')).join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `si-it-consulting-${currentAtsTab}.csv`;
-      a.click();
+    // Candidate Application -> Upload PDF to Supabase Storage + Insert into pipeline table
+    async function handleCandidateSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('candidateSubmitBtn');
+      const status = document.getElementById('candidateFormStatus');
+      btn.disabled = true;
+      btn.textContent = 'Uploading Resume & Saving...';
+      status.classList.add('hidden');
+
+      const fd = Object.fromEntries(new FormData(e.target).entries());
+      let resumeUrl = '';
+
+      const fileInput = document.getElementById('candidateResumeFile');
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        const safeName = `web-${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const { error: upErr } = await sb.storage.from('resumes').upload(safeName, f);
+        if (upErr) {
+          btn.disabled = false;
+          btn.textContent = 'Submit Profile & Upload Resume';
+          status.textContent = 'Resume upload failed: ' + upErr.message;
+          status.className = 'text-xs font-semibold text-center text-red-600 mt-2 block';
+          return;
+        }
+        const { data: pub } = sb.storage.from('resumes').getPublicUrl(safeName);
+        resumeUrl = pub.publicUrl;
+      }
+
+      const row = {
+        id: 'CN-' + Date.now().toString().slice(-5),
+        mandate_id: fd.mandate_id || (liveMandates[0] ? liveMandates[0].id : 'SI-IT-101'),
+        candidate_name: fd.full_name.trim(),
+        candidate_email: fd.email.trim().toLowerCase(),
+        candidate_phone: fd.phone.trim(),
+        location: fd.location.trim(),
+        work_auth: fd.work_auth.trim(),
+        expected_rate: fd.expected_rate.trim(),
+        skills: fd.skills.trim(),
+        stage: 'Sourced',
+        notes: `[Applied for: ${fd.job_title}]\n${fd.summary.trim()}`,
+        resume_url: resumeUrl,
+        source: 'Website Direct'
+      };
+
+      const { error } = await sb.from('pipeline').insert(row);
+      btn.disabled = false;
+      btn.textContent = 'Submit Profile & Upload Resume';
+
+      if (error) {
+        status.textContent = 'Submission error: ' + error.message;
+        status.className = 'text-xs font-semibold text-center text-red-600 mt-2 block';
+        return;
+      }
+
+      e.target.reset();
+      document.getElementById('candidateForm').classList.add('hidden');
+      document.getElementById('applySuccessBox').classList.remove('hidden');
     }
 
     // Close Portals dropdown when clicking outside
@@ -1610,8 +1590,7 @@
       }
     });
 
-    renderJobs();
-    refreshAtsUI();
+    loadCloudMandates();
   </script>
 </body>
 </html>
