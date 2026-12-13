@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Founder Super Admin Portal (Live Cloud) | SI IT Consulting & Staffing</title>
+  <title>Founder HQ v2 (AI Command Cloud) | SI IT Consulting &amp; Staffing</title>
   <meta name="robots" content="noindex, nofollow" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -18,7 +18,6 @@
               teal: '#0E7490',
               plum: '#86126E',
               plumHover: '#6B0C57',
-              copper: '#C76926',
               gold: '#D99B26',
               ice: '#F3F6FA'
             }
@@ -36,31 +35,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; color: #1E293B; background: #F3F6FA; }
-    .founder-bg {
-      background-color: #04081A;
+    .hq-bg {
+      background-color: #050A1F;
       background-image:
-        radial-gradient(circle at 18% 22%, rgba(217, 155, 38, 0.22), transparent 46%),
-        radial-gradient(circle at 82% 78%, rgba(134, 18, 110, 0.25), transparent 48%),
-        linear-gradient(160deg, #050922 0%, #0A153E 55%, #030614 100%);
+        radial-gradient(circle at 20% 20%, rgba(134, 18, 110, 0.30), transparent 46%),
+        radial-gradient(circle at 82% 82%, rgba(217, 155, 38, 0.22), transparent 46%),
+        linear-gradient(155deg, #050A1F 0%, #0F2156 58%, #04091B 100%);
     }
-    .sidebar-link.active { background: rgba(217, 155, 38, 0.16); color: #FFFFFF; border-left: 3px solid #F59E0B; }
-    .auth-tab.active { background: #0F2156; color: #FFFFFF; }
-    .auth-tab:not(.active) { background: #F1F5F9; color: #475569; }
+    .sidebar-link.active { background: rgba(217, 155, 38, 0.18); color: #FFFFFF; border-left: 3px solid #D99B26; }
     .stage-badge-Sourced { background: #E2E8F0; color: #334155; }
     .stage-badge-Screened { background: #E0F2FE; color: #0369A1; }
     .stage-badge-Submitted { background: #F3E8FF; color: #7E22CE; }
     .stage-badge-Interview { background: #FEF3C7; color: #B45309; }
     .stage-badge-Placed { background: #DCFCE7; color: #15803D; }
     .stage-badge-Rejected { background: #FEE2E2; color: #B91C1C; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #printableScorecard, #printableScorecard * { visibility: visible !important; }
+      #printableScorecard { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; padding: 24px !important; background: #FFF !important; }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-corp-gold selection:text-corp-deep">
 
-  <!-- 1. EXCLUSIVE FOUNDER SUPER LOGIN VIEW (SUPABASE CLOUD AUTH) -->
-  <section id="loginView" class="min-h-screen founder-bg flex flex-col justify-between p-4 sm:p-8">
+  <!-- 1. FOUNDER LOGIN VIEW -->
+  <section id="loginView" class="min-h-screen hq-bg flex flex-col justify-between p-4 sm:p-8">
     <div class="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <svg viewBox="0 0 56 56" class="w-10 h-10 transition-transform group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <a href="index.html" class="flex items-center gap-3">
+        <svg viewBox="0 0 56 56" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#D99B26" stroke-width="2.4"/>
           <rect x="17" y="38" width="5" height="4" rx="1" fill="#0EA5E9"/>
           <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#D99B26"/>
@@ -68,95 +71,46 @@
           <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
         </svg>
         <div class="leading-tight">
-          <div class="text-base sm:text-lg font-extrabold tracking-tight text-white">SI IT <span class="text-amber-400 font-semibold">CONSULTING</span></div>
-          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300">Founder Super Admin Vault &bull; Live Cloud</div>
+          <div class="text-base sm:text-lg font-extrabold tracking-tight text-white">SI IT <span class="text-amber-300 font-semibold">FOUNDER HQ</span></div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200/80">Executive Cloud Command v2</div>
         </div>
       </a>
       <div class="flex items-center gap-2">
-        <a href="employee-login.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-slate-200 transition">Employee Portal</a>
-        <a href="candidate-login.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-slate-200 transition">Candidate Portal</a>
-        <a href="index.html" class="px-3.5 py-2 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-[11px] font-bold text-amber-200 transition">&larr; Main Site</a>
+        <a href="employee-login.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200 transition">Recruiter Desk</a>
+        <a href="client-room.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200 transition">Client Room</a>
+        <a href="index.html" class="px-3.5 py-2 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-[11px] font-bold text-amber-200 transition">&larr; Main Site</a>
       </div>
     </div>
 
-    <div class="max-w-5xl mx-auto w-full my-8 grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-6 text-white space-y-5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-200">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Multi-Device Cloud Sync Active
-        </div>
-        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
-          Founder Super Command <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-cyan-200">Center</span>
-        </h1>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Database-locked exclusively to <strong>Sohrab Ansari</strong> and <strong>Imran Ansari</strong>. Monitor live recruiter presence across cities &amp; laptops, download candidate PDF resumes, assign mandates, and control employee logins in real time.
-        </p>
-        <div class="grid sm:grid-cols-2 gap-3 pt-1">
-          <div class="p-4 rounded-xl bg-white/5 border border-amber-400/20">
-            <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">Real-Time Team Presence</div>
-            <p class="text-xs text-slate-300">Instant cloud updates whenever any recruiter goes Online, On Call, Break, or Offline from any device.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-white/5 border border-cyan-400/20">
-            <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1">Encrypted Cloud Security</div>
-            <p class="text-xs text-slate-300">Powered by Supabase PostgreSQL Auth &amp; Row Level Security—zero passwords stored in website code.</p>
-          </div>
-        </div>
+    <div class="max-w-md mx-auto w-full my-8 bg-white rounded-2xl shadow-2xl p-7 sm:p-9 border-t-4 border-corp-gold">
+      <div class="mb-6">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-corp-plum">Executive Authentication</div>
+        <h1 class="font-display text-2xl font-bold text-corp-navy mt-1">Sign In to Founder HQ</h1>
+        <p class="text-xs text-slate-500 mt-1">Authorized Co-Founders: Sohrab Ansari &amp; Imran Ansari.</p>
       </div>
-
-      <div class="lg:col-span-6 bg-white rounded-2xl shadow-2xl p-7 sm:p-9 border-t-4 border-corp-gold">
-        <div class="flex gap-2 mb-6">
-          <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="auth-tab active flex-1 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition">Founder Sign In</button>
-          <button type="button" id="tabActivate" onclick="switchAuthTab('activate')" class="auth-tab flex-1 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition">First-Time Setup</button>
+      <form onsubmit="handleFounderLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Founder Email</label>
+          <input id="hqEmail" type="email" required placeholder="imran@siitconsulting.com" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-gold focus:outline-none" />
         </div>
-
-        <!-- SIGN IN FORM -->
-        <form id="founderLoginForm" onsubmit="handleFounderLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Founder Email</label>
-            <input id="founderEmail" type="email" required placeholder="imran@siitconsulting.com" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-gold focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
-            <input id="founderPassword" type="password" required placeholder="Enter your founder password" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-gold focus:outline-none" />
-          </div>
-          <div id="founderError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"></div>
-          <button id="loginBtn" type="submit" class="w-full py-3 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
-            Unlock Founder Command Center &rarr;
-          </button>
-          <p class="text-[11px] text-slate-500 text-center">First time on live cloud? Click <strong>First-Time Setup</strong> above to activate Sohrab or Imran&rsquo;s password.</p>
-        </form>
-
-        <!-- FIRST-TIME FOUNDER ACTIVATION FORM (STRICTLY SOHRAB & IMRAN) -->
-        <form id="founderActivateForm" onsubmit="handleFounderActivate(event)" class="hidden space-y-4">
-          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-            <strong>One-Time Cloud Activation:</strong> Select your Founder account and set a strong password (min 6 characters). Database RLS only grants Super Admin role to Sohrab &amp; Imran.
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Select Co-Founder Account</label>
-            <select id="activateEmail" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-corp-gold focus:outline-none">
-              <option value="imran@siitconsulting.com">Imran Ansari (imran@siitconsulting.com)</option>
-              <option value="sohrab@siitconsulting.com">Sohrab Ansari (sohrab@siitconsulting.com)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Create Strong Password (Min 6 chars)</label>
-            <input id="activatePassword" type="password" required minlength="6" placeholder="Create your secure password" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-gold focus:outline-none" />
-          </div>
-          <div id="activateMsg" class="hidden text-xs font-semibold rounded-lg px-3.5 py-2.5"></div>
-          <button id="activateBtn" type="submit" class="w-full py-3 rounded-full bg-corp-gold hover:bg-corp-copper text-corp-deep hover:text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
-            Activate Founder Cloud Account &rarr;
-          </button>
-        </form>
-      </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+          <input id="hqPassword" type="password" required placeholder="Enter founder password" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-gold focus:outline-none" />
+        </div>
+        <div id="hqError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"></div>
+        <button id="hqLoginBtn" type="submit" class="w-full py-3 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
+          Unlock Founder HQ &rarr;
+        </button>
+      </form>
     </div>
 
     <div class="max-w-6xl mx-auto w-full text-center text-[11px] text-slate-400">
-      &copy; 2026 SI IT Consulting &amp; Staffing &bull; Live Supabase PostgreSQL + Realtime Cloud
+      &copy; 2026 SI IT Consulting &amp; Staffing &bull; Founder Command Cloud
     </div>
   </section>
 
-  <!-- 2. FOUNDER SUPER ADMIN WORKSPACE -->
-  <div id="founderApp" class="hidden min-h-screen flex flex-col lg:flex-row">
+  <!-- 2. FOUNDER HQ APP -->
+  <div id="hqApp" class="hidden min-h-screen flex flex-col lg:flex-row">
     <aside class="w-full lg:w-64 bg-corp-deep text-slate-300 flex flex-col justify-between shrink-0 border-r border-white/10">
       <div>
         <div class="px-5 py-4 flex items-center justify-between border-b border-white/10">
@@ -169,52 +123,49 @@
               <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
             </svg>
             <div class="leading-tight">
-              <div class="text-sm font-extrabold text-white">SI FOUNDER <span class="text-amber-400">HQ</span></div>
+              <div class="text-sm font-extrabold text-white">FOUNDER <span class="text-amber-300">HQ v2</span></div>
               <div class="text-[10px] font-bold uppercase tracking-widest text-emerald-300 flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Cloud
               </div>
             </div>
           </a>
-          <button onclick="document.getElementById('sidebarNav').classList.toggle('hidden')" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
+          <button onclick="document.getElementById('hqNav').classList.toggle('hidden')" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-white">&#9776;</button>
         </div>
 
-        <div class="px-5 py-4 border-b border-white/10 bg-amber-500/10">
-          <div class="flex items-center gap-3">
-            <div id="founderAvatar" class="w-10 h-10 rounded-full bg-corp-gold text-corp-deep font-display font-extrabold text-sm flex items-center justify-center shrink-0">IA</div>
-            <div class="min-w-0">
-              <div id="founderNameDisplay" class="text-sm font-bold text-white truncate">Founder</div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Co-Founder &bull; Super Admin</div>
-            </div>
-          </div>
+        <div class="px-5 py-3.5 border-b border-white/10 bg-amber-400/10">
+          <div id="founderNameLabel" class="text-sm font-bold text-white truncate">Founder</div>
+          <div id="founderEmailLabel" class="text-[10px] text-amber-200 truncate"></div>
         </div>
 
-        <nav id="sidebarNav" class="hidden lg:block py-4 px-3 space-y-1 text-xs font-semibold">
-          <button onclick="switchSection('overview')" data-sec="overview" class="sidebar-link active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128081;</span> <span>Command &amp; Live Status</span>
+        <nav id="hqNav" class="hidden lg:block py-4 px-3 space-y-1 text-xs font-semibold">
+          <button onclick="switchTab('overview')" data-tab="overview" class="sidebar-link active w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
+            <span>&#9889; AI Command &amp; KPIs</span>
           </button>
-          <button onclick="switchSection('mandates')" data-sec="mandates" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128188;</span> <span>Mandate Assignments</span>
+          <button onclick="switchTab('mandates')" data-tab="mandates" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
+            <span>&#128188; Mandates &amp; Client Rooms</span>
           </button>
-          <button onclick="switchSection('pipeline')" data-sec="pipeline" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128101;</span> <span>Master Pipeline</span>
+          <button onclick="switchTab('pipeline')" data-tab="pipeline" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
+            <span>&#128101; Global Pipeline</span>
           </button>
-          <button onclick="switchSection('logs')" data-sec="logs" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128221;</span> <span>Recruiter EOD Logs</span>
+          <button onclick="switchTab('inquiries')" data-tab="inquiries" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
+            <span>&#128233; Client Inquiries</span>
+            <span id="inqBadge" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-corp-deep text-[9px] font-extrabold">0</span>
           </button>
-          <button onclick="switchSection('inbound')" data-sec="inbound" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span class="flex items-center gap-3"><span>&#127760;</span> <span>Clients &amp; Candidates</span></span>
-            <span id="inboundBadge" class="px-2 py-0.5 rounded-full bg-corp-plum text-white text-[10px] font-bold">0</span>
+          <button onclick="switchTab('team')" data-tab="team" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
+            <span>&#128100; Live Team &amp; Employees</span>
           </button>
-          <button onclick="switchSection('employees')" data-sec="employees" class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128737;</span> <span>Manage Employees</span>
+          <button onclick="switchTab('eods')" data-tab="eods" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
+            <span>&#128221; Recruiter EOD Logs</span>
+          </button>
+          <button onclick="switchTab('margin')" data-tab="margin" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
+            <span>&#128176; C2C / W2 Margin Calc</span>
           </button>
         </nav>
       </div>
 
       <div class="p-4 border-t border-white/10 space-y-2">
-        <a href="index.html" class="w-full flex items-center justify-center gap-2 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">&larr; Main Website</a>
+        <a href="employee-login.html" class="w-full block text-center py-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-bold transition">Open Recruiter Desk</a>
+        <a href="index.html" class="w-full block text-center py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">&larr; Main Website</a>
         <button onclick="handleFounderLogout()" class="w-full py-2 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-200 text-xs font-bold transition">Sign Out</button>
       </div>
     </aside>
@@ -222,1024 +173,761 @@
     <main class="flex-1 min-w-0 flex flex-col">
       <header class="bg-white border-b border-slate-200 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
         <div>
-          <h1 id="pageHeading" class="font-display text-xl sm:text-2xl font-bold text-corp-navy">Founder Command &amp; Live Team Status</h1>
-          <p id="pageSubheading" class="text-xs text-slate-500">Live Supabase cloud sync across all devices, recruiters, and portals.</p>
+          <h1 id="hqTitle" class="font-display text-xl sm:text-2xl font-bold text-corp-navy">AI Command Brief &amp; Agency KPIs</h1>
+          <p id="hqSub" class="text-xs text-slate-500">Real-time view across US IT, Dubai BIM/EPC, and India operations.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold uppercase text-slate-500">Filter Employee:</span>
-            <select id="recruiterFilter" onchange="renderAll()" class="px-3 py-1.5 text-xs font-semibold bg-slate-50 border border-slate-300 rounded-full focus:ring-2 focus:ring-corp-gold focus:outline-none">
-              <option value="ALL">All Employees</option>
-            </select>
-          </div>
-          <button onclick="openModal('addMandateModal')" class="px-4 py-2 rounded-full bg-corp-navy hover:bg-corp-teal text-white text-xs font-bold uppercase tracking-wider shadow-sm transition">+ Assign Mandate</button>
-          <button onclick="openAddCandidateModal()" class="px-4 py-2 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-wider shadow-sm transition">+ Add Candidate</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="generateAiBrief()" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-corp-deep text-xs font-extrabold transition">&#9889; Run Daily AI Brief</button>
+          <button onclick="openMandateModal()" class="px-4 py-2 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-wider transition">+ New Mandate</button>
         </div>
       </header>
 
       <div class="p-5 sm:p-8 space-y-7 max-w-7xl w-full mx-auto">
-        <!-- SECTION 1: COMMAND OVERVIEW + LIVE EMPLOYEE ACTIVE STATUS -->
-        <section id="sec-overview" class="space-y-6">
-          <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-5 gap-4"></div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+        <!-- TAB 1: OVERVIEW + FOUNDER DAILY AI COMMAND BRIEF -->
+        <section id="tab-overview" class="space-y-6">
+          <div id="hqKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+          <!-- FOUNDER DAILY AI COMMAND BRIEF CARD -->
+          <div class="bg-corp-deep text-white rounded-2xl p-6 sm:p-7 shadow-lg border border-amber-400/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
               <div>
-                <div class="text-[10px] font-bold uppercase tracking-widest text-emerald-700 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Multi-Device Live Presence Monitor
-                </div>
-                <h2 class="font-display text-lg font-bold text-corp-navy">Employee Active Status &amp; Performance Matrix</h2>
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300">Executive Decision Engine</div>
+                <h2 class="font-display text-lg font-bold text-white">Founder Daily AI Command Brief</h2>
               </div>
-              <div class="flex items-center gap-2">
-                <button onclick="loadAllData()" class="px-3 py-1.5 rounded-full bg-white border border-slate-300 hover:border-corp-navy text-[11px] font-bold text-corp-navy">Sync Now</button>
-                <button onclick="exportCsv('team')" class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold uppercase tracking-wider">Export CSV</button>
-              </div>
+              <button onclick="generateAiBrief()" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-corp-deep text-xs font-extrabold transition">&#8635; Refresh AI Analysis</button>
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] tracking-wider">
-                  <tr>
-                    <th class="px-5 py-3">Employee / Recruiter</th>
-                    <th class="px-4 py-3">Live Active Status</th>
-                    <th class="px-4 py-3">Account Access</th>
-                    <th class="px-3 py-3 text-center">Assigned JDs</th>
-                    <th class="px-3 py-3 text-center">Screened</th>
-                    <th class="px-3 py-3 text-center">Submittals</th>
-                    <th class="px-3 py-3 text-center">Interviews / Placed</th>
-                    <th class="px-3 py-3 text-center">Calls</th>
-                    <th class="px-5 py-3 text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="employeeStatusMatrix" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
+            <div id="aiBriefBox" class="grid md:grid-cols-2 gap-3.5 text-xs"></div>
           </div>
 
-          <div class="grid lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="font-display text-base font-bold text-corp-navy">Active Mandates Snapshot</h3>
-                <button onclick="switchSection('mandates')" class="text-xs font-bold text-corp-teal hover:underline">Manage All &rarr;</button>
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="font-display font-bold text-corp-navy text-base">Live Team Presence</h3>
+                <button onclick="switchTab('team')" class="text-xs font-bold text-corp-teal hover:underline">Manage &rarr;</button>
               </div>
-              <div id="dashMandates" class="space-y-3"></div>
+              <div id="livePresencePreview" class="space-y-2.5"></div>
             </div>
-            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="font-display text-base font-bold text-corp-navy">Latest Recruiter EOD Reports</h3>
-                <button onclick="switchSection('logs')" class="text-xs font-bold text-corp-teal hover:underline">All Logs &rarr;</button>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="font-display font-bold text-corp-navy text-base">Recent Client Room Decisions</h3>
+                <button onclick="switchTab('pipeline')" class="text-xs font-bold text-corp-teal hover:underline">All Pipeline &rarr;</button>
               </div>
-              <div id="dashLogs" class="space-y-3"></div>
+              <div id="clientDecisionsPreview" class="space-y-2.5"></div>
             </div>
           </div>
         </section>
 
-        <!-- SECTION 2: MANDATES -->
-        <section id="sec-mandates" class="hidden space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2">
-              <select id="mandateDivFilter" onchange="renderMandates()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-full">
-                <option value="ALL">All Divisions</option>
-                <option value="Enterprise IT">Enterprise IT</option>
-                <option value="Core Engineering">Core Engineering (BIM/CAD)</option>
-                <option value="India Non-Tech">India Non-Tech</option>
-              </select>
-              <select id="mandateMarketFilter" onchange="renderMandates()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-full">
-                <option value="ALL">All Markets</option>
-                <option value="USA">USA</option>
-                <option value="Dubai">Dubai</option>
-                <option value="India">India</option>
-              </select>
-            </div>
-            <button onclick="exportCsv('mandates')" class="px-4 py-2 rounded-full bg-white border border-slate-300 text-xs font-bold text-corp-navy">Export Mandates CSV</button>
+        <!-- TAB 2: MANDATES + 1-CLICK CLIENT ROOM LINK GENERATOR -->
+        <section id="tab-mandates" class="hidden space-y-5">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div class="text-xs text-slate-600">Every mandate automatically generates a <strong>Zero-Login Client Hiring Room Link</strong> and a <strong>Shareable Public Job URL</strong>.</div>
+            <button onclick="openMandateModal()" class="px-4 py-2 rounded-full bg-corp-navy text-white text-xs font-bold uppercase">+ Create Mandate</button>
           </div>
-          <div id="mandatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          <div id="hqMandatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- SECTION 3: MASTER CANDIDATE PIPELINE -->
-        <section id="sec-pipeline" class="hidden space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2">
-              <input id="pipeSearch" type="text" oninput="renderPipeline()" placeholder="Search candidate, skill, mandate..." class="px-4 py-2 text-xs bg-white border border-slate-300 rounded-full focus:ring-2 focus:ring-corp-teal focus:outline-none" />
-              <select id="pipeStageFilter" onchange="renderPipeline()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-full">
-                <option value="ALL">All Stages</option>
-                <option value="Sourced">Sourced</option>
-                <option value="Screened">Screened (10-Min)</option>
-                <option value="Submitted">Submitted to Client</option>
-                <option value="Interview">Interview</option>
-                <option value="Placed">Placed</option>
-                <option value="Rejected">Rejected</option>
-              </select>
-            </div>
-            <button onclick="exportCsv('pipeline')" class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase">Export Pipeline CSV</button>
+        <!-- TAB 3: GLOBAL PIPELINE -->
+        <section id="tab-pipeline" class="hidden space-y-5">
+          <div class="flex flex-wrap gap-2">
+            <input id="hqPipeSearch" type="text" oninput="renderPipeline()" placeholder="Search candidate, skill, recruiter..." class="px-4 py-2 text-xs bg-white border border-slate-300 rounded-full" />
+            <select id="hqPipeStage" onchange="renderPipeline()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-full">
+              <option value="ALL">All Stages</option>
+              <option value="Sourced">Sourced</option>
+              <option value="Screened">Screened</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Interview">Interview</option>
+              <option value="Placed">Placed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
           </div>
-
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] tracking-wider">
+                <thead class="bg-slate-100 text-slate-600 uppercase text-[10px]">
                   <tr>
-                    <th class="px-5 py-3">Candidate &amp; Resume</th>
-                    <th class="px-4 py-3">Mandate</th>
-                    <th class="px-4 py-3">Recruiter</th>
-                    <th class="px-4 py-3">Rate / Auth</th>
-                    <th class="px-4 py-3">Stage (Live Sync)</th>
-                    <th class="px-4 py-3">Founder Review Note</th>
+                    <th class="px-5 py-3">Candidate &amp; Verification</th>
+                    <th class="px-4 py-3">Mandate / Source</th>
+                    <th class="px-4 py-3">Joining Risk</th>
+                    <th class="px-4 py-3">Stage &amp; Client Decision</th>
                     <th class="px-5 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody id="pipelineBody" class="divide-y divide-slate-100"></tbody>
+                <tbody id="hqPipeBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- SECTION 4: RECRUITER EOD LOGS -->
-        <section id="sec-logs" class="hidden space-y-5">
-          <div class="flex justify-between items-center">
-            <h2 class="font-display text-lg font-bold text-corp-navy">All Recruiter Daily Activity Logs</h2>
-            <button onclick="exportCsv('logs')" class="px-4 py-2 rounded-full bg-white border border-slate-300 text-xs font-bold text-corp-navy">Export Logs CSV</button>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] tracking-wider">
-                  <tr>
-                    <th class="px-5 py-3">Date</th>
-                    <th class="px-4 py-3">Employee</th>
-                    <th class="px-4 py-3 text-center">Calls</th>
-                    <th class="px-4 py-3 text-center">Screened</th>
-                    <th class="px-4 py-3 text-center">Submittals</th>
-                    <th class="px-4 py-3 text-center">Interviews</th>
-                    <th class="px-5 py-3">Notes / Blockers</th>
-                  </tr>
-                </thead>
-                <tbody id="logsBody" class="divide-y divide-slate-100"></tbody>
-              </table>
+        <!-- TAB 4: CLIENT INQUIRIES INBOX -->
+        <section id="tab-inquiries" class="hidden space-y-4">
+          <div class="text-xs text-slate-600">Inbound hiring briefs &amp; split-desk partnership requests submitted on <strong>index.html</strong>.</div>
+          <div id="inquiriesList" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 5: LIVE TEAM & MANAGE EMPLOYEES -->
+        <section id="tab-team" class="hidden grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="font-display font-bold text-corp-navy text-base">Team Roster &amp; Live Presence</h3>
+              <button onclick="loadAll()" class="text-xs font-bold text-corp-teal hover:underline">&#8635; Refresh</button>
             </div>
+            <div id="teamRoster" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <h3 class="font-display font-bold text-corp-navy text-base mb-1">Create Employee / Recruiter Account</h3>
+            <p class="text-xs text-slate-500 mb-4">Creates a live login for <code>employee-login.html</code> without logging you out.</p>
+            <form onsubmit="handleCreateEmployee(event)" class="space-y-3 text-xs">
+              <div><label class="block font-bold uppercase text-slate-600 mb-1">Full Name *</label><input type="text" name="full_name" required placeholder="e.g., Rohan Verma" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+              <div><label class="block font-bold uppercase text-slate-600 mb-1">Work Email *</label><input type="email" name="email" required placeholder="rohan@siitconsulting.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+              <div><label class="block font-bold uppercase text-slate-600 mb-1">Desk / Specialty *</label><input type="text" name="desk" required placeholder="US IT Recruiting / Dubai BIM Desk" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+              <div><label class="block font-bold uppercase text-slate-600 mb-1">Initial Password *</label><input type="text" name="password" required value="SI@Rec2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono" /></div>
+              <div id="createEmpMsg" class="hidden rounded-lg px-3 py-2 font-semibold"></div>
+              <button id="createEmpBtn" type="submit" class="w-full py-2.5 rounded-full bg-corp-navy hover:bg-corp-teal text-white font-bold uppercase tracking-wider transition">Create Recruiter Login</button>
+            </form>
           </div>
         </section>
 
-        <!-- SECTION 5: REGISTERED CANDIDATES + CLIENT LEADS -->
-        <section id="sec-inbound" class="hidden space-y-6">
-          <div class="grid lg:grid-cols-2 gap-6">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-              <h3 class="font-display text-base font-bold text-corp-navy mb-3">Registered Portal Candidates (<span id="regCandCount">0</span>)</h3>
-              <div id="regCandidatesList" class="space-y-3"></div>
-            </div>
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-              <h3 class="font-display text-base font-bold text-corp-navy mb-3">Website Client Hiring Leads (<span id="webClientCount">0</span>)</h3>
-              <div id="webClientsList" class="space-y-3"></div>
-            </div>
-          </div>
+        <!-- TAB 6: RECRUITER EOD LOGS -->
+        <section id="tab-eods" class="hidden space-y-4">
+          <div id="hqEodsList" class="space-y-3"></div>
         </section>
 
-        <!-- SECTION 6: MANAGE EMPLOYEES (LIVE SUPABASE AUTH CREATION) -->
-        <section id="sec-employees" class="hidden space-y-6">
+        <!-- TAB 7: C2C / W2 MARGIN CALCULATOR -->
+        <section id="tab-margin" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div>
+            <h2 class="font-display text-lg font-bold text-corp-navy">Executive C2C / W2 &amp; Split-Desk Margin Calculator</h2>
+            <p class="text-xs text-slate-500">Calculate net spread after VMS/MSP fees and US W2 burden in USD, INR, and AED before signing vendor rates.</p>
+          </div>
           <div class="grid lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-              <h3 class="font-display text-lg font-bold text-corp-navy mb-1">Cloud Employee Roster &amp; Access Control</h3>
-              <p class="text-xs text-slate-500 mb-4">Suspend or activate any employee&rsquo;s cloud login instantly across all devices.</p>
-              <div id="employeeRoster" class="space-y-3"></div>
+            <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label class="block font-bold uppercase text-slate-600 mb-1">Contract Model</label>
+                <select id="hqCalcType" onchange="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold">
+                  <option value="C2C">US C2C / Sub-Vendor (0% Burden)</option>
+                  <option value="W2">US W2 (Payroll Burden Applied)</option>
+                </select>
+              </div>
+              <div><label class="block font-bold uppercase text-slate-600 mb-1">Bill Rate ($/hr)</label><input id="hqBill" type="number" value="90" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold" /></div>
+              <div><label class="block font-bold uppercase text-slate-600 mb-1">Pay Rate ($/hr)</label><input id="hqPay" type="number" value="68" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold" /></div>
+              <div><label class="block font-bold uppercase text-slate-600 mb-1">MSP / VMS Fee (%)</label><input id="hqVms" type="number" value="3" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+              <div><label class="block font-bold uppercase text-slate-600 mb-1">W2 Burden (%)</label><input id="hqBurden" type="number" value="15" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+              <div><label class="block font-bold uppercase text-slate-600 mb-1">Monthly Hours</label><input id="hqHrs" type="number" value="160" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
             </div>
-
-            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-              <h3 class="font-display text-lg font-bold text-corp-navy mb-1">Create New Employee Cloud Login</h3>
-              <p class="text-xs text-slate-500 mb-4">Creates a live encrypted account for <strong>employee-login.html</strong> without signing you out.</p>
-              <form id="addEmpForm" onsubmit="handleAddEmployee(event)" class="space-y-3.5 text-xs">
-                <div>
-                  <label class="block font-bold uppercase text-slate-600 mb-1">Employee Full Name *</label>
-                  <input type="text" name="name" required placeholder="e.g., Rohan Verma" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg" />
-                </div>
-                <div>
-                  <label class="block font-bold uppercase text-slate-600 mb-1">Employee Email *</label>
-                  <input type="email" name="email" required placeholder="rohan@siitconsulting.com" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg" />
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="block font-bold uppercase text-slate-600 mb-1">Title *</label>
-                    <input type="text" name="title" required value="Technical Recruiter" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-                  </div>
-                  <div>
-                    <label class="block font-bold uppercase text-slate-600 mb-1">Password (Min 6) *</label>
-                    <input type="text" name="password" required minlength="6" value="SI@Rec2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block font-bold uppercase text-slate-600 mb-1">Assigned Desk / Division *</label>
-                  <input type="text" name="desk" required placeholder="US IT C2C / Core Engineering / India Non-Tech" class="w-full px-3.5 py-2 border border-slate-300 rounded-lg" />
-                </div>
-                <div id="empCreateMsg" class="hidden text-xs font-semibold rounded-lg px-3 py-2"></div>
-                <button id="createEmpBtn" type="submit" class="w-full py-2.5 rounded-full bg-corp-navy hover:bg-corp-teal text-white font-bold uppercase tracking-wider transition">Create Employee Cloud Login</button>
-              </form>
-            </div>
+            <div id="hqMarginOut" class="lg:col-span-6 bg-corp-deep text-white rounded-2xl p-6 space-y-4"></div>
           </div>
         </section>
+
       </div>
     </main>
   </div>
 
-  <!-- MODALS -->
-  <div id="addMandateModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative border-t-4 border-corp-navy">
-      <button onclick="closeModal('addMandateModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">&times;</button>
-      <h3 class="font-display text-lg font-bold text-corp-navy mb-4">Create &amp; Assign New Mandate</h3>
-      <form onsubmit="handleAddMandate(event)" class="space-y-3.5 text-xs">
-        <div>
-          <label class="block font-bold uppercase text-slate-600 mb-1">Role Title *</label>
-          <input type="text" name="title" required placeholder="e.g., Senior Revit BIM & STAAD-Pro Lead" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+  <!-- CREATE MANDATE MODAL -->
+  <div id="mandateModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border-t-4 border-corp-navy">
+      <button onclick="document.getElementById('mandateModal').classList.add('hidden')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">&times;</button>
+      <h3 class="font-display text-lg font-bold text-corp-navy mb-1">Launch New Global Mandate</h3>
+      <p class="text-xs text-slate-500 mb-4">Publishes live to Website, Recruiter Desk, and Zero-Login Client Hiring Room.</p>
+      <form id="newMandateForm" onsubmit="handleCreateMandate(event)" class="space-y-3.5 text-xs">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Mandate ID *</label><input id="mIdInput" type="text" name="id" required placeholder="SI-IT-301 or SI-ENG-205" class="w-full px-3 py-2 border border-slate-300 rounded-lg uppercase" /></div>
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Client Passcode (Client Room) *</label><input type="text" name="client_passcode" required value="SI2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono" /></div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-bold uppercase text-slate-600 mb-1">Client / Prime Vendor *</label>
-            <input type="text" name="client" required placeholder="US Tier-1 MSP / Dubai EPC" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block font-bold uppercase text-slate-600 mb-1">Assign To Employee</label>
-            <select id="mandateAssigneeSelect" name="assigned_to_email" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></select>
-          </div>
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Role Title *</label><input id="mTitleInput" type="text" name="title" required placeholder="Senior Revit BIM Coordinator" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Client / Prime Vendor *</label><input id="mClientInput" type="text" name="client" required placeholder="Confidential UAE EPC / US Prime" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
         </div>
         <div class="grid sm:grid-cols-3 gap-3">
           <div>
-            <label class="block font-bold uppercase text-slate-600 mb-1">Division *</label>
-            <select name="division" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
-              <option value="Enterprise IT">Enterprise IT</option>
-              <option value="Core Engineering">Core Engineering</option>
-              <option value="India Non-Tech">India Non-Tech</option>
-            </select>
-          </div>
-          <div>
             <label class="block font-bold uppercase text-slate-600 mb-1">Market *</label>
-            <select name="market" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <select id="mMarketInput" name="market" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
               <option value="USA">USA</option>
               <option value="Dubai">Dubai</option>
               <option value="India">India</option>
             </select>
           </div>
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Division *</label><input type="text" name="division" required value="Enterprise IT" placeholder="BIM & EPC / Enterprise IT" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
           <div>
-            <label class="block font-bold uppercase text-slate-600 mb-1">Priority *</label>
+            <label class="block font-bold uppercase text-slate-600 mb-1">Priority</label>
             <select name="priority" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
-              <option value="Urgent (24h)">Urgent (24h)</option>
-              <option value="High (48h)">High (48h)</option>
+              <option value="Urgent (48h SLA)">Urgent (48h SLA)</option>
+              <option value="High">High</option>
               <option value="Standard">Standard</option>
             </select>
           </div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-bold uppercase text-slate-600 mb-1">Rate / CTC *</label>
-            <input type="text" name="rate" required placeholder="Bill $85/hr | Pay $68/hr" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block font-bold uppercase text-slate-600 mb-1">Location *</label>
-            <input type="text" name="location" required placeholder="Dallas TX / Dubai / Pune" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Location *</label><input type="text" name="location" required placeholder="Dubai Onsite / Remote USA" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Rate / Budget *</label><input type="text" name="rate" required placeholder="$80/hr C2C / AED 18,000/mo" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Core Skills (Comma Separated) *</label><input type="text" name="skills" required placeholder="Revit BIM, AutoCAD, STAAD-Pro" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Assign Recruiter</label><select id="mAssignSelect" name="assigned_to_email" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></select></div>
         </div>
         <div>
-          <label class="block font-bold uppercase text-slate-600 mb-1">Must-Have Skills (comma separated) *</label>
-          <input type="text" name="skills" required placeholder="AWS, Kubernetes, Terraform" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          <label class="block font-bold uppercase text-slate-600 mb-1">Pre-Search Market Reality Pulse (Shown in Client Room)</label>
+          <textarea name="market_pulse" rows="2" placeholder="Realistic market rate range, average notice period, and expected 48-hr shortlist timeline..." class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
         </div>
-        <button type="submit" class="w-full py-3 rounded-full bg-corp-navy hover:bg-corp-teal text-white font-bold uppercase tracking-wider">Publish &amp; Sync Mandate</button>
+        <label class="inline-flex items-center gap-2 font-bold text-corp-navy cursor-pointer">
+          <input type="checkbox" name="is_public" value="true" checked class="w-4 h-4 accent-corp-navy" />
+          <span>Show on Public Website Live Job Board (index.html)</span>
+        </label>
+        <button id="saveMandateBtn" type="submit" class="w-full py-3 rounded-full bg-corp-navy hover:bg-corp-plum text-white font-bold uppercase tracking-wider">Publish Live Mandate</button>
       </form>
     </div>
   </div>
 
-  <div id="addCandidateModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative max-h-[90vh] overflow-y-auto border-t-4 border-corp-plum">
-      <button onclick="closeModal('addCandidateModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">&times;</button>
-      <h3 class="font-display text-lg font-bold text-corp-navy mb-4">Add Candidate to Cloud Pipeline</h3>
-      <form onsubmit="handleAddCandidate(event)" class="space-y-3.5 text-xs">
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Candidate Name *</label><input type="text" name="candidate_name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Mandate *</label><select id="candMandateSelect" name="mandate_id" required class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></select></div>
+  <!-- BLIND SCORECARD PDF MODAL -->
+  <div id="scorecardModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div class="no-print px-6 py-3.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between sticky top-0">
+        <div class="text-xs font-bold text-corp-navy">Executive Blind Scorecard (PDF Ready)</div>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-full bg-corp-plum text-white text-[11px] font-bold uppercase">Save PDF</button>
+          <button onclick="document.getElementById('scorecardModal').classList.add('hidden')" class="w-7 h-7 rounded-full bg-slate-200 font-bold">&times;</button>
         </div>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Email *</label><input type="email" name="candidate_email" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Phone *</label><input type="text" name="candidate_phone" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-        </div>
-        <div class="grid sm:grid-cols-3 gap-3">
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Location *</label><input type="text" name="location" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Auth / Notice *</label><input type="text" name="work_auth" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Rate / CTC *</label><input type="text" name="expected_rate" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Skills *</label><input type="text" name="skills" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div>
-            <label class="block font-bold uppercase text-slate-600 mb-1">Stage *</label>
-            <select name="stage" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
-              <option value="Sourced">Sourced</option>
-              <option value="Screened" selected>Screened</option>
-              <option value="Submitted">Submitted</option>
-              <option value="Interview">Interview</option>
-              <option value="Placed">Placed</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block font-bold uppercase text-slate-600 mb-1">Upload Resume (PDF / DOCX — Optional)</label>
-          <input id="founderResumeFile" type="file" accept=".pdf,.doc,.docx" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-slate-50" />
-        </div>
-        <div><label class="block font-bold uppercase text-slate-600 mb-1">Screening Summary *</label><textarea name="notes" rows="3" required class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea></div>
-        <button id="saveCandBtn" type="submit" class="w-full py-3 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white font-bold uppercase tracking-wider">Save to Cloud Pipeline</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="blindModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative border-t-4 border-corp-navy">
-      <button onclick="closeModal('blindModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">&times;</button>
-      <div class="text-[10px] font-bold uppercase tracking-widest text-corp-teal">Client-Ready Format (Contact Hidden)</div>
-      <h3 class="font-display text-lg font-bold text-corp-navy mb-3">SI IT Consulting &mdash; Blind Submittal</h3>
-      <pre id="blindSubmittalText" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-800 whitespace-pre-wrap font-sans leading-relaxed max-h-80 overflow-y-auto"></pre>
-      <div class="mt-4 flex justify-end">
-        <button onclick="copyBlind()" id="copyBlindBtn" class="px-5 py-2.5 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-wider">Copy for Client Email</button>
       </div>
+      <div id="printableScorecard" class="p-7 bg-white text-slate-800 space-y-5"></div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // SUPABASE LIVE CLOUD CONFIGURATION
-    // =========================================================================
     const SUPABASE_URL = 'https://gncbszbmuuzgrxgcxvmn.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
-
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    // Secondary non-persistent client so Founders can create employee accounts without logging themselves out
-    const sbAdminSignup = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-    });
 
-    const ALLOWED_FOUNDERS = ['sohrab@siitconsulting.com', 'imran@siitconsulting.com'];
-
-    let currentFounder = null;
-    let state = { profiles: [], mandates: [], pipeline: [], logs: [], leads: [] };
-    let realtimeChannel = null;
+    let founder = null;
+    let db = { profiles: [], mandates: [], pipeline: [], logs: [], inquiries: [] };
+    let rt = null;
 
     function esc(str) {
       return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-    function switchAuthTab(tab) {
-      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
-      document.getElementById('tabActivate').classList.toggle('active', tab === 'activate');
-      document.getElementById('founderLoginForm').classList.toggle('hidden', tab !== 'login');
-      document.getElementById('founderActivateForm').classList.toggle('hidden', tab !== 'activate');
-    }
-
-    async function handleFounderActivate(e) {
-      e.preventDefault();
-      const email = document.getElementById('activateEmail').value.trim().toLowerCase();
-      const password = document.getElementById('activatePassword').value;
-      const msg = document.getElementById('activateMsg');
-      const btn = document.getElementById('activateBtn');
-
-      if (!ALLOWED_FOUNDERS.includes(email)) return;
-      btn.disabled = true; btn.textContent = 'Activating...';
-      msg.classList.add('hidden');
-
-      const fullName = email.startsWith('sohrab') ? 'Sohrab Ansari' : 'Imran Ansari';
-      const title = email.startsWith('sohrab') ? 'Co-Founder & Head of Global Delivery' : 'Co-Founder & Head of Sourcing & Platform Ops';
-
-      const { data, error } = await sb.auth.signUp({
-        email, password,
-        options: { data: { full_name: fullName, title: title } }
-      });
-
-      btn.disabled = false; btn.textContent = 'Activate Founder Cloud Account →';
-
-      if (error) {
-        msg.textContent = 'Error: ' + error.message;
-        msg.className = 'text-xs font-semibold rounded-lg px-3.5 py-2.5 bg-red-50 text-red-700 border border-red-200 block';
-        return;
-      }
-
-      if (!data.session) {
-        msg.textContent = 'Account created, par Supabase mein "Confirm email" abhi ON hai! Authentication → Sign In / Providers → Email par jaakar Confirm email OFF karo, phir Sign In karo.';
-        msg.className = 'text-xs font-semibold rounded-lg px-3.5 py-2.5 bg-amber-50 text-amber-800 border border-amber-200 block';
-        return;
-      }
-
-      await verifyAndBootFounder(data.user);
-    }
-
     async function handleFounderLogin(e) {
       e.preventDefault();
-      const email = document.getElementById('founderEmail').value.trim().toLowerCase();
-      const password = document.getElementById('founderPassword').value;
-      const err = document.getElementById('founderError');
-      const btn = document.getElementById('loginBtn');
+      const err = document.getElementById('hqError');
+      const btn = document.getElementById('hqLoginBtn');
       err.classList.add('hidden');
+      btn.disabled = true; btn.textContent = 'Verifying Founder...';
 
-      if (!ALLOWED_FOUNDERS.includes(email)) {
-        err.textContent = 'Access Denied: Only Co-Founders Sohrab Ansari & Imran Ansari can sign in here. Employees should use employee-login.html.';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      btn.disabled = true; btn.textContent = 'Verifying Cloud Credentials...';
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      btn.disabled = false; btn.textContent = 'Unlock Founder Command Center →';
-
-      if (error) {
-        err.textContent = error.message + ' (Agar first time login kar rahe ho toh upar "First-Time Setup" tab se password activate karo.)';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      await verifyAndBootFounder(data.user);
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: document.getElementById('hqEmail').value.trim().toLowerCase(),
+        password: document.getElementById('hqPassword').value
+      });
+      btn.disabled = false; btn.textContent = 'Unlock Founder HQ →';
+      if (error) { err.textContent = error.message; err.classList.remove('hidden'); return; }
+      await verifyFounder(data.user);
     }
 
-    async function verifyAndBootFounder(user) {
-      const { data: prof, error } = await sb.from('profiles').select('*').eq('id', user.id).single();
-      if (error || !prof || prof.role !== 'founder') {
+    async function verifyFounder(user) {
+      const { data: prof } = await sb.from('profiles').select('*').eq('id', user.id).single();
+      if (!prof || prof.role !== 'founder') {
         await sb.auth.signOut();
-        const err = document.getElementById('founderError');
-        err.textContent = error ? ('Database error: ' + error.message + ' — Make sure SQL setup script was run.') : 'Access Denied: Not a Founder account.';
+        const err = document.getElementById('hqError');
+        err.textContent = 'Access denied. Only authorized Co-Founders can enter Founder HQ.';
         err.classList.remove('hidden');
         return;
       }
-
-      currentFounder = prof;
+      founder = prof;
       document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('founderApp').classList.remove('hidden');
-      document.getElementById('founderNameDisplay').textContent = prof.full_name;
-      document.getElementById('founderAvatar').textContent = prof.full_name.split(' ').map(x => x[0]).join('').slice(0,2).toUpperCase();
-
-      await loadAllData();
-      subscribeRealtime();
-      switchSection('overview');
+      document.getElementById('hqApp').classList.remove('hidden');
+      document.getElementById('founderNameLabel').textContent = prof.full_name;
+      document.getElementById('founderEmailLabel').textContent = prof.email;
+      await loadAll();
+      calcHqMargin();
+      setupRealtime();
     }
 
     async function handleFounderLogout() {
-      if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
+      if (rt) { sb.removeChannel(rt); rt = null; }
       await sb.auth.signOut();
-      currentFounder = null;
-      document.getElementById('founderApp').classList.add('hidden');
+      founder = null;
+      document.getElementById('hqApp').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
     }
 
-    // =========================================================================
-    // LOAD DATA & LIVE REALTIME SYNC
-    // =========================================================================
-    async function loadAllData() {
-      const [pRes, mRes, pipeRes, lRes, clRes] = await Promise.all([
-        sb.from('profiles').select('*').order('created_at', { ascending: false }),
+    async function loadAll() {
+      const [pr, ma, pi, lo, inq] = await Promise.all([
+        sb.from('profiles').select('*').order('full_name'),
         sb.from('mandates').select('*').order('created_at', { ascending: false }),
         sb.from('pipeline').select('*').order('created_at', { ascending: false }),
         sb.from('daily_logs').select('*').order('log_date', { ascending: false }),
-        sb.from('client_leads').select('*').order('created_at', { ascending: false })
+        sb.from('client_inquiries').select('*').order('created_at', { ascending: false })
       ]);
-
-      state.profiles = pRes.data || [];
-      state.mandates = mRes.data || [];
-      state.pipeline = pipeRes.data || [];
-      state.logs = lRes.data || [];
-      state.leads = clRes.data || [];
-
-      populateDropdowns();
-      renderAll();
+      db.profiles = pr.data || [];
+      db.mandates = ma.data || [];
+      db.pipeline = pi.data || [];
+      db.logs = lo.data || [];
+      db.inquiries = inq.data || [];
+      renderEverything();
     }
 
-    function subscribeRealtime() {
-      if (realtimeChannel) sb.removeChannel(realtimeChannel);
-      realtimeChannel = sb.channel('founder-hq-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => loadAllData())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'mandates' }, () => loadAllData())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'pipeline' }, () => loadAllData())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'daily_logs' }, () => loadAllData())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'client_leads' }, () => loadAllData())
+    function setupRealtime() {
+      if (rt) sb.removeChannel(rt);
+      rt = sb.channel('founder-hq-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => loadAll())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'pipeline' }, () => loadAll())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'daily_logs' }, () => loadAll())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'client_inquiries' }, () => loadAll())
         .subscribe();
     }
 
-    const getEmployees = () => state.profiles.filter(p => p.role === 'employee');
-    const getCandidatesAuth = () => state.profiles.filter(p => p.role === 'candidate');
-
-    function getPersonName(email) {
-      if (!email) return 'Unassigned';
-      const p = state.profiles.find(x => (x.email || '').toLowerCase() === email.toLowerCase());
-      return p ? (p.role === 'founder' ? p.full_name + ' (Founder)' : p.full_name) : email;
-    }
-
-    function statusPill(status) {
-      if (status === 'Online') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>Online &bull; Sourcing</span>`;
-      if (status === 'On Call') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-[10px] font-bold"><span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>On Call / Screening</span>`;
-      if (status === 'Break') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold"><span class="w-2 h-2 rounded-full bg-amber-500"></span>On Break / Away</span>`;
-      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Offline</span>`;
-    }
-
-    function populateDropdowns() {
-      const emps = getEmployees();
-      const rf = document.getElementById('recruiterFilter');
-      const prev = rf.value || 'ALL';
-      rf.innerHTML = '<option value="ALL">All Employees</option>' + emps.map(e => `<option value="${esc(e.email)}">${esc(e.full_name)} (${esc(e.active_status)})</option>`).join('');
-      rf.value = prev;
-
-      document.getElementById('mandateAssigneeSelect').innerHTML =
-        '<option value="">Unassigned (Open Desk)</option>' +
-        emps.map(e => `<option value="${esc(e.email)}">${esc(e.full_name)} — ${esc(e.desk)}</option>`).join('');
-    }
-
-    const META = {
-      overview: ['Founder Command & Live Team Status', 'Real-time cloud presence, recruitment output, and workload control across all devices.'],
-      mandates: ['Mandate Assignments', 'Create, assign, and reassign USA, Dubai & India requirements to recruiters.'],
-      pipeline: ['Master Candidate Pipeline', 'Audit every candidate, download PDF resumes, and update stages live.'],
-      logs: ['Recruiter EOD Logs', 'Audit daily call counts, screenings, submittals, and interview bookings.'],
-      inbound: ['Website Leads & Registered Candidates', 'All client inquiries from index.html and registered portal candidates.'],
-      employees: ['Manage Employee Cloud Logins', 'Create encrypted recruiter accounts and suspend/activate access live.']
+    const TAB_META = {
+      overview: ['AI Command Brief & Agency KPIs', 'Executive overview, stale mandate radar, conversion health, and live presence.'],
+      mandates: ['Mandates & Zero-Login Client Rooms', 'Publish jobs to index.html and copy 1-click Client Hiring Room links.'],
+      pipeline: ['Global Candidate Pipeline', 'Audit SI Verified profiles, client decisions, and export Blind Scorecards.'],
+      inquiries: ['Client Hiring Inquiries Inbox', 'Direct inbound briefs from index.html—convert into active mandates in 1 click.'],
+      team: ['Live Team Presence & Employee Access', 'Monitor recruiter status live and issue new Employee Desk logins.'],
+      eods: ['Recruiter Daily EOD Reports', 'Track calls, 10-minute screenings, submittals, and interview bookings.'],
+      margin: ['Executive C2C / W2 Margin Calculator', 'Lock hourly spreads and multi-currency profit before vendor sign-off.']
     };
 
-    function switchSection(sec) {
-      ['overview', 'mandates', 'pipeline', 'logs', 'inbound', 'employees'].forEach(s => {
-        document.getElementById('sec-' + s).classList.toggle('hidden', s !== sec);
+    function switchTab(t) {
+      ['overview','mandates','pipeline','inquiries','team','eods','margin'].forEach(x => {
+        document.getElementById('tab-' + x).classList.toggle('hidden', x !== t);
       });
-      document.querySelectorAll('.sidebar-link').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
-      document.getElementById('pageHeading').textContent = META[sec][0];
-      document.getElementById('pageSubheading').textContent = META[sec][1];
-      renderAll();
+      document.querySelectorAll('.sidebar-link').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      document.getElementById('hqTitle').textContent = TAB_META[t][0];
+      document.getElementById('hqSub').textContent = TAB_META[t][1];
     }
 
-    function inspectEmp(email) {
-      document.getElementById('recruiterFilter').value = email;
-      switchSection('pipeline');
-    }
+    function renderEverything() {
+      const openMandates = db.mandates.length;
+      const submitted = db.pipeline.filter(c => ['Submitted','Interview','Placed'].includes(c.stage));
+      const interviews = db.pipeline.filter(c => ['Interview','Placed'].includes(c.stage));
+      const verified = db.pipeline.filter(c => c.si_verified);
+      const onlineTeam = db.profiles.filter(p => p.role !== 'candidate' && ['Online','On Call'].includes(p.active_status));
+      const newInq = db.inquiries.filter(i => i.status === 'New').length;
+      document.getElementById('inqBadge').textContent = newInq;
 
-    function renderAll() {
-      if (!currentFounder) return;
-      const scope = document.getElementById('recruiterFilter').value || 'ALL';
-      const emps = getEmployees();
-      const mandates = state.mandates;
-      const pipe = state.pipeline;
-      const logs = state.logs;
-
-      const scopedMandates = mandates.filter(m => scope === 'ALL' || m.assigned_to_email === scope);
-      const scopedPipe = pipe.filter(c => scope === 'ALL' || c.recruiter_email === scope);
-      const scopedLogs = logs.filter(l => scope === 'ALL' || l.recruiter_email === scope);
-
-      const onlineNow = emps.filter(e => e.account_enabled && ['Online', 'On Call'].includes(e.active_status)).length;
-      const subCount = scopedPipe.filter(c => ['Submitted', 'Interview', 'Placed'].includes(c.stage)).length;
-      const placedCount = scopedPipe.filter(c => c.stage === 'Placed').length;
-      const totalCalls = scopedLogs.reduce((a, b) => a + Number(b.calls || 0), 0);
-
-      document.getElementById('kpiGrid').innerHTML = `
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-[11px] font-bold uppercase text-emerald-700">Employees Active Now</div>
-          <div class="text-3xl font-extrabold text-emerald-600 mt-1">${onlineNow} <span class="text-base text-slate-400">/ ${emps.length}</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">Live Cloud Presence</div>
-        </div>
+      document.getElementById('hqKpis').innerHTML = `
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
           <div class="text-[11px] font-bold uppercase text-slate-500">Active Mandates</div>
-          <div class="text-3xl font-extrabold text-corp-navy mt-1">${scopedMandates.length}</div>
-          <div class="text-[11px] text-corp-teal font-semibold mt-1">USA &bull; Dubai &bull; India</div>
+          <div class="text-3xl font-extrabold text-corp-navy mt-1">${openMandates}</div>
+          <div class="text-[11px] text-corp-teal font-semibold mt-1">${newInq} New Client Inquiries</div>
         </div>
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-[11px] font-bold uppercase text-slate-500">Client Submittals</div>
-          <div class="text-3xl font-extrabold text-corp-plum mt-1">${subCount}</div>
-          <div class="text-[11px] text-slate-500 mt-1">Total Pipeline: ${scopedPipe.length}</div>
+          <div class="text-[11px] font-bold uppercase text-slate-500">Submittal &rarr; Interview</div>
+          <div class="text-3xl font-extrabold text-corp-plum mt-1">${submitted.length ? Math.round((interviews.length / submitted.length) * 100) : 0}%</div>
+          <div class="text-[11px] text-slate-500 mt-1">${interviews.length} Interviews / ${submitted.length} Submittals</div>
         </div>
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-[11px] font-bold uppercase text-slate-500">Total Placed</div>
-          <div class="text-3xl font-extrabold text-emerald-600 mt-1">${placedCount}</div>
-          <div class="text-[11px] text-slate-500 mt-1">Confirmed Offers</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700">SI Verified Ratio</div>
+          <div class="text-3xl font-extrabold text-emerald-600 mt-1">${db.pipeline.length ? Math.round((verified.length / db.pipeline.length) * 100) : 0}%</div>
+          <div class="text-[11px] text-slate-500 mt-1">${verified.length} / ${db.pipeline.length} Anti-Proxy Verified</div>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm col-span-2 lg:col-span-1">
-          <div class="text-[11px] font-bold uppercase text-slate-500">Calls Logged</div>
-          <div class="text-3xl font-extrabold text-corp-copper mt-1">${totalCalls}</div>
-          <div class="text-[11px] text-slate-500 mt-1">${scopedLogs.length} EOD Reports</div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-bold uppercase text-amber-700">Team Live Now</div>
+          <div class="text-3xl font-extrabold text-amber-600 mt-1">${onlineTeam.length}</div>
+          <div class="text-[11px] text-slate-500 mt-1">Active on Recruiter Desk</div>
         </div>
       `;
 
-      document.getElementById('employeeStatusMatrix').innerHTML = emps.map(e => {
-        const eMand = mandates.filter(m => m.assigned_to_email === e.email).length;
-        const ePipe = pipe.filter(c => c.recruiter_email === e.email);
-        const eScr = ePipe.filter(c => ['Sourced', 'Screened'].includes(c.stage)).length;
-        const eSub = ePipe.filter(c => ['Submitted', 'Interview', 'Placed'].includes(c.stage)).length;
-        const eInt = ePipe.filter(c => c.stage === 'Interview').length;
-        const ePlc = ePipe.filter(c => c.stage === 'Placed').length;
-        const eCalls = logs.filter(l => l.recruiter_email === e.email).reduce((s, l) => s + Number(l.calls || 0), 0);
-        return `
-          <tr class="hover:bg-slate-50/80 transition">
-            <td class="px-5 py-3.5">
-              <div class="font-bold text-corp-navy">${esc(e.full_name)}</div>
-              <div class="text-[10px] text-slate-500">${esc(e.title)} &bull; ${esc(e.desk)}</div>
-            </td>
-            <td class="px-4 py-3.5">
-              ${statusPill(e.account_enabled ? e.active_status : 'Offline')}
-              <div class="text-[10px] text-slate-400 mt-1">${esc(e.last_active)}</div>
-            </td>
-            <td class="px-4 py-3.5">
-              <button onclick="toggleAccountAccess('${e.id}', ${e.account_enabled})" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${e.account_enabled ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-red-50 hover:text-red-700' : 'bg-red-100 text-red-700 hover:bg-emerald-100 hover:text-emerald-700'} transition">
-                ${e.account_enabled ? 'Active Account' : 'Suspended'}
-              </button>
-            </td>
-            <td class="px-3 py-3.5 text-center font-bold text-corp-navy">${eMand}</td>
-            <td class="px-3 py-3.5 text-center font-semibold text-sky-700">${eScr}</td>
-            <td class="px-3 py-3.5 text-center font-bold text-corp-plum">${eSub}</td>
-            <td class="px-3 py-3.5 text-center font-bold text-emerald-600">${eInt} / ${ePlc}</td>
-            <td class="px-3 py-3.5 text-center font-semibold">${eCalls}</td>
-            <td class="px-5 py-3.5 text-right">
-              <button onclick="inspectEmp('${esc(e.email)}')" class="px-3 py-1.5 rounded-full bg-blue-50 hover:bg-corp-navy text-corp-navy hover:text-white font-bold text-[11px] transition">Inspect &rarr;</button>
-            </td>
-          </tr>
-        `;
-      }).join('') || '<tr><td colspan="9" class="py-10 text-center text-xs text-slate-400">No employees created yet. Go to <strong>Manage Employees</strong> tab to create your first recruiter login!</td></tr>';
-
-      document.getElementById('dashMandates').innerHTML = scopedMandates.slice(0, 4).map(m => `
-        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3 text-xs">
-          <div class="min-w-0">
-            <div class="font-bold text-corp-navy truncate">${esc(m.title)}</div>
-            <div class="text-[11px] text-slate-500">Assigned: <strong class="text-slate-700">${esc(getPersonName(m.assigned_to_email))}</strong> &bull; ${esc(m.market)} &bull; ${esc(m.rate)}</div>
-          </div>
-          <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-purple-100 text-corp-plum">${esc(m.priority)}</span>
-        </div>
-      `).join('') || '<div class="text-xs text-slate-400 py-6 text-center">No mandates yet.</div>';
-
-      document.getElementById('dashLogs').innerHTML = scopedLogs.slice(0, 4).map(l => `
-        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs">
-          <div class="flex justify-between mb-1">
-            <span class="font-bold text-corp-navy">${esc(l.recruiter_name || getPersonName(l.recruiter_email))}</span>
-            <span class="text-[10px] text-slate-500">${esc(l.log_date)}</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5 text-[10px] font-bold mb-1">
-            <span class="px-2 py-0.5 rounded bg-blue-100 text-corp-navy">Calls: ${l.calls}</span>
-            <span class="px-2 py-0.5 rounded bg-cyan-100 text-corp-teal">Screened: ${l.screened}</span>
-            <span class="px-2 py-0.5 rounded bg-purple-100 text-corp-plum">Submittals: ${l.submittals}</span>
-          </div>
-          <p class="text-[11px] text-slate-600">${esc(l.notes)}</p>
-        </div>
-      `).join('') || '<div class="text-xs text-slate-400 py-6 text-center">No EOD logs submitted yet.</div>';
-
+      generateAiBrief();
+      renderOverviewCards();
       renderMandates();
       renderPipeline();
-      renderLogs();
-      renderInbound();
-      renderEmployees();
+      renderInquiries();
+      renderTeam();
+      renderEods();
+    }
+
+    // =========================================================================
+    // FOUNDER DAILY AI COMMAND BRIEF (EXECUTIVE AUDIT ENGINE)
+    // =========================================================================
+    function generateAiBrief() {
+      // 1. Stale mandates (0 pipeline profiles or 0 submitted)
+      const zeroMove = db.mandates.filter(m => !db.pipeline.some(c => c.mandate_id === m.id));
+      const noSub = db.mandates.filter(m => !db.pipeline.some(c => c.mandate_id === m.id && ['Submitted','Interview','Placed'].includes(c.stage)));
+
+      // 2. Joining risk alerts (Red or Amber in Submitted/Interview)
+      const riskCands = db.pipeline.filter(c => ['Red','Amber'].includes(c.joining_risk) && ['Submitted','Interview'].includes(c.stage));
+
+      // 3. Unverified submittals warning
+      const unverifiedSubs = db.pipeline.filter(c => !c.si_verified && ['Submitted','Interview'].includes(c.stage));
+
+      // 4. Recruiter conversion & EOD check
+      const today = new Date().toISOString().slice(0,10);
+      const todayLogs = db.logs.filter(l => l.log_date === today);
+      const totalCallsToday = todayLogs.reduce((a, b) => a + (b.calls || 0), 0);
+      const totalSubsToday = todayLogs.reduce((a, b) => a + (b.submittals || 0), 0);
+
+      // 5. Client Room approvals waiting for scheduling
+      const approvedCands = db.pipeline.filter(c => c.client_decision === 'Approved for Interview');
+
+      document.getElementById('aiBriefBox').innerHTML = `
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <div class="text-[10px] font-extrabold uppercase text-amber-300">1. Mandate Bottleneck Radar</div>
+          <p class="text-slate-200 leading-relaxed">${zeroMove.length
+            ? `<strong>${zeroMove.length} mandate(s) have ZERO candidates sourced:</strong> ${esc(zeroMove.slice(0,3).map(m => m.id).join(', '))}. Total <strong>${noSub.length}</strong> mandate(s) still awaiting first client submittal.`
+            : `All ${db.mandates.length} active mandates have candidates moving in pipeline.`}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <div class="text-[10px] font-extrabold uppercase text-rose-300">2. Offer Drop-Off &amp; Risk Alerts</div>
+          <p class="text-slate-200 leading-relaxed">${riskCands.length
+            ? `<strong>${riskCands.length} active submittal(s) flagged Amber/Red Joining Risk:</strong> ${esc(riskCands.slice(0,3).map(c => c.candidate_name + ' (' + c.joining_risk + ')').join(', '))}. Schedule retention check-in before offer stage.`
+            : `Clean risk sheet—no active Submitted/Interview candidates flagged Red or Amber.`}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <div class="text-[10px] font-extrabold uppercase text-sky-300">3. Today&rsquo;s Recruiter Execution (${today})</div>
+          <p class="text-slate-200 leading-relaxed">${todayLogs.length
+            ? `<strong>${todayLogs.length} EOD report(s) logged today:</strong> ${totalCallsToday} total calls, ${totalSubsToday} client submittals. Check EOD Logs tab for individual ratios.`
+            : `No EOD reports submitted yet for today (${today}). Remind active recruiters before shift close.`}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <div class="text-[10px] font-extrabold uppercase text-emerald-300">4. Anti-Proxy &amp; Client Room Action</div>
+          <p class="text-slate-200 leading-relaxed"><strong>${approvedCands.length}</strong> candidate(s) approved in Live Client Rooms. ${unverifiedSubs.length
+            ? `<span class="text-amber-300 font-bold">Warning: ${unverifiedSubs.length} submitted profile(s) missing SI Verified badge.</span>`
+            : `100% of active submittals meet SI Verified quality standards.`}</p>
+        </div>
+      `;
+    }
+
+    function renderOverviewCards() {
+      const staff = db.profiles.filter(p => p.role !== 'candidate');
+      document.getElementById('livePresencePreview').innerHTML = staff.map(p => {
+        const dot = p.active_status === 'Online' ? '&#128994;' : (p.active_status === 'On Call' ? '&#128309;' : (p.active_status === 'Break' ? '&#128993;' : '&#9898;'));
+        return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+          <div><div class="font-bold text-corp-navy">${esc(p.full_name)} <span class="text-[10px] text-slate-400">(${esc(p.role)})</span></div><div class="text-[10px] text-slate-500">${esc(p.desk || p.email)}</div></div>
+          <div class="text-right"><div class="font-bold text-[11px]">${dot} ${esc(p.active_status || 'Offline')}</div><div class="text-[10px] text-slate-400">${esc(p.last_active || '')}</div></div>
+        </div>`;
+      }).join('') || '<div class="text-xs text-slate-400">No staff yet.</div>';
+
+      const decs = db.pipeline.filter(c => c.client_decision && c.client_decision !== 'Pending').slice(0, 5);
+      document.getElementById('clientDecisionsPreview').innerHTML = decs.map(c => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+          <div class="flex justify-between items-center">
+            <strong class="text-corp-navy">${esc(c.candidate_name)} (${esc(c.mandate_id)})</strong>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.client_decision === 'Approved for Interview' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">${esc(c.client_decision)}</span>
+          </div>
+          <div class="text-[11px] text-slate-600">${esc(c.client_feedback || 'No client note')}</div>
+        </div>
+      `).join('') || '<div class="text-xs text-slate-400 py-6 text-center">No Client Room approvals/rejections yet. Share a Client Room link from the Mandates tab!</div>';
     }
 
     function renderMandates() {
-      const scope = document.getElementById('recruiterFilter').value || 'ALL';
-      const divF = document.getElementById('mandateDivFilter').value;
-      const mktF = document.getElementById('mandateMarketFilter').value;
-      const emps = getEmployees();
+      document.getElementById('hqMandatesGrid').innerHTML = db.mandates.map(m => {
+        const code = m.client_passcode || 'SI2026';
+        const clientRoomUrl = `${window.location.origin}/client-room.html?mandate=${encodeURIComponent(m.id)}&code=${encodeURIComponent(code)}`;
+        const publicJobUrl = `${window.location.origin}/index.html?job=${encodeURIComponent(m.id)}`;
+        const count = db.pipeline.filter(c => c.mandate_id === m.id).length;
 
-      const list = state.mandates.filter(m =>
-        (scope === 'ALL' || m.assigned_to_email === scope) &&
-        (divF === 'ALL' || m.division === divF) &&
-        (mktF === 'ALL' || m.market === mktF)
-      );
-
-      document.getElementById('mandatesGrid').innerHTML = list.map(m => {
-        const cnt = state.pipeline.filter(c => c.mandate_id === m.id).length;
-        const border = m.division === 'Enterprise IT' ? 'border-t-corp-navy' : (m.division === 'Core Engineering' ? 'border-t-corp-teal' : 'border-t-corp-copper');
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 border-t-4 ${border} p-5 shadow-sm flex flex-col justify-between">
+          <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-corp-navy p-5 shadow-sm flex flex-col justify-between space-y-4 text-xs">
             <div>
-              <div class="flex justify-between mb-2">
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-corp-navy">${esc(m.id)} &bull; ${esc(m.market)}</span>
-                <span class="text-[10px] font-bold text-corp-plum">${esc(m.priority)}</span>
+              <div class="flex justify-between items-center mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-corp-navy font-bold text-[10px]">${esc(m.id)} &bull; ${esc(m.market)}</span>
+                <span class="text-[10px] font-bold ${m.is_public ? 'text-emerald-700' : 'text-slate-400'}">${m.is_public ? 'Public on Site' : 'Private'}</span>
               </div>
-              <h3 class="font-bold text-corp-navy text-sm mb-1">${esc(m.title)}</h3>
-              <div class="text-[11px] text-slate-500 mb-2">${esc(m.client)} &bull; ${esc(m.location)}</div>
-              <div class="text-xs font-bold text-corp-teal mb-3">${esc(m.rate)}</div>
-              <div class="flex flex-wrap gap-1 mb-4">
-                ${(m.skills || []).map(s => `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold">${esc(s)}</span>`).join('')}
+              <h3 class="font-display font-bold text-corp-navy text-sm">${esc(m.title)}</h3>
+              <div class="text-[11px] text-slate-500 mt-0.5">${esc(m.client)} &bull; ${esc(m.location)}</div>
+              <div class="font-bold text-corp-teal mt-1">${esc(m.rate)} &bull; <span class="text-corp-navy">${count} in Pipeline</span></div>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px]">
+                <strong>Client Room Passcode:</strong> <code class="font-mono font-bold text-corp-navy">${esc(code)}</code>
               </div>
             </div>
             <div class="pt-3 border-t border-slate-100 space-y-2">
-              <div class="flex justify-between text-[11px]">
-                <span class="text-slate-500">Pipeline: <strong class="text-corp-navy">${cnt} Candidates</strong></span>
+              <button onclick="copyUrl('${esc(clientRoomUrl)}', this)" class="w-full py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-corp-deep font-extrabold text-[11px] transition">&#128279; Copy 1-Click Client Room Link</button>
+              <div class="flex gap-1.5">
+                <button onclick="copyUrl('${esc(publicJobUrl)}', this)" class="flex-1 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-corp-navy font-bold text-[10px]">Copy Public Job URL</button>
+                <a href="${esc(clientRoomUrl)}" target="_blank" class="px-3 py-1.5 rounded-full bg-corp-navy text-white font-bold text-[10px]">Preview</a>
               </div>
-              <select onchange="reassignMandate('${esc(m.id)}', this.value)" class="w-full px-2.5 py-1.5 text-[11px] bg-slate-50 border border-slate-200 rounded-lg font-semibold">
-                <option value="">Unassigned (Open Desk)</option>
-                ${emps.map(e => `<option value="${esc(e.email)}" ${e.email === m.assigned_to_email ? 'selected' : ''}>Assigned: ${esc(e.full_name)}</option>`).join('')}
-              </select>
             </div>
           </div>
         `;
-      }).join('') || '<div class="col-span-full text-center py-10 text-xs text-slate-400">No mandates match this filter.</div>';
+      }).join('') || '<div class="col-span-full py-10 text-center text-xs text-slate-400">No mandates created yet.</div>';
     }
 
     function renderPipeline() {
-      const scope = document.getElementById('recruiterFilter').value || 'ALL';
-      const q = document.getElementById('pipeSearch').value.toLowerCase();
-      const stF = document.getElementById('pipeStageFilter').value;
+      const q = document.getElementById('hqPipeSearch').value.toLowerCase();
+      const st = document.getElementById('hqPipeStage').value;
+      const list = db.pipeline.filter(c =>
+        (st === 'ALL' || c.stage === st) &&
+        (!q || (c.candidate_name || '').toLowerCase().includes(q) || (c.skills || '').toLowerCase().includes(q) || (c.recruiter_email || '').toLowerCase().includes(q))
+      );
 
-      const list = state.pipeline.filter(c => {
-        const m = state.mandates.find(x => x.id === c.mandate_id);
-        return (scope === 'ALL' || c.recruiter_email === scope) &&
-          (stF === 'ALL' || c.stage === stF) &&
-          (!q || (c.candidate_name || '').toLowerCase().includes(q) || (c.skills || '').toLowerCase().includes(q) || (m && m.title.toLowerCase().includes(q)));
-      });
-
-      document.getElementById('pipelineBody').innerHTML = list.map(c => {
-        const m = state.mandates.find(x => x.id === c.mandate_id);
-        const dt = (c.created_at || '').slice(0, 10);
-        return `
-          <tr class="hover:bg-slate-50/70 align-top">
-            <td class="px-5 py-4">
-              <div class="font-bold text-corp-navy">${esc(c.candidate_name)}</div>
-              <div class="text-[11px] text-slate-500">${esc(c.location)} &bull; ${esc(c.candidate_phone)}</div>
-              <div class="text-[10px] text-corp-teal font-semibold mt-0.5">${esc(c.skills)}</div>
-              ${c.resume_url ? `<a href="${esc(c.resume_url)}" target="_blank" class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px] hover:bg-emerald-100">&#128196; Download Resume</a>` : ''}
-            </td>
-            <td class="px-4 py-4">
-              <div class="font-semibold text-slate-800">${esc(m ? m.title : c.mandate_id)}</div>
-              <div class="text-[10px] text-slate-500">${esc(m ? m.division + ' • ' + m.market : c.source)}</div>
-            </td>
-            <td class="px-4 py-4">
-              <div class="font-semibold text-slate-700">${esc(getPersonName(c.recruiter_email))}</div>
-              <div class="text-[10px] text-slate-400">${esc(dt)}</div>
-            </td>
-            <td class="px-4 py-4">
-              <div class="font-bold text-slate-800">${esc(c.expected_rate)}</div>
-              <div class="text-[10px] text-slate-500">${esc(c.work_auth)}</div>
-            </td>
-            <td class="px-4 py-4">
-              <select onchange="updateStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded-full text-[11px] font-bold border-0 cursor-pointer stage-badge-${esc(c.stage)}">
-                ${['Sourced', 'Screened', 'Submitted', 'Interview', 'Placed', 'Rejected'].map(st => `<option value="${st}" ${c.stage === st ? 'selected' : ''}>${st}</option>`).join('')}
-              </select>
-            </td>
-            <td class="px-4 py-4 max-w-[200px]">
-              <div class="text-[11px] text-slate-700">${esc(c.founder_review || 'Pending Review')}</div>
-              <button onclick="addFounderNote('${esc(c.id)}')" class="text-[10px] font-bold text-corp-plum hover:underline mt-1">Edit Note</button>
-            </td>
-            <td class="px-5 py-4 text-right space-y-1.5">
-              <button onclick="openBlind('${esc(c.id)}')" class="px-3 py-1.5 rounded-full bg-corp-navy hover:bg-corp-teal text-white text-[10px] font-bold uppercase">Blind CV</button>
-            </td>
-          </tr>
-        `;
-      }).join('') || '<tr><td colspan="7" class="py-10 text-center text-xs text-slate-400">No candidates in cloud pipeline yet.</td></tr>';
-    }
-
-    function renderLogs() {
-      const scope = document.getElementById('recruiterFilter').value || 'ALL';
-      const list = state.logs.filter(l => scope === 'ALL' || l.recruiter_email === scope);
-      document.getElementById('logsBody').innerHTML = list.map(l => `
-        <tr class="hover:bg-slate-50/70">
-          <td class="px-5 py-3.5 font-semibold text-slate-700">${esc(l.log_date)}</td>
-          <td class="px-4 py-3.5 font-bold text-corp-navy">${esc(l.recruiter_name || getPersonName(l.recruiter_email))}</td>
-          <td class="px-4 py-3.5 text-center font-bold">${l.calls}</td>
-          <td class="px-4 py-3.5 text-center font-bold text-corp-teal">${l.screened}</td>
-          <td class="px-4 py-3.5 text-center font-bold text-corp-plum">${l.submittals}</td>
-          <td class="px-4 py-3.5 text-center font-bold text-amber-600">${l.interviews}</td>
-          <td class="px-5 py-3.5 text-slate-600">${esc(l.notes)}</td>
+      document.getElementById('hqPipeBody').innerHTML = list.map(c => `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="px-5 py-4">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <strong class="text-corp-navy">${esc(c.candidate_name)}</strong>
+              ${c.si_verified ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold">&#9989; SI Verified</span>' : '<button onclick="verifyCandidate(\''+esc(c.id)+'\')" class="px-2 py-0.5 rounded-full bg-slate-200 hover:bg-emerald-100 text-slate-700 text-[9px] font-bold">Mark SI Verified</button>'}
+            </div>
+            <div class="text-[11px] text-slate-500">${esc(c.candidate_email)} &bull; ${esc(c.candidate_phone)}</div>
+            <div class="flex gap-1.5 mt-1">
+              ${c.resume_url ? `<a href="${esc(c.resume_url)}" target="_blank" class="text-[10px] font-bold text-emerald-700 underline">Resume PDF</a>` : ''}
+              ${c.video_intro_url ? `<a href="${esc(c.video_intro_url)}" target="_blank" class="text-[10px] font-bold text-sky-700 underline">60s Video</a>` : ''}
+            </div>
+          </td>
+          <td class="px-4 py-4">
+            <div class="font-bold text-slate-800">${esc(c.mandate_id)}</div>
+            <div class="text-[11px] text-corp-teal font-semibold">${esc(c.expected_rate)}</div>
+            <div class="text-[10px] text-slate-400">${esc(c.source || c.recruiter_email || '')}</div>
+          </td>
+          <td class="px-4 py-4">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.joining_risk === 'Red' ? 'bg-red-100 text-red-700' : (c.joining_risk === 'Amber' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800')}">${esc(c.joining_risk || 'Green')}</span>
+            <div class="text-[10px] text-slate-500 mt-0.5 max-w-[160px]">${esc(c.risk_notes || '')}</div>
+          </td>
+          <td class="px-4 py-4 space-y-1">
+            <select onchange="updateCandStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded-full text-[10px] font-bold stage-badge-${esc(c.stage)}">
+              ${['Sourced','Screened','Submitted','Interview','Placed','Rejected'].map(x => `<option value="${x}" ${c.stage === x ? 'selected' : ''}>${x}</option>`).join('')}
+            </select>
+            ${c.client_decision && c.client_decision !== 'Pending' ? `<div class="text-[10px] font-bold ${c.client_decision === 'Approved for Interview' ? 'text-emerald-700' : 'text-red-600'}">Client: ${esc(c.client_decision)}</div>` : ''}
+          </td>
+          <td class="px-5 py-4 text-right">
+            <button onclick="openScorecard('${esc(c.id)}')" class="px-3 py-1.5 rounded-full bg-corp-navy text-white text-[10px] font-bold uppercase">Blind PDF</button>
+          </td>
         </tr>
-      `).join('') || '<tr><td colspan="7" class="py-10 text-center text-xs text-slate-400">No EOD logs recorded yet.</td></tr>';
+      `).join('') || '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No candidates yet.</td></tr>';
     }
 
-    function renderInbound() {
-      const reg = getCandidatesAuth();
-      const leads = state.leads;
-      document.getElementById('inboundBadge').textContent = reg.length + leads.length;
-      document.getElementById('regCandCount').textContent = reg.length;
-      document.getElementById('webClientCount').textContent = leads.length;
-
-      document.getElementById('regCandidatesList').innerHTML = reg.map(c => `
-        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-1">
-          <div class="flex justify-between items-center">
-            <span class="font-bold text-corp-navy">${esc(c.full_name)}</span>
-            ${c.resume_url ? `<a href="${esc(c.resume_url)}" target="_blank" class="text-[10px] font-bold text-emerald-700 hover:underline">&#128196; Resume</a>` : ''}
+    function renderInquiries() {
+      document.getElementById('inquiriesList').innerHTML = db.inquiries.map(i => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap justify-between items-start gap-4 text-xs">
+          <div class="space-y-1 max-w-2xl">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">${esc(i.status)}</span>
+              <strong class="text-corp-navy text-sm">${esc(i.company_name)}</strong>
+              <span class="text-slate-500">&bull; ${esc(i.market)} &bull; ${esc(i.hiring_model)}</span>
+            </div>
+            <div class="text-slate-600">Contact: <strong>${esc(i.contact_name)}</strong> (<a href="mailto:${esc(i.contact_email)}" class="text-corp-teal underline">${esc(i.contact_email)}</a>)</div>
+            <p class="text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100 mt-2">${esc(i.role_details)}</p>
           </div>
-          <div class="text-[11px] text-corp-teal font-semibold">${esc(c.division)} &bull; ${esc(c.location)}</div>
-          <div class="text-[11px] text-slate-500">${esc(c.email)} &bull; ${esc(c.phone)} &bull; ${esc(c.expected_rate)}</div>
-          <div class="text-[11px] text-slate-600">${esc(c.skills)}</div>
-        </div>
-      `).join('') || '<div class="text-xs text-slate-400 py-6 text-center">No registered portal candidates yet.</div>';
-
-      document.getElementById('webClientsList').innerHTML = leads.map(cl => `
-        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-1">
-          <div class="flex justify-between">
-            <span class="font-bold text-corp-navy">${esc(cl.company_name)}</span>
-            <span class="px-2 py-0.5 rounded-full bg-purple-100 text-corp-plum text-[10px] font-bold">${esc(cl.market)}</span>
+          <div class="flex flex-col gap-2">
+            <button onclick="convertInquiryToMandate('${esc(i.id)}')" class="px-4 py-2 rounded-full bg-corp-navy hover:bg-corp-plum text-white font-bold text-[11px]">Convert to Mandate &rarr;</button>
+            ${i.status === 'New' ? `<button onclick="markInquiryReviewed('${esc(i.id)}')" class="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[10px]">Mark Reviewed</button>` : ''}
           </div>
-          <div class="text-[11px] text-slate-600">${esc(cl.contact_name)} &bull; ${esc(cl.division)} (${esc(cl.engagement)})</div>
-          <div class="text-[11px] text-slate-500">${esc(cl.email)} &bull; ${esc(cl.phone)}</div>
-          <div class="text-[11px] text-slate-700 pt-1">${esc(cl.jd_details)}</div>
         </div>
-      `).join('') || '<div class="text-xs text-slate-400 py-6 text-center">No website client leads yet.</div>';
+      `).join('') || '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-400">No website inquiries submitted yet.</div>';
     }
 
-    function renderEmployees() {
-      const emps = getEmployees();
-      document.getElementById('employeeRoster').innerHTML = emps.map(e => `
+    function renderTeam() {
+      const staff = db.profiles.filter(p => p.role !== 'candidate');
+      document.getElementById('teamRoster').innerHTML = staff.map(p => `
         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-bold text-corp-navy">${esc(e.full_name)}</span>
-              ${statusPill(e.account_enabled ? e.active_status : 'Offline')}
-            </div>
-            <div class="text-[11px] text-slate-500 mt-1">${esc(e.email)} &bull; ${esc(e.title)}</div>
-            <div class="text-[11px] text-slate-600 mt-0.5">${esc(e.desk)}</div>
+            <div class="font-bold text-corp-navy">${esc(p.full_name)} <span class="px-2 py-0.5 rounded-full bg-white border text-[9px] uppercase">${esc(p.role)}</span></div>
+            <div class="text-[11px] text-slate-500">${esc(p.email)} &bull; ${esc(p.desk || 'General Desk')}</div>
+            <div class="text-[10px] text-corp-teal font-semibold mt-0.5">Status: ${esc(p.active_status || 'Offline')} ${p.last_active ? '(' + esc(p.last_active) + ')' : ''}</div>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="toggleAccountAccess('${e.id}', ${e.account_enabled})" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase ${e.account_enabled ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'}">
-              ${e.account_enabled ? 'Suspend Login' : 'Activate Login'}
+          ${p.role !== 'founder' ? `
+            <button onclick="toggleAccount('${esc(p.id)}', ${!p.account_enabled})" class="px-3.5 py-1.5 rounded-full text-[10px] font-bold ${p.account_enabled ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">
+              ${p.account_enabled ? 'Suspend Login' : 'Re-Enable Login'}
             </button>
-          </div>
+          ` : '<span class="text-[10px] font-bold text-amber-700">Co-Founder</span>'}
         </div>
-      `).join('') || '<div class="text-xs text-slate-400 py-8 text-center">No employee accounts yet. Use the form on the right to create one!</div>';
+      `).join('');
+    }
+
+    function renderEods() {
+      document.getElementById('hqEodsList').innerHTML = db.logs.map(l => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm text-xs">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+            <div><strong class="text-corp-navy text-sm">${esc(l.recruiter_name)}</strong> <span class="text-slate-400">&bull; ${esc(l.log_date)}</span></div>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-corp-navy">Calls: ${l.calls}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-corp-teal">Screened: ${l.screened}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-corp-plum">Submittals: ${l.submittals}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Interviews: ${l.interviews}</span>
+            </div>
+          </div>
+          <p class="text-slate-600">${esc(l.notes)}</p>
+        </div>
+      `).join('') || '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-400">No EOD logs submitted yet.</div>';
     }
 
     // =========================================================================
-    // CLOUD MUTATIONS
+    // MUTATIONS
     // =========================================================================
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-    function openAddCandidateModal() {
-      document.getElementById('candMandateSelect').innerHTML = state.mandates.map(m => `<option value="${esc(m.id)}">${esc(m.id)} — ${esc(m.title)}</option>`).join('');
-      openModal('addCandidateModal');
-    }
-
-    async function toggleAccountAccess(userId, currentVal) {
-      const next = !currentVal;
-      await sb.from('profiles').update({
-        account_enabled: next,
-        active_status: next ? 'Offline' : 'Offline',
-        last_active: next ? 'Reactivated by Founder' : 'Suspended by Founder'
-      }).eq('id', userId);
-      await loadAllData();
-    }
-
-    async function handleAddEmployee(e) {
-      e.preventDefault();
-      const fd = Object.fromEntries(new FormData(e.target).entries());
-      const btn = document.getElementById('createEmpBtn');
-      const msg = document.getElementById('empCreateMsg');
-      btn.disabled = true; btn.textContent = 'Creating Cloud Account...';
-      msg.classList.add('hidden');
-
-      const { error } = await sbAdminSignup.auth.signUp({
-        email: fd.email.trim().toLowerCase(),
-        password: fd.password,
-        options: {
-          data: {
-            full_name: fd.name.trim(),
-            role: 'employee',
-            title: fd.title.trim(),
-            desk: fd.desk.trim()
-          }
-        }
-      });
-
-      btn.disabled = false; btn.textContent = 'Create Employee Cloud Login';
-      if (error) {
-        msg.textContent = 'Error: ' + error.message;
-        msg.className = 'text-xs font-semibold rounded-lg px-3 py-2 bg-red-50 text-red-700 border border-red-200 block';
-        return;
+    function openMandateModal(prefill = null) {
+      const sel = document.getElementById('mAssignSelect');
+      const staff = db.profiles.filter(p => p.role !== 'candidate');
+      sel.innerHTML = `<option value="">Open to All Recruiters</option>` + staff.map(p => `<option value="${esc(p.email)}">${esc(p.full_name)}</option>`).join('');
+      document.getElementById('newMandateForm').reset();
+      document.getElementById('mIdInput').value = 'SI-' + Math.floor(100 + Math.random() * 899);
+      if (prefill) {
+        document.getElementById('mClientInput').value = prefill.company_name;
+        document.getElementById('mMarketInput').value = prefill.market;
+        document.getElementById('mTitleInput').value = prefill.role_details.slice(0, 60);
       }
-
-      msg.textContent = `Employee login created! Share ${fd.email} + password with ${fd.name} to sign in at employee-login.html.`;
-      msg.className = 'text-xs font-semibold rounded-lg px-3 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200 block';
-      e.target.reset();
-      setTimeout(loadAllData, 800);
+      document.getElementById('mandateModal').classList.remove('hidden');
     }
 
-    async function handleAddMandate(e) {
+    async function handleCreateMandate(e) {
       e.preventDefault();
+      const btn = document.getElementById('saveMandateBtn');
+      btn.disabled = true; btn.textContent = 'Publishing...';
       const fd = Object.fromEntries(new FormData(e.target).entries());
-      const prefix = fd.division === 'Enterprise IT' ? 'SI-IT-' : (fd.division === 'Core Engineering' ? 'SI-ENG-' : 'SI-NT-');
-      const row = {
-        id: prefix + Math.floor(300 + Math.random() * 699),
+      const { error } = await sb.from('mandates').insert({
+        id: fd.id.trim().toUpperCase(),
         title: fd.title.trim(),
         client: fd.client.trim(),
-        division: fd.division,
+        division: fd.division.trim(),
         market: fd.market,
         location: fd.location.trim(),
         rate: fd.rate.trim(),
         priority: fd.priority,
-        assigned_to_email: fd.assigned_to_email || '',
-        skills: fd.skills.split(',').map(s => s.trim()).filter(Boolean)
-      };
-      const { error } = await sb.from('mandates').insert(row);
-      if (error) return alert('Error adding mandate: ' + error.message);
-      e.target.reset();
-      closeModal('addMandateModal');
-      await loadAllData();
+        skills: fd.skills.split(',').map(s => s.trim()).filter(Boolean),
+        assigned_to_email: fd.assigned_to_email || null,
+        client_passcode: fd.client_passcode.trim() || 'SI2026',
+        market_pulse: (fd.market_pulse || '').trim(),
+        is_public: fd.is_public === 'true'
+      });
+      btn.disabled = false; btn.textContent = 'Publish Live Mandate';
+      if (error) return alert('Error: ' + error.message);
+      document.getElementById('mandateModal').classList.add('hidden');
+      await loadAll();
     }
 
-    async function reassignMandate(id, newEmail) {
-      const { error } = await sb.from('mandates').update({ assigned_to_email: newEmail }).eq('id', id);
-      if (error) alert(error.message);
-      await loadAllData();
-    }
-
-    async function handleAddCandidate(e) {
+    async function handleCreateEmployee(e) {
       e.preventDefault();
-      const btn = document.getElementById('saveCandBtn');
-      btn.disabled = true; btn.textContent = 'Uploading & Saving...';
-      const fd = Object.fromEntries(new FormData(e.target).entries());
-      let resumeUrl = '';
+      const btn = document.getElementById('createEmpBtn');
+      const msg = document.getElementById('createEmpMsg');
+      btn.disabled = true; btn.textContent = 'Provisioning Account...';
+      msg.classList.add('hidden');
 
-      const fileInput = document.getElementById('founderResumeFile');
-      if (fileInput.files && fileInput.files[0]) {
-        const f = fileInput.files[0];
-        const safeName = `${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        const { error: upErr } = await sb.storage.from('resumes').upload(safeName, f);
-        if (!upErr) {
-          const { data: pub } = sb.storage.from('resumes').getPublicUrl(safeName);
-          resumeUrl = pub.publicUrl;
-        }
+      const fd = Object.fromEntries(new FormData(e.target).entries());
+      const email = fd.email.trim().toLowerCase();
+
+      // Secondary non-persisting client so Founder stays logged in!
+      const tempSb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: false, autoRefreshToken: false }
+      });
+
+      const { data, error } = await tempSb.auth.signUp({
+        email,
+        password: fd.password,
+        options: { data: { full_name: fd.full_name.trim(), role: 'employee' } }
+      });
+
+      if (error) {
+        btn.disabled = false; btn.textContent = 'Create Recruiter Login';
+        msg.className = 'rounded-lg px-3 py-2 font-semibold bg-red-50 text-red-700 border border-red-200';
+        msg.textContent = error.message;
+        msg.classList.remove('hidden');
+        return;
       }
 
-      const row = {
-        id: 'CN-' + Date.now().toString().slice(-5),
-        mandate_id: fd.mandate_id,
-        candidate_name: fd.candidate_name.trim(),
-        candidate_email: fd.candidate_email.trim().toLowerCase(),
-        candidate_phone: fd.candidate_phone.trim(),
-        location: fd.location.trim(),
-        work_auth: fd.work_auth.trim(),
-        expected_rate: fd.expected_rate.trim(),
-        skills: fd.skills.trim(),
-        stage: fd.stage,
-        notes: fd.notes.trim(),
-        founder_review: `Added by ${currentFounder.full_name}`,
-        recruiter_email: currentFounder.email,
-        resume_url: resumeUrl,
-        source: 'Founder HQ'
-      };
+      if (data.user) {
+        await sb.from('profiles').upsert({
+          id: data.user.id,
+          email,
+          full_name: fd.full_name.trim(),
+          role: 'employee',
+          desk: fd.desk.trim(),
+          account_enabled: true,
+          active_status: 'Offline'
+        });
+      }
 
-      const { error } = await sb.from('pipeline').insert(row);
-      btn.disabled = false; btn.textContent = 'Save to Cloud Pipeline';
-      if (error) return alert('Error: ' + error.message);
+      btn.disabled = false; btn.textContent = 'Create Recruiter Login';
       e.target.reset();
-      closeModal('addCandidateModal');
-      await loadAllData();
+      msg.className = 'rounded-lg px-3 py-2 font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+      msg.textContent = `Recruiter login created for ${email}! They can now sign in at employee-login.html.`;
+      msg.classList.remove('hidden');
+      await loadAll();
     }
 
-    async function updateStage(id, newStage) {
-      await sb.from('pipeline').update({ stage: newStage, updated_at: new Date().toISOString() }).eq('id', id);
-      await loadAllData();
+    async function toggleAccount(id, enabled) {
+      await sb.from('profiles').update({ account_enabled: enabled }).eq('id', id);
+      await loadAll();
     }
 
-    async function addFounderNote(id) {
-      const target = state.pipeline.find(c => c.id === id);
-      const note = prompt(`Founder Review Note for ${target.candidate_name}:`, target.founder_review || '');
-      if (note === null) return;
-      await sb.from('pipeline').update({ founder_review: `${note} (${currentFounder.full_name.split(' ')[0]})` }).eq('id', id);
-      await loadAllData();
+    async function updateCandStage(id, stage) {
+      await sb.from('pipeline').update({ stage, updated_at: new Date().toISOString() }).eq('id', id);
+      await loadAll();
     }
 
-    function openBlind(id) {
-      const c = state.pipeline.find(x => x.id === id);
-      const m = state.mandates.find(x => x.id === c.mandate_id);
-      document.getElementById('blindSubmittalText').textContent = `========================================================
-SI IT CONSULTING & STAFFING — BLIND CANDIDATE SUBMITTAL
-========================================================
-Mandate / Role   : ${m ? m.title + ' (' + m.id + ')' : c.mandate_id}
-Division / Market: ${m ? m.division + ' | ' + m.market : 'Global Staffing'}
-Candidate Name   : ${c.candidate_name} (Personal Contact Withheld Until Interview)
-Current Location : ${c.location}
-Work Auth/Notice : ${c.work_auth}
-Expected Rate/CTC: ${c.expected_rate}
-Core Skills      : ${c.skills}
-
-TECHNICAL & RECRUITER SCREENING ASSESSMENT:
-${c.notes}
-
-Agency Point of Contact:
-SI IT Consulting & Staffing — Global Delivery Desk
-(Sohrab Ansari & Imran Ansari | si-it-consulting.vercel.app)
-========================================================`;
-      document.getElementById('copyBlindBtn').textContent = 'Copy for Client Email';
-      openModal('blindModal');
+    async function verifyCandidate(id) {
+      await sb.from('pipeline').update({ si_verified: true }).eq('id', id);
+      await loadAll();
     }
 
-    function copyBlind() {
-      navigator.clipboard.writeText(document.getElementById('blindSubmittalText').textContent).then(() => {
-        document.getElementById('copyBlindBtn').textContent = 'Copied! ✓';
+    async function markInquiryReviewed(id) {
+      await sb.from('client_inquiries').update({ status: 'Reviewed' }).eq('id', id);
+      await loadAll();
+    }
+
+    function convertInquiryToMandate(id) {
+      const inq = db.inquiries.find(x => x.id === id);
+      if (!inq) return;
+      markInquiryReviewed(id);
+      openMandateModal(inq);
+    }
+
+    function openScorecard(id) {
+      const c = db.pipeline.find(x => x.id === id);
+      const m = db.mandates.find(x => x.id === c.mandate_id);
+      const safeName = c.candidate_name.split(' ')[0] + ' ' + (c.candidate_name.split(' ')[1]?.[0] || '') + '. (' + c.id + ')';
+      document.getElementById('printableScorecard').innerHTML = `
+        <div class="flex justify-between items-start border-b-2 border-corp-navy pb-4">
+          <div>
+            <div class="text-xl font-extrabold text-corp-navy">SI IT <span class="text-corp-teal">CONSULTING &amp; STAFFING</span></div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Executive Blind Submittal Scorecard</div>
+          </div>
+          <div>${c.si_verified ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#9989; SI Verified</span>' : '<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Screened</span>'}</div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+          <div><span class="text-[10px] text-slate-500 uppercase font-bold block">Candidate (Blind)</span><strong class="text-corp-navy text-sm">${esc(safeName)}</strong></div>
+          <div><span class="text-[10px] text-slate-500 uppercase font-bold block">Target Role</span><strong class="text-corp-navy text-sm">${esc(m ? m.title : c.mandate_id)}</strong></div>
+          <div><span class="text-[10px] text-slate-500 uppercase font-bold block">Location &amp; Auth</span><strong>${esc(c.location)} &bull; ${esc(c.work_auth)}</strong></div>
+          <div><span class="text-[10px] text-slate-500 uppercase font-bold block">Rate / CTC</span><strong class="text-corp-teal">${esc(c.expected_rate)}</strong></div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 text-xs space-y-1">
+          <div class="text-[10px] font-bold uppercase text-corp-navy">Skills &amp; Joining Certainty</div>
+          <div><strong>Skills:</strong> ${esc(c.skill_ratings || c.skills)}</div>
+          <div><strong>Joining Risk:</strong> ${esc(c.joining_risk || 'Green')} &mdash; ${esc(c.risk_notes || 'Confirmed')}</div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 text-xs">
+          <div class="text-[10px] font-bold uppercase text-corp-navy mb-1">Technical Calibration Note</div>
+          <p class="text-slate-700 whitespace-pre-line">${esc(c.notes)}</p>
+        </div>
+      `;
+      document.getElementById('scorecardModal').classList.remove('hidden');
+    }
+
+    function calcHqMargin() {
+      const type = document.getElementById('hqCalcType').value;
+      const bill = parseFloat(document.getElementById('hqBill').value) || 0;
+      const pay = parseFloat(document.getElementById('hqPay').value) || 0;
+      const vms = parseFloat(document.getElementById('hqVms').value) || 0;
+      const burden = type === 'W2' ? (parseFloat(document.getElementById('hqBurden').value) || 0) : 0;
+      const hrs = parseFloat(document.getElementById('hqHrs').value) || 160;
+
+      const netBill = bill * (1 - vms / 100);
+      const cost = pay * (1 + burden / 100);
+      const spread = netBill - cost;
+      const pct = netBill > 0 ? (spread / netBill) * 100 : 0;
+      const moUsd = spread * hrs;
+
+      document.getElementById('hqMarginOut').innerHTML = `
+        <div class="text-xs font-bold uppercase text-amber-300 border-b border-white/15 pb-2">${type} Executive Spread</div>
+        <div class="grid grid-cols-2 gap-4">
+          <div><div class="text-[10px] text-slate-400 uppercase">Net Bill (Post-VMS)</div><div class="text-xl font-extrabold">$${netBill.toFixed(2)}/hr</div></div>
+          <div><div class="text-[10px] text-slate-400 uppercase">Loaded Cost</div><div class="text-xl font-extrabold">$${cost.toFixed(2)}/hr</div></div>
+          <div><div class="text-[10px] text-amber-300 uppercase">Hourly Margin</div><div class="text-2xl font-extrabold text-amber-300">$${spread.toFixed(2)}/hr (${pct.toFixed(1)}%)</div></div>
+          <div><div class="text-[10px] text-emerald-300 uppercase">Monthly Profit</div><div class="text-2xl font-extrabold text-emerald-300">$${moUsd.toFixed(0)}</div></div>
+        </div>
+        <div class="pt-3 border-t border-white/15 flex justify-between text-[11px] text-slate-300">
+          <span>INR: <strong>&#8377;${Math.round(moUsd * 84.5).toLocaleString('en-IN')}/mo</strong></span>
+          <span>AED: <strong>AED ${Math.round(moUsd * 3.67).toLocaleString()}/mo</strong></span>
+        </div>
+      `;
+    }
+
+    function copyUrl(url, btn) {
+      navigator.clipboard.writeText(url).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => btn.textContent = old, 1600);
       });
     }
 
-    function exportCsv(type) {
-      let rows = [];
-      if (type === 'pipeline') rows = state.pipeline;
-      else if (type === 'mandates') rows = state.mandates;
-      else if (type === 'logs') rows = state.logs;
-      else if (type === 'team') {
-        rows = getEmployees().map(e => ({
-          Name: e.full_name, Email: e.email, Active_Status: e.active_status, Account_Enabled: e.account_enabled,
-          Assigned_JDs: state.mandates.filter(m => m.assigned_to_email === e.email).length,
-          Total_Candidates: state.pipeline.filter(c => c.recruiter_email === e.email).length,
-          Placed: state.pipeline.filter(c => c.recruiter_email === e.email && c.stage === 'Placed').length,
-          Calls_Logged: state.logs.filter(l => l.recruiter_email === e.email).reduce((s, l) => s + Number(l.calls || 0), 0)
-        }));
-      }
-      if (!rows.length) return alert('No records to export.');
-      const headers = Object.keys(rows[0]);
-      const csv = [headers.join(','), ...rows.map(r => headers.map(h => JSON.stringify(r[h] ?? '')).join(','))].join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = `si-founder-cloud-${type}-${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-    }
-
-    // Auto-restore session if Founder is already signed in
     (async function boot() {
       const { data: { session } } = await sb.auth.getSession();
-      if (session && session.user) {
-        await verifyAndBootFounder(session.user);
-      }
+      if (session && session.user) await verifyFounder(session.user);
     })();
   </script>
 </body>
