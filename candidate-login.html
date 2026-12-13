@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Candidate Career Portal | SI IT Consulting & Staffing</title>
-  <meta name="description" content="Sign in or register on the SI IT Consulting & Staffing Candidate Portal to track your applications, update your career profile, and apply to USA, Dubai & India roles." />
+  <title>Candidate Equity Portal (Zero-Ghosting Tracker) | SI IT Consulting &amp; Staffing</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -13,11 +13,10 @@
           colors: {
             corp: {
               navy: '#0F2156',
-              deep: '#060B22',
+              deep: '#050A1F',
               teal: '#0E7490',
               plum: '#86126E',
               plumHover: '#6B0C57',
-              copper: '#C76926',
               gold: '#D99B26',
               ice: '#F3F6FA'
             }
@@ -36,508 +35,492 @@
   <style>
     body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; color: #1E293B; background: #F3F6FA; }
     .cand-bg {
-      background-color: #140826;
+      background-color: #061029;
       background-image:
-        radial-gradient(circle at 18% 22%, rgba(134, 18, 110, 0.38), transparent 48%),
-        radial-gradient(circle at 82% 78%, rgba(14, 116, 144, 0.34), transparent 50%),
-        linear-gradient(155deg, #160A2B 0%, #0F2156 55%, #071029 100%);
+        radial-gradient(circle at 15% 25%, rgba(134, 18, 110, 0.30), transparent 48%),
+        radial-gradient(circle at 85% 75%, rgba(14, 116, 144, 0.28), transparent 48%),
+        linear-gradient(155deg, #061029 0%, #0F2156 58%, #04091B 100%);
     }
-    .tab-btn.active { background: #0F2156; color: #FFFFFF; }
-    .tab-btn:not(.active) { background: #F1F5F9; color: #475569; }
-    .nav-pill.active { background: #0F2156; color: #FFFFFF; }
-    .nav-pill:not(.active) { background: #FFFFFF; color: #334155; border: 1px solid #CBD5E1; }
+    .auth-tab.active { background: #0F2156; color: #FFFFFF; }
+    .auth-tab:not(.active) { background: #F1F5F9; color: #475569; }
   </style>
 </head>
 <body class="antialiased selection:bg-corp-plum selection:text-white">
 
-  <!-- 1. CANDIDATE LOGIN & REGISTRATION SCREEN -->
-  <section id="candAuthView" class="min-h-screen cand-bg flex flex-col justify-between p-4 sm:p-8">
+  <!-- 1. CANDIDATE AUTH VIEW -->
+  <section id="authView" class="min-h-screen cand-bg flex flex-col justify-between p-4 sm:p-8">
     <div class="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <svg viewBox="0 0 56 56" class="w-10 h-10 transition-transform group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#E879F9" stroke-width="2.2"/>
+      <a href="index.html" class="flex items-center gap-3">
+        <svg viewBox="0 0 56 56" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#38BDF8" stroke-width="2.4"/>
           <rect x="17" y="38" width="5" height="4" rx="1" fill="#0EA5E9"/>
           <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#D99B26"/>
           <rect x="34" y="33" width="5" height="9" rx="1" fill="#10B981"/>
           <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
         </svg>
         <div class="leading-tight">
-          <div class="text-base sm:text-lg font-extrabold text-white">SI IT <span class="text-fuchsia-300 font-semibold">CAREERS</span></div>
-          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-300">Global Candidate Portal</div>
+          <div class="text-base sm:text-lg font-extrabold tracking-tight text-white">SI IT <span class="text-sky-400 font-semibold">CONSULTING</span></div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-300">Zero-Ghosting Candidate Portal</div>
         </div>
       </a>
-
       <div class="flex items-center gap-2">
-        <a href="employee-login.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-slate-200 transition">Employee Login</a>
-        <a href="founder-login.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-amber-200 transition">Founder Login</a>
-        <a href="index.html" class="px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-[11px] font-bold text-white transition">&larr; Main Website</a>
+        <a href="client-room.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-slate-200 transition">Client Room</a>
+        <a href="index.html" class="px-3.5 py-2 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-[11px] font-bold text-sky-200 transition">&larr; Main Site</a>
       </div>
     </div>
 
     <div class="max-w-5xl mx-auto w-full my-8 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-6 text-white space-y-5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/35 text-[11px] font-bold uppercase tracking-[0.18em] text-fuchsia-200">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/35 text-[11px] font-bold uppercase tracking-[0.18em] text-pink-200">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          USA &bull; Dubai (UAE) &bull; Pan-India Roles
+          Zero-Ghosting Promise
         </div>
         <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
-          Track Your Career Journey With <span class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-300 via-white to-cyan-200">Zero Ghosting</span>
+          Track Every Stage. <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-sky-200 to-amber-200">Zero Resume Black Holes.</span>
         </h1>
-        <p class="text-sm sm:text-base text-slate-200 font-light leading-relaxed">
-          Create your SI IT Consulting candidate profile once, apply to Enterprise IT, Core Engineering (AutoCAD / Revit BIM / STAAD-Pro), and India Corporate roles in 1 click, and watch your real-time application status from screening to final offer.
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Apply directly to vetted US IT, Dubai BIM/EPC Engineering, and Pan-India mandates. Upload your PDF resume once, watch real-time 5-stage progress, and book your 10-minute screening slot directly.
         </p>
         <div class="grid sm:grid-cols-2 gap-3 pt-1">
           <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-            <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1">Live Stage Tracker</div>
-            <p class="text-xs text-slate-300">Know immediately when your CV moves from Screened to Submitted, Interview, or Offer.</p>
+            <div class="text-xs font-bold text-sky-300 uppercase tracking-wider mb-1">Live 5-Stage Tracker</div>
+            <p class="text-xs text-slate-300">Know the moment you move from Sourced &rarr; Screened &rarr; Submitted &rarr; Interview &rarr; Placed.</p>
           </div>
           <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-            <div class="text-xs font-bold text-fuchsia-300 uppercase tracking-wider mb-1">1-Click Mandate Apply</div>
-            <p class="text-xs text-slate-300">Save your skills, visa/notice period, and expected rate/CTC once—apply effortlessly anytime.</p>
+            <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">10-Min Direct Slot</div>
+            <p class="text-xs text-slate-300">Book your technical calibration call directly without playing phone tag.</p>
           </div>
         </div>
       </div>
 
       <div class="lg:col-span-6 bg-white rounded-2xl shadow-2xl p-7 sm:p-9 border-t-4 border-corp-plum">
-        <div class="flex gap-2 mb-6">
-          <button type="button" id="tabSignIn" onclick="switchAuthTab('signin')" class="tab-btn active flex-1 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition">Candidate Sign In</button>
-          <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="tab-btn flex-1 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition">New Candidate Register</button>
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 mb-6">
+          <button type="button" id="tabSignIn" onclick="toggleAuthTab('signin')" class="auth-tab active py-2 rounded-lg text-xs font-bold transition">Sign In</button>
+          <button type="button" id="tabSignUp" onclick="toggleAuthTab('signup')" class="auth-tab py-2 rounded-lg text-xs font-bold transition">Create Account</button>
         </div>
 
-        <!-- Sign In Form -->
-        <form id="signInForm" onsubmit="handleCandLogin(event)" class="space-y-4">
+        <!-- SIGN IN -->
+        <form id="signInForm" onsubmit="handleCandidateSignIn(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Email</label>
-            <input id="candLoginEmail" type="email" required placeholder="you@email.com" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-plum focus:outline-none" />
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
+            <input id="inEmail" type="email" required placeholder="you@email.com" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-plum focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
-            <input id="candLoginPass" type="password" required placeholder="Enter password" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-plum focus:outline-none" />
+            <input id="inPassword" type="password" required placeholder="Enter password" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-plum focus:outline-none" />
           </div>
-          <div id="candLoginError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2"></div>
-          <button type="submit" class="w-full py-3 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
-            Enter My Candidate Workspace &rarr;
+          <div id="authMsg" class="hidden text-xs font-semibold rounded-lg px-3.5 py-2.5"></div>
+          <button id="signInBtn" type="submit" class="w-full py-3 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
+            Open My Tracker &rarr;
           </button>
-
-          <div class="pt-4 border-t border-slate-200">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Demo Candidates (Pass: CAND@2026)</div>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="quickFillCand('vikram.d@example.com', 'CAND@2026')" class="text-left p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-purple-50 transition">
-                <div class="text-xs font-bold text-corp-navy">Vikram Deshmukh</div>
-                <div class="text-[10px] text-corp-teal">AWS Architect (USA)</div>
-              </button>
-              <button type="button" onclick="quickFillCand('neha.k@example.com', 'CAND@2026')" class="text-left p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-purple-50 transition">
-                <div class="text-xs font-bold text-corp-navy">Neha Kulkarni</div>
-                <div class="text-[10px] text-corp-teal">Revit BIM (Dubai)</div>
-              </button>
-            </div>
-          </div>
         </form>
 
-        <!-- Register Form -->
-        <form id="registerForm" onsubmit="handleCandRegister(event)" class="hidden space-y-3 text-xs">
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div><label class="block font-bold uppercase text-slate-600 mb-1">Full Name *</label><input type="text" name="name" required placeholder="Your full name" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-bold uppercase text-slate-600 mb-1">Email *</label><input type="email" name="email" required placeholder="you@email.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+        <!-- SIGN UP -->
+        <form id="signUpForm" onsubmit="handleCandidateSignUp(event)" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Full Name</label>
+            <input id="upName" type="text" required placeholder="e.g., Arjun Mehta" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-plum focus:outline-none" />
           </div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div><label class="block font-bold uppercase text-slate-600 mb-1">Create Password *</label><input type="password" name="password" required minlength="4" placeholder="Min 4 chars" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-bold uppercase text-slate-600 mb-1">Phone / WhatsApp *</label><input type="text" name="phone" required placeholder="+91 / +1 / +971" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Email Address</label>
+            <input id="upEmail" type="email" required placeholder="you@email.com" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-plum focus:outline-none" />
           </div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block font-bold uppercase text-slate-600 mb-1">Preferred Division *</label>
-              <select name="division" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
-                <option value="Enterprise IT">Enterprise IT &amp; Cloud</option>
-                <option value="Core Engineering">Core Engineering (AutoCAD/Revit/BIM)</option>
-                <option value="India Non-Tech">India Non-Tech &amp; Corporate</option>
-              </select>
-            </div>
-            <div><label class="block font-bold uppercase text-slate-600 mb-1">Current City &amp; Country *</label><input type="text" name="location" required placeholder="Bengaluru / Dallas / Dubai" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Create Password (Min 6 chars)</label>
+            <input id="upPassword" type="password" required minlength="6" placeholder="Choose a password" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-plum focus:outline-none" />
           </div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div><label class="block font-bold uppercase text-slate-600 mb-1">Work Auth / Notice *</label><input type="text" name="auth" required placeholder="USC / H1B / 15 Days Notice" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-bold uppercase text-slate-600 mb-1">Expected Rate / CTC *</label><input type="text" name="rate" required placeholder="$65/hr / 18 LPA" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          </div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Primary Skills *</label><input type="text" name="skills" required placeholder="Java, AWS, Revit BIM, STAAD-Pro, B2B Sales..." class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <button type="submit" class="w-full py-3 rounded-full bg-corp-teal hover:bg-corp-navy text-white font-bold uppercase tracking-wider shadow-md transition">
+          <div id="signUpMsg" class="hidden text-xs font-semibold rounded-lg px-3.5 py-2.5"></div>
+          <button id="signUpBtn" type="submit" class="w-full py-3 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
             Create Candidate Account &rarr;
           </button>
         </form>
       </div>
     </div>
 
-    <div class="max-w-6xl mx-auto w-full text-center text-[11px] text-slate-300">
-      &copy; 2026 SI IT Consulting &amp; Staffing &bull; Candidate Career Workspace
+    <div class="max-w-6xl mx-auto w-full text-center text-[11px] text-slate-400">
+      &copy; 2026 SI IT Consulting &amp; Staffing &bull; Direct Cloud Candidate Portal
     </div>
   </section>
 
-  <!-- 2. CANDIDATE AUTHENTICATED CAREER WORKSPACE -->
-  <div id="candWorkspace" class="hidden min-h-screen flex flex-col">
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-        <a href="index.html" class="flex items-center gap-2.5">
-          <svg viewBox="0 0 56 56" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#86126E" stroke-width="2.2"/>
-            <rect x="17" y="38" width="5" height="4" rx="1" fill="#0EA5E9"/>
-            <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#D99B26"/>
-            <rect x="34" y="33" width="5" height="9" rx="1" fill="#10B981"/>
-            <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
-          </svg>
-          <div>
-            <div class="text-sm font-extrabold text-corp-navy">SI IT <span class="text-corp-plum">CAREER PORTAL</span></div>
-            <div class="text-[10px] font-semibold text-slate-500">Candidate Workspace</div>
-          </div>
-        </a>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="switchCandTab('applications')" data-ctab="applications" class="nav-pill active px-4 py-1.5 rounded-full text-xs font-bold transition">My Applications (<span id="myAppCount">0</span>)</button>
-          <button onclick="switchCandTab('jobs')" data-ctab="jobs" class="nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition">Browse Open Roles</button>
-          <button onclick="switchCandTab('profile')" data-ctab="profile" class="nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition">My Profile &amp; Resume</button>
-        </div>
-
+  <!-- 2. CANDIDATE DASHBOARD VIEW -->
+  <div id="candApp" class="hidden min-h-screen flex flex-col">
+    <header class="bg-corp-deep text-white border-b border-white/10 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <div class="text-right hidden sm:block">
-            <div id="candHeaderName" class="text-xs font-bold text-corp-navy">Vikram Deshmukh</div>
-            <div id="candHeaderLoc" class="text-[10px] text-slate-500">Plano, TX</div>
+          <div id="candAvatar" class="w-10 h-10 rounded-full bg-corp-plum text-white font-display font-extrabold text-sm flex items-center justify-center">CN</div>
+          <div>
+            <div id="candNameHeader" class="font-display text-base font-bold text-white">Candidate</div>
+            <div id="candEmailHeader" class="text-[11px] text-sky-300"></div>
           </div>
-          <button onclick="handleCandLogout()" class="px-3.5 py-1.5 rounded-full bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">Sign Out</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="calBookBtn" href="https://cal.com/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-corp-deep text-xs font-extrabold transition">&#128197; Book 10-Min Screening Slot</a>
+          <a href="index.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">Main Site</a>
+          <button onclick="handleCandidateLogout()" class="px-3.5 py-2 rounded-full bg-red-500/20 hover:bg-red-500/35 text-xs font-bold text-red-200 transition">Sign Out</button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-8">
-      <div class="rounded-2xl bg-gradient-to-r from-corp-navy via-[#173073] to-corp-teal text-white p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4 shadow-lg">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-200">Candidate Career Dashboard</div>
-          <h1 class="font-display text-2xl sm:text-3xl font-bold mt-1">Welcome back, <span id="welcomeCandName">Candidate</span></h1>
-          <p class="text-xs sm:text-sm text-slate-200 mt-1 max-w-2xl">Every stage update made by our SI IT Consulting recruiting team or founders appears live right here.</p>
-        </div>
-        <button onclick="switchCandTab('jobs')" class="px-5 py-2.5 rounded-full bg-white text-corp-navy hover:bg-cyan-50 text-xs font-extrabold uppercase tracking-wider shadow transition">Explore Open Roles &rarr;</button>
-      </div>
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-8 py-7 space-y-8 flex-1">
 
-      <!-- TAB 1: MY LIVE APPLICATION TRACKER -->
-      <section id="ctab-applications" class="space-y-5">
-        <div class="flex items-center justify-between">
-          <h2 class="font-display text-xl font-bold text-corp-navy">My Active Applications &amp; Live Status</h2>
-          <button onclick="renderWorkspace()" class="text-xs font-bold text-corp-teal hover:underline">Refresh Live Status</button>
-        </div>
-        <div id="myApplicationsList" class="space-y-4"></div>
-      </section>
-
-      <!-- TAB 2: BROWSE & 1-CLICK APPLY OPEN MANDATES -->
-      <section id="ctab-jobs" class="hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="font-display text-xl font-bold text-corp-navy">Open Mandates (1-Click Apply With Your Saved Profile)</h2>
-          <div class="flex flex-wrap gap-2">
-            <input id="candJobSearch" type="text" oninput="renderOpenRoles()" placeholder="Search role, skill, city..." class="px-4 py-2 text-xs bg-white border border-slate-300 rounded-full focus:ring-2 focus:ring-corp-plum focus:outline-none" />
-            <select id="candMarketFilter" onchange="renderOpenRoles()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-full">
-              <option value="ALL">All Markets</option>
-              <option value="USA">USA</option>
-              <option value="Dubai">Dubai / UAE</option>
-              <option value="India">India</option>
-            </select>
+      <!-- SECTION A: MY LIVE APPLICATIONS (5-STAGE TRACKER) -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-corp-navy">My Live Application Tracker</h2>
+            <p class="text-xs text-slate-500">Real-time cloud updates directly from SI IT Consulting&rsquo;s recruiting desk.</p>
           </div>
+          <button onclick="loadCandidateData()" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-corp-navy text-xs font-bold text-corp-navy">&#8635; Refresh Status</button>
         </div>
-        <div id="openRolesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="myAppsList" class="space-y-4"></div>
       </section>
 
-      <!-- TAB 3: MY PROFILE & RESUME SUMMARY -->
-      <section id="ctab-profile" class="hidden">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-3xl">
-          <h2 class="font-display text-xl font-bold text-corp-navy mb-1">My Career Profile &amp; Resume Summary</h2>
-          <p class="text-xs text-slate-500 mb-6">Keep this updated—our recruiters use these details whenever you 1-click apply to any role.</p>
-
-          <form id="profileEditForm" onsubmit="handleProfileSave(event)" class="space-y-4 text-xs">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Full Name *</label><input id="profName" type="text" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Phone / WhatsApp *</label><input id="profPhone" type="text" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg" /></div>
-            </div>
-            <div class="grid sm:grid-cols-3 gap-4">
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Location *</label><input id="profLocation" type="text" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Work Auth / Notice *</label><input id="profAuth" type="text" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Expected Rate / CTC *</label><input id="profRate" type="text" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg" /></div>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block font-bold uppercase text-slate-600 mb-1">Primary Division *</label>
-                <select id="profDivision" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg bg-white">
-                  <option value="Enterprise IT">Enterprise IT &amp; Cloud</option>
-                  <option value="Core Engineering">Core Engineering (AutoCAD/Revit/BIM)</option>
-                  <option value="India Non-Tech">India Non-Tech &amp; Corporate</option>
-                </select>
-              </div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">LinkedIn / Portfolio URL</label><input id="profLinkedin" type="text" placeholder="https://linkedin.com/in/..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg" /></div>
-            </div>
-            <div><label class="block font-bold uppercase text-slate-600 mb-1">Core Technical / Domain Skills *</label><input id="profSkills" type="text" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-bold uppercase text-slate-600 mb-1">Experience &amp; Resume Summary *</label><textarea id="profSummary" rows="4" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg"></textarea></div>
-            <div class="flex items-center gap-4">
-              <button type="submit" class="px-6 py-2.5 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white font-bold uppercase tracking-wider shadow transition">Save Profile Changes</button>
-              <span id="profSavedMsg" class="hidden text-xs font-bold text-emerald-700">Profile updated successfully! ✓</span>
-            </div>
-          </form>
+      <!-- SECTION B: LIVE OPEN MANDATES (1-CLICK APPLY + PDF UPLOAD) -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-bold text-corp-navy">Live Global Mandates (Apply Direct)</h2>
+            <p class="text-xs text-slate-500">US IT, Dubai BIM/EPC Engineering, and Pan-India roles synced live from Founder HQ.</p>
+          </div>
+          <select id="candMarketFilter" onchange="renderOpenMandates()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-full">
+            <option value="ALL">All Markets (USA / Dubai / India)</option>
+            <option value="USA">USA</option>
+            <option value="Dubai">Dubai / UAE</option>
+            <option value="India">India</option>
+          </select>
         </div>
+        <div id="openMandatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
+
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500">
-      SI IT Consulting &amp; Staffing &bull; Need interview help? Contact our delivery desk via <a href="index.html#hire" class="text-corp-teal font-bold hover:underline">si-it-consulting.vercel.app</a>
+    <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-[11px] text-slate-500">
+      &copy; 2026 SI IT Consulting &amp; Staffing &bull; Zero-Ghosting Candidate Equity Portal
     </footer>
   </div>
 
+  <!-- APPLY MODAL WITH PDF RESUME UPLOAD -->
+  <div id="applyModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border-t-4 border-corp-plum">
+      <button onclick="closeApplyModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">&times;</button>
+      <div class="text-[10px] font-bold uppercase tracking-widest text-corp-plum">Direct Cloud Application</div>
+      <h3 id="applyModalTitle" class="font-display text-lg font-bold text-corp-navy mb-1">Apply to Mandate</h3>
+      <p id="applyModalSub" class="text-xs text-slate-500 mb-4"></p>
+
+      <form onsubmit="handleApplySubmit(event)" class="space-y-3.5 text-xs">
+        <input type="hidden" id="applyMandateId" name="mandate_id" />
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Phone / WhatsApp *</label><input type="text" name="phone" required placeholder="+1 / +971 / +91 ..." class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Current City &amp; Country *</label><input type="text" name="location" required placeholder="e.g., Dallas TX / Dubai / Bengaluru" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Work Auth / Notice Period *</label><input type="text" name="work_auth" required placeholder="e.g., H1B / USC / 30 Days Notice" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-bold uppercase text-slate-600 mb-1">Expected Rate / CTC *</label><input type="text" name="expected_rate" required placeholder="e.g., $75/hr C2C / 18 LPA" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+        </div>
+        <div>
+          <label class="block font-bold uppercase text-slate-600 mb-1">Key Technical Skills *</label>
+          <input type="text" name="skills" required placeholder="e.g., Revit BIM, AutoCAD, STAAD-Pro OR AWS, Kubernetes, Python" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block font-bold uppercase text-slate-600 mb-1">Upload Resume (PDF / DOCX) *</label>
+          <input id="candResumeFile" type="file" accept=".pdf,.doc,.docx" required class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-slate-50" />
+        </div>
+        <div>
+          <label class="block font-bold uppercase text-slate-600 mb-1">Optional 60-Sec Video Intro URL (Fast-Track SI Verified)</label>
+          <input type="url" name="video_intro_url" placeholder="https://www.loom.com/share/... (optional)" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block font-bold uppercase text-slate-600 mb-1">Brief Project Highlight (2-3 Lines) *</label>
+          <textarea name="notes" rows="3" required placeholder="Mention your strongest hands-on project and exact joining availability." class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
+        </div>
+        <button id="applySubmitBtn" type="submit" class="w-full py-3 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white font-bold uppercase tracking-wider shadow-sm transition">
+          Submit Application &amp; Upload Resume
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const DEFAULT_CANDIDATES = [
-      { id: 'CA-01', name: 'Vikram Deshmukh', email: 'vikram.d@example.com', password: 'CAND@2026', phone: '+1 469-555-0192', location: 'Plano, TX', division: 'Enterprise IT', auth: 'H1B (C2C Ready)', rate: '$70/hr C2C', skills: 'AWS, EKS, Kubernetes, Terraform, Python', linkedin: 'https://linkedin.com/in/vikram-cloud', summary: '9+ years architecting multi-region AWS & Kubernetes enterprise platforms for Fortune 500 financial clients.' },
-      { id: 'CA-02', name: 'Neha Kulkarni', email: 'neha.k@example.com', password: 'CAND@2026', phone: '+91 98200-11223', location: 'Pune (Open to Dubai)', division: 'Core Engineering', auth: 'Passport Ready / 30 Days Notice', rate: 'AED 18,000/mo', skills: 'Revit BIM, STAAD-Pro, AutoCAD Civil 3D, Structural EPC', linkedin: 'https://linkedin.com/in/neha-bim', summary: '7+ years structural analysis and Revit BIM modeling for high-rise commercial towers and GCC infrastructure projects.' }
-    ];
-    const DEFAULT_MANDATES = [
-      { id: 'SI-IT-101', title: 'Senior AWS Cloud & Kubernetes Architect', client: 'Tier-1 US MSP Partner', division: 'Enterprise IT', market: 'USA', location: 'Dallas, TX (Hybrid)', rate: 'Bill $90/hr | Pay $72/hr C2C', priority: 'Urgent (24h)', assignedTo: 'aarav@siitconsulting.com', skills: ['AWS', 'EKS', 'Terraform', 'CI/CD'] },
-      { id: 'SI-ENG-202', title: 'Civil & Structural BIM Project Engineer', client: 'Dubai EPC Infrastructure Client', division: 'Core Engineering', market: 'Dubai', location: 'Dubai, UAE (On-Site)', rate: 'AED 16k–20k / mo', priority: 'Urgent (24h)', assignedTo: 'priya@siitconsulting.com', skills: ['Revit BIM', 'STAAD-Pro', 'AutoCAD Civil 3D'] },
-      { id: 'SI-IT-102', title: 'Java Microservices & Spring Boot Lead', client: 'Bengaluru FinTech GCC', division: 'Enterprise IT', market: 'India', location: 'Bengaluru (Hybrid)', rate: '24–30 LPA', priority: 'High (48h)', assignedTo: 'aarav@siitconsulting.com', skills: ['Java 17', 'Spring Boot', 'Kafka', 'AWS'] },
-      { id: 'SI-NT-301', title: 'Enterprise B2B SaaS Sales Manager', client: 'Mumbai SaaS Growth Co.', division: 'India Non-Tech', market: 'India', location: 'Mumbai / Gurugram', rate: '14–18 LPA', priority: 'Standard', assignedTo: 'kabir@siitconsulting.com', skills: ['B2B SaaS', 'Enterprise Closing', 'CRM'] }
-    ];
-    const DEFAULT_PIPELINE = [
-      { id: 'CN-8801', name: 'Vikram Deshmukh', mandateId: 'SI-IT-101', recruiterEmail: 'aarav@siitconsulting.com', email: 'vikram.d@example.com', phone: '+1 469-555-0192', location: 'Plano, TX', auth: 'H1B (C2C Ready)', rate: '$70/hr C2C', skills: 'AWS, EKS, Terraform, Python', stage: 'Interview', notes: '9+ yrs cloud infra, led multi-region EKS migration.', founderReview: 'Approved by Sohrab — Client L2 scheduled', date: '2026-12-09' },
-      { id: 'CN-8802', name: 'Neha Kulkarni', mandateId: 'SI-ENG-202', recruiterEmail: 'priya@siitconsulting.com', email: 'neha.k@example.com', phone: '+91 98200-11223', location: 'Pune (Ready to Relocate Dubai)', auth: 'Passport Ready / 30 Days Notice', rate: 'AED 18,000/mo', skills: 'Revit BIM, STAAD-Pro, AutoCAD', stage: 'Submitted', notes: '7 yrs structural modeling in Revit & STAAD-Pro.', founderReview: 'Verified on STAAD-Pro depth by Sohrab', date: '2026-12-09' }
-    ];
+    // =========================================================================
+    // CONFIG — Replace CAL_BOOKING_URL with your real Cal.com / Calendly link
+    // =========================================================================
+    const SUPABASE_URL = 'https://gncbszbmuuzgrxgcxvmn.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
+    const CAL_BOOKING_URL = 'https://cal.com/'; // <-- Paste your real Cal.com or Calendly 10-min screening link here
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    function initStore() {
-      if (!localStorage.getItem('si_portal_candidates_auth')) localStorage.setItem('si_portal_candidates_auth', JSON.stringify(DEFAULT_CANDIDATES));
-      if (!localStorage.getItem('si_portal_mandates')) localStorage.setItem('si_portal_mandates', JSON.stringify(DEFAULT_MANDATES));
-      if (!localStorage.getItem('si_portal_pipeline')) localStorage.setItem('si_portal_pipeline', JSON.stringify(DEFAULT_PIPELINE));
+    let activeUser = null;
+    let activeProfile = null;
+    let mandates = [];
+    let myApps = [];
+
+    document.getElementById('calBookBtn').href = CAL_BOOKING_URL;
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-    const getCandAccounts = () => JSON.parse(localStorage.getItem('si_portal_candidates_auth') || '[]');
-    const getMandates = () => JSON.parse(localStorage.getItem('si_portal_mandates') || '[]');
-    const getPipeline = () => JSON.parse(localStorage.getItem('si_portal_pipeline') || '[]');
-
-    let currentCand = null;
-
-    function switchAuthTab(tab) {
-      document.getElementById('tabSignIn').classList.toggle('active', tab === 'signin');
-      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
-      document.getElementById('signInForm').classList.toggle('hidden', tab !== 'signin');
-      document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+    function toggleAuthTab(tab) {
+      const isIn = tab === 'signin';
+      document.getElementById('tabSignIn').classList.toggle('active', isIn);
+      document.getElementById('tabSignUp').classList.toggle('active', !isIn);
+      document.getElementById('signInForm').classList.toggle('hidden', !isIn);
+      document.getElementById('signUpForm').classList.toggle('hidden', isIn);
     }
 
-    function quickFillCand(email, pass) {
-      document.getElementById('candLoginEmail').value = email;
-      document.getElementById('candLoginPass').value = pass;
-      document.getElementById('candLoginError').classList.add('hidden');
+    function showBox(id, msg, isErr = true) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = `text-xs font-semibold rounded-lg px-3.5 py-2.5 ${isErr ? 'text-red-700 bg-red-50 border border-red-200' : 'text-emerald-800 bg-emerald-50 border border-emerald-200'}`;
+      el.classList.remove('hidden');
     }
 
-    function handleCandLogin(e) {
+    async function handleCandidateSignIn(e) {
       e.preventDefault();
-      const email = document.getElementById('candLoginEmail').value.trim().toLowerCase();
-      const pass = document.getElementById('candLoginPass').value.trim();
-      const user = getCandAccounts().find(c => c.email.toLowerCase() === email && c.password === pass);
-      if (!user) {
-        const err = document.getElementById('candLoginError');
-        err.textContent = 'Account not found or wrong password. Try registering a new account or use a demo candidate.';
-        err.classList.remove('hidden');
+      const btn = document.getElementById('signInBtn');
+      btn.disabled = true; btn.textContent = 'Signing in...';
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: document.getElementById('inEmail').value.trim().toLowerCase(),
+        password: document.getElementById('inPassword').value
+      });
+      btn.disabled = false; btn.textContent = 'Open My Tracker →';
+      if (error) return showBox('authMsg', error.message, true);
+      await bootCandidate(data.user);
+    }
+
+    async function handleCandidateSignUp(e) {
+      e.preventDefault();
+      const btn = document.getElementById('signUpBtn');
+      btn.disabled = true; btn.textContent = 'Creating account...';
+      const fullName = document.getElementById('upName').value.trim();
+      const email = document.getElementById('upEmail').value.trim().toLowerCase();
+      const password = document.getElementById('upPassword').value;
+
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName, role: 'candidate' } }
+      });
+
+      btn.disabled = false; btn.textContent = 'Create Candidate Account →';
+      if (error) return showBox('signUpMsg', error.message, true);
+
+      if (data.user) {
+        await sb.from('profiles').upsert({
+          id: data.user.id,
+          email,
+          full_name: fullName,
+          role: 'candidate',
+          account_enabled: true
+        });
+      }
+
+      if (data.session) {
+        await bootCandidate(data.user);
+      } else {
+        showBox('signUpMsg', 'Account created! Please check your email to confirm, or sign in directly.', false);
+      }
+    }
+
+    async function bootCandidate(user) {
+      activeUser = user;
+      const { data: prof } = await sb.from('profiles').select('*').eq('id', user.id).single();
+      activeProfile = prof || {
+        full_name: (user.user_metadata && user.user_metadata.full_name) || user.email.split('@')[0],
+        email: user.email
+      };
+
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('candApp').classList.remove('hidden');
+      document.getElementById('candNameHeader').textContent = activeProfile.full_name;
+      document.getElementById('candEmailHeader').textContent = activeProfile.email;
+      document.getElementById('candAvatar').textContent = activeProfile.full_name.split(' ').map(x => x[0]).join('').slice(0,2).toUpperCase();
+
+      await loadCandidateData();
+
+      // If redirected from index.html?job=SI-ENG-202, auto-open apply modal
+      const jobParam = new URLSearchParams(window.location.search).get('job');
+      if (jobParam) {
+        const match = mandates.find(m => m.id.toUpperCase() === jobParam.toUpperCase());
+        if (match) openApplyModal(match.id);
+      }
+    }
+
+    async function handleCandidateLogout() {
+      await sb.auth.signOut();
+      activeUser = null;
+      document.getElementById('candApp').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+    }
+
+    async function loadCandidateData() {
+      const [mRes, pRes] = await Promise.all([
+        sb.from('mandates').select('*').order('created_at', { ascending: false }),
+        sb.from('pipeline').select('*').eq('candidate_email', activeProfile.email.toLowerCase()).order('created_at', { ascending: false })
+      ]);
+      mandates = mRes.data || [];
+      myApps = pRes.data || [];
+      renderMyApps();
+      renderOpenMandates();
+    }
+
+    const STAGES = ['Sourced', 'Screened', 'Submitted', 'Interview', 'Placed'];
+
+    function renderMyApps() {
+      const box = document.getElementById('myAppsList');
+      if (!myApps.length) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">
+          You haven&rsquo;t applied to any mandates yet. Browse the live open roles below and submit your PDF resume in 60 seconds.
+        </div>`;
         return;
       }
-      currentCand = user;
-      sessionStorage.setItem('si_cand_session', user.email);
-      bootCandWorkspace();
-    }
 
-    function handleCandRegister(e) {
-      e.preventDefault();
-      const entry = Object.fromEntries(new FormData(e.target).entries());
-      const accounts = getCandAccounts();
-      if (accounts.some(a => a.email.toLowerCase() === entry.email.toLowerCase())) {
-        return alert('This email is already registered. Please Sign In.');
-      }
-      entry.id = 'CA-' + Date.now().toString().slice(-4);
-      entry.linkedin = '';
-      entry.summary = `${entry.division} professional specializing in ${entry.skills}. Based in ${entry.location}.`;
-      accounts.unshift(entry);
-      localStorage.setItem('si_portal_candidates_auth', JSON.stringify(accounts));
-      currentCand = entry;
-      sessionStorage.setItem('si_cand_session', entry.email);
-      e.target.reset();
-      bootCandWorkspace();
-    }
+      box.innerHTML = myApps.map(a => {
+        const m = mandates.find(x => x.id === a.mandate_id);
+        const isRej = a.stage === 'Rejected';
+        const idx = STAGES.indexOf(a.stage);
 
-    function handleCandLogout() {
-      currentCand = null;
-      sessionStorage.removeItem('si_cand_session');
-      document.getElementById('candWorkspace').classList.add('hidden');
-      document.getElementById('candAuthView').classList.remove('hidden');
-    }
-
-    function bootCandWorkspace() {
-      document.getElementById('candAuthView').classList.add('hidden');
-      document.getElementById('candWorkspace').classList.remove('hidden');
-      switchCandTab('applications');
-    }
-
-    function switchCandTab(tab) {
-      ['applications', 'jobs', 'profile'].forEach(t => document.getElementById('ctab-' + t).classList.toggle('hidden', t !== tab));
-      document.querySelectorAll('[data-ctab]').forEach(b => b.classList.toggle('active', b.dataset.ctab === tab));
-      renderWorkspace();
-    }
-
-    const STAGES_ORDER = ['Sourced', 'Screened', 'Submitted', 'Interview', 'Placed'];
-
-    function buildProgressBar(stage) {
-      if (stage === 'Rejected') {
-        return `<div class="mt-3 px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-xs font-semibold text-red-700">Status: Position Closed / Not Selected &mdash; We will keep your profile prioritized for matching roles.</div>`;
-      }
-      const idx = Math.max(0, STAGES_ORDER.indexOf(stage));
-      const labels = ['Applied', '10-Min Screened', 'Submitted to Client', 'Interview Stage', 'Offer / Placed'];
-      return `
-        <div class="mt-4 grid grid-cols-5 gap-1.5">
-          ${labels.map((lbl, i) => `
-            <div class="text-center">
-              <div class="h-2 rounded-full ${i <= idx ? (i === 4 ? 'bg-emerald-500' : 'bg-corp-teal') : 'bg-slate-200'}"></div>
-              <div class="text-[10px] mt-1 font-bold ${i <= idx ? 'text-corp-navy' : 'text-slate-400'}">${lbl}</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function renderWorkspace() {
-      if (!currentCand) return;
-      document.getElementById('candHeaderName').textContent = currentCand.name;
-      document.getElementById('candHeaderLoc').textContent = currentCand.location;
-      document.getElementById('welcomeCandName').textContent = currentCand.name.split(' ')[0];
-
-      const allMandates = getMandates();
-      const myApps = getPipeline().filter(p => (p.email || '').toLowerCase() === currentCand.email.toLowerCase());
-      document.getElementById('myAppCount').textContent = myApps.length;
-
-      document.getElementById('myApplicationsList').innerHTML = myApps.map(app => {
-        const m = allMandates.find(x => x.id === app.mandateId);
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-corp-navy text-[10px] font-bold uppercase">${m ? m.division : 'Global Desk'}</span>
-                  <span class="text-[11px] font-semibold text-slate-500">${m ? m.market + ' • ' + m.location : app.location}</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-corp-navy text-[10px] font-bold">${esc(a.mandate_id)}</span>
+                  <h3 class="font-display text-base font-bold text-corp-navy">${esc(m ? m.title : a.mandate_id)}</h3>
+                  ${a.si_verified ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">&#9989; SI Verified</span>' : ''}
                 </div>
-                <h3 class="font-display text-lg font-bold text-corp-navy">${m ? m.title : app.mandateId}</h3>
-                <div class="text-xs text-slate-500 mt-0.5">Applied on ${app.date} &bull; Expected: <strong class="text-slate-700">${app.rate}</strong></div>
+                <div class="text-xs text-slate-500 mt-0.5">${esc(m ? m.location + ' • ' + m.rate : a.location)} &bull; Submitted Rate: <strong>${esc(a.expected_rate)}</strong></div>
               </div>
-              <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider ${app.stage === 'Placed' ? 'bg-emerald-100 text-emerald-800' : (app.stage === 'Interview' ? 'bg-amber-100 text-amber-800' : 'bg-cyan-100 text-corp-teal')}">
-                Current Stage: ${app.stage}
-              </span>
+              <div class="flex items-center gap-2">
+                ${a.resume_url ? `<a href="${esc(a.resume_url)}" target="_blank" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-corp-navy text-[11px] font-bold">&#128196; My Resume</a>` : ''}
+                <span class="px-3 py-1.5 rounded-full text-[11px] font-bold ${isRej ? 'bg-red-100 text-red-700' : 'bg-sky-100 text-corp-navy'}">${esc(a.stage)}</span>
+              </div>
             </div>
-            ${buildProgressBar(app.stage)}
+
+            <!-- 5-STAGE VISUAL PROGRESS -->
+            ${isRej ? `
+              <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800">
+                <strong>Application Update:</strong> Not moving forward on this specific role right now. ${a.client_feedback ? 'Feedback: ' + esc(a.client_feedback) : 'Your verified profile stays active in our Silver Medalist pool for upcoming matches.'}
+              </div>
+            ` : `
+              <div class="grid grid-cols-5 gap-2 pt-1">
+                ${STAGES.map((st, i) => {
+                  const done = i <= idx;
+                  const current = i === idx;
+                  return `
+                    <div class="space-y-1.5">
+                      <div class="h-2 rounded-full ${done ? 'bg-corp-teal' : 'bg-slate-200'}"></div>
+                      <div class="text-[10px] sm:text-xs font-bold ${current ? 'text-corp-plum' : (done ? 'text-corp-navy' : 'text-slate-400')}">${i + 1}. ${st}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+
+            ${a.stage === 'Sourced' || a.stage === 'Screened' ? `
+              <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="text-slate-600">Want to speed up your <strong>SI Verified</strong> technical calibration?</span>
+                <a href="${esc(CAL_BOOKING_URL)}" target="_blank" rel="noopener" class="text-corp-teal font-bold hover:underline">Book 10-Min Screening Call &rarr;</a>
+              </div>
+            ` : ''}
           </div>
         `;
-      }).join('') || `
-        <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center space-y-3">
-          <div class="font-display text-lg font-bold text-corp-navy">You haven&rsquo;t applied to a role yet</div>
-          <p class="text-xs text-slate-500 max-w-md mx-auto">Browse open USA, Dubai &amp; India mandates and apply in 1 click using your saved profile.</p>
-          <button onclick="switchCandTab('jobs')" class="px-5 py-2.5 rounded-full bg-corp-plum text-white text-xs font-bold uppercase tracking-wider">Browse Open Roles &rarr;</button>
-        </div>
-      `;
-
-      renderOpenRoles();
-      fillProfileForm();
+      }).join('');
     }
 
-    function renderOpenRoles() {
-      const q = (document.getElementById('candJobSearch').value || '').toLowerCase();
-      const mkt = document.getElementById('candMarketFilter').value || 'ALL';
-      const myApps = getPipeline().filter(p => (p.email || '').toLowerCase() === currentCand.email.toLowerCase());
-      const appliedIds = new Set(myApps.map(a => a.mandateId));
+    function renderOpenMandates() {
+      const mkt = document.getElementById('candMarketFilter').value;
+      const list = mandates.filter(m => mkt === 'ALL' || m.market === mkt);
 
-      const roles = getMandates().filter(m =>
-        (mkt === 'ALL' || m.market === mkt) &&
-        (!q || m.title.toLowerCase().includes(q) || m.location.toLowerCase().includes(q) || (m.skills || []).some(s => s.toLowerCase().includes(q)))
-      );
-
-      document.getElementById('openRolesGrid').innerHTML = roles.map(m => {
-        const already = appliedIds.has(m.id);
+      document.getElementById('openMandatesGrid').innerHTML = list.map(m => {
+        const already = myApps.some(a => a.mandate_id === m.id);
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-corp-plum p-6 shadow-sm flex flex-col justify-between">
+          <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-corp-navy p-5 shadow-sm flex flex-col justify-between space-y-4">
             <div>
-              <div class="flex justify-between mb-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-corp-plum text-[10px] font-bold uppercase">${m.division}</span>
-                <span class="text-xs font-bold text-slate-500">${m.market}</span>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-corp-navy">${esc(m.id)} &bull; ${esc(m.market)}</span>
+                <span class="text-[10px] font-bold text-corp-plum">${esc(m.division)}</span>
               </div>
-              <h3 class="font-bold text-corp-navy text-base mb-1">${m.title}</h3>
-              <div class="text-xs text-slate-500 mb-3">${m.location} &bull; <strong class="text-slate-700">${m.rate}</strong></div>
-              <div class="flex flex-wrap gap-1.5 mb-5">${(m.skills || []).map(s => `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-medium">${s}</span>`).join('')}</div>
+              <h3 class="font-bold text-corp-navy text-sm mb-1">${esc(m.title)}</h3>
+              <div class="text-[11px] text-slate-500 mb-2">${esc(m.location)}</div>
+              <div class="text-xs font-bold text-corp-teal mb-3">${esc(m.rate)}</div>
+              <div class="flex flex-wrap gap-1">
+                ${(m.skills || []).map(s => `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold">${esc(s)}</span>`).join('')}
+              </div>
             </div>
-            ${already
-              ? `<button disabled class="w-full py-2.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase cursor-not-allowed">Applied &#10003; (Track in My Applications)</button>`
-              : `<button onclick="oneClickApply('${m.id}')" class="w-full py-2.5 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-wider transition">1-Click Apply Now</button>`
-            }
+            <div class="pt-3 border-t border-slate-100">
+              ${already
+                ? `<div class="w-full py-2 text-center rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">&#9989; Applied — Tracking Live Above</div>`
+                : `<button onclick="openApplyModal('${esc(m.id)}')" class="w-full py-2 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-wider transition">Apply with PDF Resume &rarr;</button>`}
+            </div>
           </div>
         `;
-      }).join('') || '<div class="col-span-full text-center py-10 text-xs text-slate-400">No roles match your search.</div>';
+      }).join('') || '<div class="col-span-full py-10 text-center text-xs text-slate-400">No open mandates in this market right now.</div>';
     }
 
-    function oneClickApply(mandateId) {
-      const m = getMandates().find(x => x.id === mandateId);
-      const entry = {
-        id: 'CN-' + Date.now().toString().slice(-4),
-        name: currentCand.name,
-        mandateId: mandateId,
-        recruiterEmail: (m && m.assignedTo) ? m.assignedTo : 'aarav@siitconsulting.com',
-        email: currentCand.email,
-        phone: currentCand.phone,
-        location: currentCand.location,
-        auth: currentCand.auth,
-        rate: currentCand.rate,
-        skills: currentCand.skills,
-        stage: 'Sourced',
-        notes: `[Candidate Portal Application] ${currentCand.summary || currentCand.skills}`,
-        founderReview: 'New Portal Application — Pending Screening',
-        date: new Date().toISOString().slice(0, 10)
-      };
-      const pipe = getPipeline();
-      pipe.unshift(entry);
-      localStorage.setItem('si_portal_pipeline', JSON.stringify(pipe));
-      alert(`Application submitted for ${m ? m.title : mandateId}! Your recruiter has received your profile.`);
-      switchCandTab('applications');
+    function openApplyModal(mandateId) {
+      const m = mandates.find(x => x.id === mandateId);
+      if (!m) return;
+      document.getElementById('applyMandateId').value = m.id;
+      document.getElementById('applyModalTitle').textContent = `Apply: ${m.title}`;
+      document.getElementById('applyModalSub').textContent = `${m.id} • ${m.location} • ${m.rate}`;
+      document.getElementById('applyModal').classList.remove('hidden');
     }
 
-    function fillProfileForm() {
-      document.getElementById('profName').value = currentCand.name || '';
-      document.getElementById('profPhone').value = currentCand.phone || '';
-      document.getElementById('profLocation').value = currentCand.location || '';
-      document.getElementById('profAuth').value = currentCand.auth || '';
-      document.getElementById('profRate').value = currentCand.rate || '';
-      document.getElementById('profDivision').value = currentCand.division || 'Enterprise IT';
-      document.getElementById('profLinkedin').value = currentCand.linkedin || '';
-      document.getElementById('profSkills').value = currentCand.skills || '';
-      document.getElementById('profSummary').value = currentCand.summary || '';
+    function closeApplyModal() {
+      document.getElementById('applyModal').classList.add('hidden');
     }
 
-    function handleProfileSave(e) {
+    async function handleApplySubmit(e) {
       e.preventDefault();
-      currentCand.name = document.getElementById('profName').value.trim();
-      currentCand.phone = document.getElementById('profPhone').value.trim();
-      currentCand.location = document.getElementById('profLocation').value.trim();
-      currentCand.auth = document.getElementById('profAuth').value.trim();
-      currentCand.rate = document.getElementById('profRate').value.trim();
-      currentCand.division = document.getElementById('profDivision').value;
-      currentCand.linkedin = document.getElementById('profLinkedin').value.trim();
-      currentCand.skills = document.getElementById('profSkills').value.trim();
-      currentCand.summary = document.getElementById('profSummary').value.trim();
+      const btn = document.getElementById('applySubmitBtn');
+      btn.disabled = true; btn.textContent = 'Uploading Resume & Submitting...';
+      const fd = Object.fromEntries(new FormData(e.target).entries());
 
-      const accounts = getCandAccounts().map(a => a.email === currentCand.email ? currentCand : a);
-      localStorage.setItem('si_portal_candidates_auth', JSON.stringify(accounts));
-      document.getElementById('profSavedMsg').classList.remove('hidden');
-      setTimeout(() => document.getElementById('profSavedMsg').classList.add('hidden'), 2500);
-      renderWorkspace();
+      let resumeUrl = '';
+      const f = document.getElementById('candResumeFile').files[0];
+      if (f) {
+        const safeName = `cand-${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const { error: upErr } = await sb.storage.from('resumes').upload(safeName, f);
+        if (upErr) {
+          btn.disabled = false; btn.textContent = 'Submit Application & Upload Resume';
+          return alert('Resume upload failed: ' + upErr.message);
+        }
+        const { data: pub } = sb.storage.from('resumes').getPublicUrl(safeName);
+        resumeUrl = pub.publicUrl;
+      }
+
+      const row = {
+        id: 'CN-' + Date.now().toString().slice(-5),
+        mandate_id: fd.mandate_id,
+        candidate_name: activeProfile.full_name,
+        candidate_email: activeProfile.email.toLowerCase(),
+        candidate_phone: fd.phone.trim(),
+        location: fd.location.trim(),
+        work_auth: fd.work_auth.trim(),
+        expected_rate: fd.expected_rate.trim(),
+        skills: fd.skills.trim(),
+        video_intro_url: (fd.video_intro_url || '').trim(),
+        stage: 'Sourced',
+        notes: fd.notes.trim(),
+        resume_url: resumeUrl,
+        source: 'Candidate Portal'
+      };
+
+      const { error } = await sb.from('pipeline').insert(row);
+      btn.disabled = false; btn.textContent = 'Submit Application & Upload Resume';
+      if (error) return alert('Submission error: ' + error.message);
+
+      e.target.reset();
+      closeApplyModal();
+      await loadCandidateData();
+      alert('Application submitted! You can now track live progress above or book your 10-minute screening slot.');
     }
 
-    window.addEventListener('storage', () => { if (currentCand) renderWorkspace(); });
-
-    initStore();
-    const saved = sessionStorage.getItem('si_cand_session');
-    if (saved) {
-      const c = getCandAccounts().find(x => x.email === saved);
-      if (c) { currentCand = c; bootCandWorkspace(); }
-    }
+    (async function boot() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session && session.user) await bootCandidate(session.user);
+    })();
   </script>
 </body>
 </html>
