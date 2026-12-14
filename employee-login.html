@@ -742,12 +742,13 @@
     };
 
     function switchSection(sec) {
-      ['desk', 'mandates', 'pipeline', 'toolkit', 'eod'].forEach(s => {
+      ['desk', 'mandates', 'pipeline', 'toolkit', 'eod', 'matcher'].forEach(s => {
         document.getElementById('sec-' + s).classList.toggle('hidden', s !== sec);
       });
       document.querySelectorAll('.sidebar-link').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
       document.getElementById('pageHeading').textContent = META[sec][0];
       document.getElementById('pageSubheading').textContent = META[sec][1];
+      if (sec === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
       renderAll();
     }
 
