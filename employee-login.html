@@ -94,7 +94,7 @@
           </div>
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-            <span>Built-in Boolean builder, PII stripper, and C2C/W2 margin calculator</span>
+            <span>Built-in Boolean builder, bulk resume matcher, and multi-market calculator</span>
           </div>
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
@@ -223,6 +223,10 @@
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span>Daily EOD Report</span>
           </button>
+          <button onclick="switchSection('matcher')" data-sec="matcher" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span>Bulk Resume Matcher</span>
+          </button>
         </nav>
       </div>
 
@@ -240,7 +244,7 @@
           <p id="pageSubheading" class="text-xs text-slate-500">Assigned mandates, candidate pipeline, and sourcing utilities.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="switchSection('toolkit')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Sourcing Tools</button>
+          <button onclick="switchSection('matcher')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Bulk Matcher</button>
           <button onclick="openAddCandidateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold shadow-sm transition">+ Submit Candidate</button>
         </div>
       </header>
@@ -335,7 +339,7 @@
             <button onclick="switchAiTab('boolean')" id="aiTab-boolean" class="tool-tab active px-4 py-2 rounded-lg text-xs font-semibold transition">1. Boolean &amp; Screening Kit</button>
             <button onclick="switchAiTab('blind')" id="aiTab-blind" class="tool-tab px-4 py-2 rounded-lg text-xs font-semibold transition">2. Blind Formatter &amp; Risk Check</button>
             <button onclick="switchAiTab('silver')" id="aiTab-silver" class="tool-tab px-4 py-2 rounded-lg text-xs font-semibold transition">3. Candidate DB Search</button>
-            <button onclick="switchAiTab('margin')" id="aiTab-margin" class="tool-tab px-4 py-2 rounded-lg text-xs font-semibold transition">4. C2C / W2 Margin Calc</button>
+            <button onclick="switchAiTab('margin')" id="aiTab-margin" class="tool-tab px-4 py-2 rounded-lg text-xs font-semibold transition">4. Global Margin Calc</button>
           </div>
 
           <!-- TOOL 1: BOOLEAN & SCREENING KIT -->
@@ -401,7 +405,7 @@
             </div>
           </div>
 
-        <!-- TOOL 4: MULTI-MARKET MARGIN CALCULATOR (USA / DUBAI AED / INDIA INR) -->
+          <!-- TOOL 4: MULTI-MARKET MARGIN CALCULATOR (USA / DUBAI AED / INDIA INR) -->
           <div id="aiPanel-margin" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
@@ -514,6 +518,11 @@
               <div id="myEodHistory" class="space-y-3"></div>
             </div>
           </div>
+        </section>
+
+        <!-- SECTION 6: BULK RESUME MATCHER -->
+        <section id="sec-matcher" class="hidden space-y-6">
+          <div id="empBulkMatcherMount"></div>
         </section>
 
       </div>
@@ -675,6 +684,7 @@
 
       await updateLiveStatus('Online', true);
       await loadData();
+      if (window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
       subscribeRealtime();
       calcMargin();
       switchSection('desk');
@@ -737,17 +747,21 @@
       desk: ['Recruiting Desk', 'Overview of assigned mandates, submittals, and verification status.'],
       mandates: ['Active Mandates & Market Pulse', 'Share direct job links or update market rate benchmarks for clients.'],
       pipeline: ['Candidate Pipeline & Scorecards', 'Track SI Verified profiles, 60-sec video intros, joining certainty, and Blind PDFs.'],
-      toolkit: ['Sourcing & Screening Tools', 'Boolean strings, technical screening questions, PII stripping, DB search, and Margin Calculator.'],
-      eod: ['Daily EOD Activity Report', 'Log daily calls, screenings, submittals, and interview bookings.']
+      toolkit: ['Sourcing & Screening Tools', 'Boolean strings, technical screening questions, PII stripping, DB search, and Global Margin Calculator.'],
+      eod: ['Daily EOD Activity Report', 'Log daily calls, screenings, submittals, and interview bookings.'],
+      matcher: ['Bulk Resume Matcher', 'Upload 5 to 100 resumes to identify the Top 5 candidates for client submittal.']
     };
 
     function switchSection(sec) {
       ['desk', 'mandates', 'pipeline', 'toolkit', 'eod', 'matcher'].forEach(s => {
-        document.getElementById('sec-' + s).classList.toggle('hidden', s !== sec);
+        const el = document.getElementById('sec-' + s);
+        if (el) el.classList.toggle('hidden', s !== sec);
       });
       document.querySelectorAll('.sidebar-link').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
-      document.getElementById('pageHeading').textContent = META[sec][0];
-      document.getElementById('pageSubheading').textContent = META[sec][1];
+      if (META[sec]) {
+        document.getElementById('pageHeading').textContent = META[sec][0];
+        document.getElementById('pageSubheading').textContent = META[sec][1];
+      }
       if (sec === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
       renderAll();
     }
@@ -1189,7 +1203,7 @@
       if (/offer|competing|counter|other interviews/i.test(raw)) flags.push({ lvl: 'Red', msg: 'Competing Offers / Counter-Offer risk detected — confirm joining certainty and update Risk status.' });
       if (/lag|camera|proxy|lip|hesitat|reading|script/i.test(raw)) flags.push({ lvl: 'Red', msg: 'Potential Proxy / Verification warning — DO NOT mark SI Verified until live camera ID & project walkthrough passes.' });
       if (/relocat|family|remote only/i.test(raw)) flags.push({ lvl: 'Amber', msg: 'Relocation / Onsite sensitivity mentioned — confirm family sign-off and exact commute plan.' });
-      if (/budget|higher|gap|expects/i.test(raw)) flags.push({ lvl: 'Amber', msg: 'Rate / CTC expectation check — run through C2C/W2 Margin Calculator to confirm rate fits client budget.' });
+      if (/budget|higher|gap|expects/i.test(raw)) flags.push({ lvl: 'Amber', msg: 'Rate / CTC expectation check — run through Global Margin Calculator to confirm rate fits client budget.' });
       if (/hop|6 months|3 jobs|frequent/i.test(raw)) flags.push({ lvl: 'Amber', msg: 'Frequent job changes noted — prepare clear context in the 4-line calibration note.' });
 
       document.getElementById('blindRedFlagOut').innerHTML = `
@@ -1233,7 +1247,7 @@
       `).join('') : '<div class="text-xs text-slate-400 text-center py-8 bg-slate-50 rounded-lg border border-slate-200">No existing candidates matched those skills yet.</div>';
     }
 
-   let empActiveMarket = 'USA';
+    let empActiveMarket = 'USA';
 
     function setEmpMarket(mkt) {
       empActiveMarket = mkt;
@@ -1405,6 +1419,18 @@
       const { data: { session } } = await sb.auth.getSession();
       if (session && session.user) await verifyAndBootEmployee(session.user);
     })();
+  </script>
+  <script src="bulk-matcher.js"></script>
+  <script>
+    if (window.initBulkMatcher) {
+      window.initBulkMatcher({
+        containerId: 'empBulkMatcherMount',
+        sb: sb,
+        getMandates: () => state.mandates,
+        getUserEmail: () => currentUser ? currentUser.email : '',
+        onSaved: () => loadData()
+      });
+    }
   </script>
 </body>
 </html>
