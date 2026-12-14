@@ -401,42 +401,85 @@
             </div>
           </div>
 
-          <!-- TOOL 4: C2C / W2 MARGIN CALCULATOR -->
+        <!-- TOOL 4: MULTI-MARKET MARGIN CALCULATOR (USA / DUBAI AED / INDIA INR) -->
           <div id="aiPanel-margin" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
-            <div>
-              <h2 class="font-display text-lg font-bold text-corp-navy">C2C / W2 &amp; Multi-Currency Margin Calculator</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Verify net spread after VMS/MSP fees and US W2 burden before locking candidate rates.</p>
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <h2 class="font-display text-lg font-bold text-corp-navy">Global Margin &amp; Placement Fee Calculator</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Verify spread and placement fees across USA (USD), Dubai/UAE (AED), and India (INR) before locking rates.</p>
+              </div>
+              <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
+                <button type="button" id="empMkt-USA" onclick="setEmpMarket('USA')" class="px-3.5 py-1.5 rounded-md bg-white text-corp-navy shadow-sm transition">USA (USD)</button>
+                <button type="button" id="empMkt-UAE" onclick="setEmpMarket('UAE')" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-corp-navy transition">Dubai / UAE (AED)</button>
+                <button type="button" id="empMkt-IND" onclick="setEmpMarket('IND')" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-corp-navy transition">India (INR)</button>
+              </div>
             </div>
+
             <div class="grid lg:grid-cols-12 gap-6">
-              <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4 text-xs">
-                <div>
-                  <label class="block font-semibold text-slate-700 mb-1">Engagement Type</label>
-                  <select id="calcType" onchange="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
-                    <option value="C2C">US C2C (0% Payroll Burden)</option>
-                    <option value="W2">US W2 (Payroll Burden Applied)</option>
-                  </select>
+              <div class="lg:col-span-6 text-xs space-y-4">
+                <!-- USA INPUTS -->
+                <div id="empInputs-USA" class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Engagement Type</label>
+                    <select id="calcType" onchange="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
+                      <option value="C2C">US C2C (0% Payroll Burden)</option>
+                      <option value="W2">US W2 (Payroll Burden Applied)</option>
+                    </select>
+                  </div>
+                  <div><label class="block font-semibold text-slate-700 mb-1">Client Bill Rate ($/hr)</label><input id="calcBill" type="number" value="85" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                  <div><label class="block font-semibold text-slate-700 mb-1">Candidate Pay Rate ($/hr)</label><input id="calcPay" type="number" value="65" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                  <div><label class="block font-semibold text-slate-700 mb-1">MSP / VMS Fee (%)</label><input id="calcVms" type="number" value="3" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                  <div><label class="block font-semibold text-slate-700 mb-1">W2 Burden Rate (%)</label><input id="calcBurden" type="number" value="15" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                  <div><label class="block font-semibold text-slate-700 mb-1">Monthly Hours</label><input id="calcHours" type="number" value="160" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
                 </div>
-                <div>
-                  <label class="block font-semibold text-slate-700 mb-1">Client Bill Rate ($/hr)</label>
-                  <input id="calcBill" type="number" value="85" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" />
+
+                <!-- DUBAI / UAE INPUTS -->
+                <div id="empInputs-UAE" class="hidden space-y-4">
+                  <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Dubai Hiring Model</label>
+                    <select id="empUaeModel" onchange="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
+                      <option value="PERM">Permanent / Direct Hire (Placement Fee)</option>
+                      <option value="CONTRACT">Monthly Contract / Outsourced Staffing</option>
+                    </select>
+                  </div>
+                  <div id="empUaePerm" class="grid sm:grid-cols-2 gap-4">
+                    <div><label class="block font-semibold text-slate-700 mb-1">Candidate Monthly Salary (AED)</label><input id="empUaeSal" type="number" value="18000" step="500" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Placement Fee (% of Annual)</label><input id="empUaeFee" type="number" value="8.33" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Partner / Split Share (%)</label><input id="empUaeSplit" type="number" value="0" step="5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">UAE VAT (%)</label><input id="empUaeVat" type="number" value="5" step="1" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                  </div>
+                  <div id="empUaeContract" class="hidden grid sm:grid-cols-2 gap-4">
+                    <div><label class="block font-semibold text-slate-700 mb-1">Client Monthly Bill (AED)</label><input id="empUaeBill" type="number" value="24000" step="500" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Candidate Monthly Pay (AED)</label><input id="empUaePay" type="number" value="17000" step="500" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Visa / Medical / EOSB (AED/mo)</label><input id="empUaeOverhead" type="number" value="1800" step="100" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Contract Duration (Months)</label><input id="empUaeMonths" type="number" value="12" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                  </div>
                 </div>
-                <div>
-                  <label class="block font-semibold text-slate-700 mb-1">Candidate Pay Rate ($/hr)</label>
-                  <input id="calcPay" type="number" value="65" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" />
-                </div>
-                <div>
-                  <label class="block font-semibold text-slate-700 mb-1">MSP / VMS Fee (%)</label>
-                  <input id="calcVms" type="number" value="3" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-                </div>
-                <div>
-                  <label class="block font-semibold text-slate-700 mb-1">W2 Burden Rate (%)</label>
-                  <input id="calcBurden" type="number" value="15" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-                </div>
-                <div>
-                  <label class="block font-semibold text-slate-700 mb-1">Monthly Hours</label>
-                  <input id="calcHours" type="number" value="160" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+
+                <!-- INDIA INPUTS -->
+                <div id="empInputs-IND" class="hidden space-y-4">
+                  <div>
+                    <label class="block font-semibold text-slate-700 mb-1">India Hiring Model</label>
+                    <select id="empIndModel" onchange="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
+                      <option value="PERM">Permanent Hire (Annual CTC Fee)</option>
+                      <option value="CONTRACT">Contract / C2H Staffing (Monthly INR)</option>
+                    </select>
+                  </div>
+                  <div id="empIndPerm" class="grid sm:grid-cols-2 gap-4">
+                    <div><label class="block font-semibold text-slate-700 mb-1">Annual CTC (&#8377; Lakhs / LPA)</label><input id="empIndCtc" type="number" value="15" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Agency Fee (% of CTC)</label><input id="empIndFee" type="number" value="8.33" step="0.5" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Recruiter Incentive (% of Fee)</label><input id="empIndInc" type="number" value="0" step="1" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">GST (%)</label><input id="empIndGst" type="number" value="18" step="1" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                  </div>
+                  <div id="empIndContract" class="hidden grid sm:grid-cols-2 gap-4">
+                    <div><label class="block font-semibold text-slate-700 mb-1">Client Monthly Billing (&#8377;)</label><input id="empIndBill" type="number" value="150000" step="5000" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Candidate Monthly Payout (&#8377;)</label><input id="empIndPay" type="number" value="110000" step="5000" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Statutory / Compliance Load (%)</label><input id="empIndLoad" type="number" value="5" step="1" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                    <div><label class="block font-semibold text-slate-700 mb-1">Contract Duration (Months)</label><input id="empIndMonths" type="number" value="6" oninput="calcMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                  </div>
                 </div>
               </div>
+
               <div id="marginOutput" class="lg:col-span-6 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl p-6 space-y-4"></div>
             </div>
           </div>
@@ -1189,39 +1232,164 @@
       `).join('') : '<div class="text-xs text-slate-400 text-center py-8 bg-slate-50 rounded-lg border border-slate-200">No existing candidates matched those skills yet.</div>';
     }
 
+   let empActiveMarket = 'USA';
+
+    function setEmpMarket(mkt) {
+      empActiveMarket = mkt;
+      ['USA', 'UAE', 'IND'].forEach(k => {
+        const btn = document.getElementById('empMkt-' + k);
+        const box = document.getElementById('empInputs-' + k);
+        if (btn) btn.className = k === mkt
+          ? 'px-3.5 py-1.5 rounded-md bg-white text-corp-navy shadow-sm transition'
+          : 'px-3.5 py-1.5 rounded-md text-slate-600 hover:text-corp-navy transition';
+        if (box) box.classList.toggle('hidden', k !== mkt);
+      });
+      calcMargin();
+    }
+
     function calcMargin() {
-      const type = document.getElementById('calcType').value;
-      const bill = parseFloat(document.getElementById('calcBill').value) || 0;
-      const pay = parseFloat(document.getElementById('calcPay').value) || 0;
-      const vmsPct = parseFloat(document.getElementById('calcVms').value) || 0;
-      const burdenPct = type === 'W2' ? (parseFloat(document.getElementById('calcBurden').value) || 0) : 0;
-      const hrs = parseFloat(document.getElementById('calcHours').value) || 160;
+      const out = document.getElementById('marginOutput');
+      if (empActiveMarket === 'USA') {
+        const type = document.getElementById('calcType').value;
+        const bill = parseFloat(document.getElementById('calcBill').value) || 0;
+        const pay = parseFloat(document.getElementById('calcPay').value) || 0;
+        const vmsPct = parseFloat(document.getElementById('calcVms').value) || 0;
+        const burdenPct = type === 'W2' ? (parseFloat(document.getElementById('calcBurden').value) || 0) : 0;
+        const hrs = parseFloat(document.getElementById('calcHours').value) || 160;
 
-      const netBill = bill * (1 - vmsPct / 100);
-      const loadedPay = pay * (1 + burdenPct / 100);
-      const hrMargin = netBill - loadedPay;
-      const marginPct = netBill > 0 ? (hrMargin / netBill) * 100 : 0;
-      const monthlyUsd = hrMargin * hrs;
-      const monthlyInr = monthlyUsd * 84.5;
-      const monthlyAed = monthlyUsd * 3.67;
-      const health = marginPct >= 18 ? 'Healthy Margin' : (marginPct >= 10 ? 'Thin Margin' : 'Low / Loss Risk');
+        const netBill = bill * (1 - vmsPct / 100);
+        const loadedPay = pay * (1 + burdenPct / 100);
+        const hrMargin = netBill - loadedPay;
+        const marginPct = netBill > 0 ? (hrMargin / netBill) * 100 : 0;
+        const monthlyUsd = hrMargin * hrs;
+        const health = marginPct >= 18 ? 'Healthy Margin' : (marginPct >= 10 ? 'Thin Margin' : 'Low / Loss Risk');
 
-      document.getElementById('marginOutput').innerHTML = `
-        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-corp-teal">${type} Spread Summary</div>
-          <span class="px-2.5 py-0.5 rounded text-[10px] font-semibold ${marginPct >= 18 ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : (marginPct >= 10 ? 'bg-amber-50 border border-amber-200 text-amber-800' : 'bg-rose-50 border border-rose-200 text-rose-700')}">${health}</span>
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Net Bill (After VMS)</div><div class="text-xl font-bold text-corp-navy">$${netBill.toFixed(2)}/hr</div></div>
-          <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Loaded Cost (${type})</div><div class="text-xl font-bold text-corp-navy">$${loadedPay.toFixed(2)}/hr</div></div>
-          <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Net Hourly Spread</div><div class="text-2xl font-bold text-corp-teal">$${hrMargin.toFixed(2)}/hr <span class="text-xs font-semibold">(${marginPct.toFixed(1)}%)</span></div></div>
-          <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Profit (${hrs}h)</div><div class="text-2xl font-bold text-emerald-700">$${monthlyUsd.toFixed(0)}</div></div>
-        </div>
-        <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-xs text-slate-600">
-          <span>Approx INR: <strong class="text-slate-900">&#8377;${Math.round(monthlyInr).toLocaleString('en-IN')}/mo</strong></span>
-          <span>Approx AED: <strong class="text-slate-900">AED ${Math.round(monthlyAed).toLocaleString()}/mo</strong></span>
-        </div>
-      `;
+        out.innerHTML = `
+          <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-corp-teal">USA (${type}) Spread Summary</div>
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-semibold ${marginPct >= 18 ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : (marginPct >= 10 ? 'bg-amber-50 border border-amber-200 text-amber-800' : 'bg-rose-50 border border-rose-200 text-rose-700')}">${health}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Net Bill (After VMS)</div><div class="text-xl font-bold text-corp-navy">$${netBill.toFixed(2)}/hr</div></div>
+            <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Loaded Cost (${type})</div><div class="text-xl font-bold text-corp-navy">$${loadedPay.toFixed(2)}/hr</div></div>
+            <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Net Hourly Spread</div><div class="text-2xl font-bold text-corp-teal">$${hrMargin.toFixed(2)}/hr <span class="text-xs font-semibold">(${marginPct.toFixed(1)}%)</span></div></div>
+            <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Profit (${hrs}h)</div><div class="text-2xl font-bold text-emerald-700">$${Math.round(monthlyUsd).toLocaleString()}</div></div>
+          </div>
+          <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-xs text-slate-600">
+            <span>Approx INR: <strong class="text-slate-900">&#8377;${Math.round(monthlyUsd * 84.5).toLocaleString('en-IN')}/mo</strong></span>
+            <span>Approx AED: <strong class="text-slate-900">AED ${Math.round(monthlyUsd * 3.67).toLocaleString()}/mo</strong></span>
+          </div>
+        `;
+      } else if (empActiveMarket === 'UAE') {
+        const model = document.getElementById('empUaeModel').value;
+        document.getElementById('empUaePerm').classList.toggle('hidden', model !== 'PERM');
+        document.getElementById('empUaeContract').classList.toggle('hidden', model !== 'CONTRACT');
+
+        if (model === 'PERM') {
+          const moSal = parseFloat(document.getElementById('empUaeSal').value) || 0;
+          const feePct = parseFloat(document.getElementById('empUaeFee').value) || 0;
+          const splitPct = parseFloat(document.getElementById('empUaeSplit').value) || 0;
+          const vatPct = parseFloat(document.getElementById('empUaeVat').value) || 0;
+
+          const annualAed = moSal * 12;
+          const grossFee = annualAed * (feePct / 100);
+          const vatAmt = grossFee * (vatPct / 100);
+          const totalInv = grossFee + vatAmt;
+          const netAed = grossFee * (1 - splitPct / 100);
+
+          out.innerHTML = `
+            <div class="text-xs font-bold uppercase tracking-wider text-corp-teal border-b border-slate-200 pb-2">Dubai / UAE Permanent Placement (AED)</div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Annual Package</div><div class="text-xl font-bold text-corp-navy">AED ${Math.round(annualAed).toLocaleString()}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Invoice Total (incl. ${vatPct}% VAT)</div><div class="text-xl font-bold text-corp-navy">AED ${Math.round(totalInv).toLocaleString()}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Net Agency Revenue</div><div class="text-2xl font-bold text-corp-teal">AED ${Math.round(netAed).toLocaleString()}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Approx Revenue (INR)</div><div class="text-2xl font-bold text-emerald-700">&#8377;${Math.round(netAed * 23).toLocaleString('en-IN')}</div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-600">
+              <span>Note: 8.33% = 1 Month Salary</span>
+              <span>VAT Component: <strong class="text-slate-900">AED ${Math.round(vatAmt).toLocaleString()}</strong></span>
+            </div>
+          `;
+        } else {
+          const bill = parseFloat(document.getElementById('empUaeBill').value) || 0;
+          const pay = parseFloat(document.getElementById('empUaePay').value) || 0;
+          const overhead = parseFloat(document.getElementById('empUaeOverhead').value) || 0;
+          const months = parseFloat(document.getElementById('empUaeMonths').value) || 12;
+
+          const moSpread = bill - pay - overhead;
+          const pct = bill > 0 ? (moSpread / bill) * 100 : 0;
+          const totalAed = moSpread * months;
+
+          out.innerHTML = `
+            <div class="text-xs font-bold uppercase tracking-wider text-corp-teal border-b border-slate-200 pb-2">Dubai / UAE Monthly Contract (AED)</div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Loaded Monthly Cost</div><div class="text-xl font-bold text-corp-navy">AED ${Math.round(pay + overhead).toLocaleString()}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Margin (%)</div><div class="text-xl font-bold text-corp-navy">${pct.toFixed(1)}%</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Net Spread</div><div class="text-2xl font-bold text-corp-teal">AED ${Math.round(moSpread).toLocaleString()}/mo</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">${months}-Month Total Profit</div><div class="text-2xl font-bold text-emerald-700">AED ${Math.round(totalAed).toLocaleString()}</div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-600">
+              <span>Monthly INR: <strong class="text-slate-900">&#8377;${Math.round(moSpread * 23).toLocaleString('en-IN')}/mo</strong></span>
+              <span>Total INR: <strong class="text-slate-900">&#8377;${Math.round(totalAed * 23).toLocaleString('en-IN')}</strong></span>
+            </div>
+          `;
+        }
+      } else {
+        const model = document.getElementById('empIndModel').value;
+        document.getElementById('empIndPerm').classList.toggle('hidden', model !== 'PERM');
+        document.getElementById('empIndContract').classList.toggle('hidden', model !== 'CONTRACT');
+
+        if (model === 'PERM') {
+          const ctcLakhs = parseFloat(document.getElementById('empIndCtc').value) || 0;
+          const feePct = parseFloat(document.getElementById('empIndFee').value) || 0;
+          const incPct = parseFloat(document.getElementById('empIndInc').value) || 0;
+          const gstPct = parseFloat(document.getElementById('empIndGst').value) || 0;
+
+          const ctcInr = ctcLakhs * 100000;
+          const agencyFee = ctcInr * (feePct / 100);
+          const gstAmt = agencyFee * (gstPct / 100);
+          const totalInv = agencyFee + gstAmt;
+          const incentiveAmt = agencyFee * (incPct / 100);
+          const netRetained = agencyFee - incentiveAmt;
+
+          out.innerHTML = `
+            <div class="text-xs font-bold uppercase tracking-wider text-corp-teal border-b border-slate-200 pb-2">India Permanent Placement (INR)</div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Agency Fee (Excl. GST)</div><div class="text-xl font-bold text-corp-navy">&#8377;${Math.round(agencyFee).toLocaleString('en-IN')}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Total Client Invoice (+${gstPct}% GST)</div><div class="text-xl font-bold text-corp-navy">&#8377;${Math.round(totalInv).toLocaleString('en-IN')}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">GST Payable (${gstPct}%)</div><div class="text-2xl font-bold text-corp-teal">&#8377;${Math.round(gstAmt).toLocaleString('en-IN')}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Net Profit (Post-Incentive)</div><div class="text-2xl font-bold text-emerald-700">&#8377;${Math.round(netRetained).toLocaleString('en-IN')}</div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-600">
+              <span>Note: 8.33% = 1 Month CTC</span>
+              <span>Recruiter Incentive: <strong class="text-slate-900">&#8377;${Math.round(incentiveAmt).toLocaleString('en-IN')}</strong></span>
+            </div>
+          `;
+        } else {
+          const bill = parseFloat(document.getElementById('empIndBill').value) || 0;
+          const pay = parseFloat(document.getElementById('empIndPay').value) || 0;
+          const loadPct = parseFloat(document.getElementById('empIndLoad').value) || 0;
+          const months = parseFloat(document.getElementById('empIndMonths').value) || 6;
+
+          const loadedCost = pay * (1 + loadPct / 100);
+          const moSpread = bill - loadedCost;
+          const pct = bill > 0 ? (moSpread / bill) * 100 : 0;
+          const totalProfit = moSpread * months;
+
+          out.innerHTML = `
+            <div class="text-xs font-bold uppercase tracking-wider text-corp-teal border-b border-slate-200 pb-2">India Contract / C2H Staffing (INR)</div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Loaded Monthly Cost</div><div class="text-xl font-bold text-corp-navy">&#8377;${Math.round(loadedCost).toLocaleString('en-IN')}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Margin (%)</div><div class="text-xl font-bold text-corp-navy">${pct.toFixed(1)}%</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Net Spread</div><div class="text-2xl font-bold text-corp-teal">&#8377;${Math.round(moSpread).toLocaleString('en-IN')}/mo</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">${months}-Month Total Profit</div><div class="text-2xl font-bold text-emerald-700">&#8377;${Math.round(totalProfit).toLocaleString('en-IN')}</div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-600">
+              <span>Monthly Invoice (+18% GST): <strong class="text-slate-900">&#8377;${Math.round(bill * 1.18).toLocaleString('en-IN')}</strong></span>
+            </div>
+          `;
+        }
+      }
     }
 
     function copyText(txt, btn) {
