@@ -204,9 +204,9 @@
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span>Recruiter EOD Logs</span>
           </button>
-          <button onclick="switchTab('margin')" data-tab="margin" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
-            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-            <span>C2C / W2 Margin Calc</span>
+        <button onclick="switchTab('matcher')" data-tab="matcher" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span>Bulk Resume Matcher</span>
           </button>
         </nav>
       </div>
@@ -426,6 +426,11 @@
           </div>
         </section>
 
+        <!-- TAB 8: BULK RESUME MATCHER -->
+        <section id="tab-matcher" class="hidden space-y-6">
+          <div id="hqBulkMatcherMount"></div>
+        </section>
+
       </div>
     </main>
   </div>
@@ -588,16 +593,18 @@
       inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—convert into active mandates in one click.'],
       team: ['Team Roster & Access Control', 'Monitor recruiter availability and manage Recruiter Desk logins.'],
       eods: ['Recruiter Daily EOD Logs', 'Review daily calls, screenings, submittals, and interview bookings.'],
-      margin: ['C2C / W2 Margin Calculator', 'Verify hourly spreads and monthly profit across USD, INR, and AED.']
+      margin: ['C2C / W2 Margin Calculator', 'Verify hourly spreads and monthly profit across USD, INR, and AED.'],
+      matcher: ['Bulk Resume Matcher', 'Screen 5 to 100 PDF/DOCX resumes and rank the Top 5 client-ready candidates.'],
     };
 
     function switchTab(t) {
-      ['overview','mandates','pipeline','inquiries','team','eods','margin'].forEach(x => {
+      ['overview','mandates','pipeline','inquiries','team','eods','margin','matcher'].forEach(x => {
         document.getElementById('tab-' + x).classList.toggle('hidden', x !== t);
       });
       document.querySelectorAll('.sidebar-link').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
       document.getElementById('hqTitle').textContent = TAB_META[t][0];
       document.getElementById('hqSub').textContent = TAB_META[t][1];
+      if (t === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
     }
 
     function renderEverything() {
@@ -1152,6 +1159,18 @@
       const { data: { session } } = await sb.auth.getSession();
       if (session && session.user) await verifyFounder(session.user);
     })();
+  </script>
+  <script src="bulk-matcher.js"></script>
+  <script>
+    if (window.initBulkMatcher) {
+      window.initBulkMatcher({
+        containerId: 'hqBulkMatcherMount',
+        sb: sb,
+        getMandates: () => db.mandates,
+        getUserEmail: () => founder ? founder.email : '',
+        onSaved: () => loadAll()
+      });
+    }
   </script>
 </body>
 </html>
