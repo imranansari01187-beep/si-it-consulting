@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Founder HQ v2 (AI Command Cloud) | SI IT Consulting &amp; Staffing</title>
+  <title>Executive Portal | SI IT Consulting &amp; Staffing</title>
   <meta name="robots" content="noindex, nofollow" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -14,12 +14,10 @@
           colors: {
             corp: {
               navy: '#0F2156',
-              deep: '#050A1F',
+              deep: '#0B1638',
               teal: '#0E7490',
-              plum: '#86126E',
-              plumHover: '#6B0C57',
-              gold: '#D99B26',
-              ice: '#F3F6FA'
+              tealDark: '#0B5D73',
+              slateBg: '#F8FAFC'
             }
           },
           fontFamily: {
@@ -34,21 +32,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; color: #1E293B; background: #F3F6FA; }
-    .hq-bg {
-      background-color: #050A1F;
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(134, 18, 110, 0.30), transparent 46%),
-        radial-gradient(circle at 82% 82%, rgba(217, 155, 38, 0.22), transparent 46%),
-        linear-gradient(155deg, #050A1F 0%, #0F2156 58%, #04091B 100%);
-    }
-    .sidebar-link.active { background: rgba(217, 155, 38, 0.18); color: #FFFFFF; border-left: 3px solid #D99B26; }
-    .stage-badge-Sourced { background: #E2E8F0; color: #334155; }
+    body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; color: #1E293B; background: #F8FAFC; }
+    .sidebar-link { color: #CBD5E1; border-left: 3px solid transparent; }
+    .sidebar-link:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+    .sidebar-link.active { background: rgba(14, 116, 144, 0.22); color: #FFFFFF; border-left-color: #38BDF8; }
+    .stage-badge-Sourced { background: #F1F5F9; color: #334155; }
     .stage-badge-Screened { background: #E0F2FE; color: #0369A1; }
-    .stage-badge-Submitted { background: #F3E8FF; color: #7E22CE; }
-    .stage-badge-Interview { background: #FEF3C7; color: #B45309; }
-    .stage-badge-Placed { background: #DCFCE7; color: #15803D; }
-    .stage-badge-Rejected { background: #FEE2E2; color: #B91C1C; }
+    .stage-badge-Submitted { background: #EEF2FF; color: #3730A3; }
+    .stage-badge-Interview { background: #FEF3C7; color: #92400E; }
+    .stage-badge-Placed { background: #DCFCE7; color: #166534; }
+    .stage-badge-Rejected { background: #FEE2E2; color: #991B1B; }
     @media print {
       body * { visibility: hidden !important; }
       #printableScorecard, #printableScorecard * { visibility: visible !important; }
@@ -57,161 +50,217 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-corp-gold selection:text-corp-deep">
+<body class="antialiased selection:bg-corp-teal selection:text-white">
 
-  <!-- 1. FOUNDER LOGIN VIEW -->
-  <section id="loginView" class="min-h-screen hq-bg flex flex-col justify-between p-4 sm:p-8">
-    <div class="max-w-6xl mx-auto w-full flex flex-wrap items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3">
-        <svg viewBox="0 0 56 56" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#D99B26" stroke-width="2.4"/>
-          <rect x="17" y="38" width="5" height="4" rx="1" fill="#0EA5E9"/>
-          <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#D99B26"/>
-          <rect x="34" y="33" width="5" height="9" rx="1" fill="#10B981"/>
-          <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
-        </svg>
-        <div class="leading-tight">
-          <div class="text-base sm:text-lg font-extrabold tracking-tight text-white">SI IT <span class="text-amber-300 font-semibold">FOUNDER HQ</span></div>
-          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200/80">Executive Cloud Command v2</div>
+  <!-- 1. SPLIT-SCREEN CORPORATE LOGIN VIEW -->
+  <section id="loginView" class="min-h-screen grid lg:grid-cols-12 bg-white">
+    <!-- Left Corporate Brand Panel -->
+    <div class="hidden lg:flex lg:col-span-5 bg-corp-deep text-white p-12 flex-col justify-between border-r border-slate-800">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-3">
+          <svg viewBox="0 0 56 56" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#38BDF8" stroke-width="2.2"/>
+            <rect x="17" y="38" width="5" height="4" rx="1" fill="#38BDF8"/>
+            <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#0E7490"/>
+            <rect x="34" y="33" width="5" height="9" rx="1" fill="#E2E8F0"/>
+            <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
+          </svg>
+          <div class="leading-tight">
+            <div class="text-base font-extrabold tracking-tight text-white">SI IT <span class="text-sky-400 font-semibold">CONSULTING</span></div>
+            <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Global Staffing &amp; Talent</div>
+          </div>
+        </a>
+
+        <div class="mt-16 space-y-4">
+          <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Executive Workspace</div>
+          <h2 class="font-display text-3xl font-bold leading-snug text-white">Centralized Operations for Global Delivery</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Manage US IT, Dubai BIM/EPC, and Pan-India mandates, review daily recruiter performance, issue client shortlist rooms, and monitor margins from one workspace.
+          </p>
         </div>
-      </a>
-      <div class="flex items-center gap-2">
-        <a href="employee-login.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200 transition">Recruiter Desk</a>
-        <a href="client-room.html" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200 transition">Client Room</a>
-        <a href="index.html" class="px-3.5 py-2 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-[11px] font-bold text-amber-200 transition">&larr; Main Site</a>
+
+        <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+            <span>Real-time pipeline sync across all active recruiting desks</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+            <span>Zero-login Client Room publishing &amp; blind scorecard PDFs</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+            <span>Role-based access restricted to authorized Co-Founders</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-400">
+        &copy; 2026 SI IT Consulting &amp; Staffing &bull; Internal Operations
       </div>
     </div>
 
-    <div class="max-w-md mx-auto w-full my-8 bg-white rounded-2xl shadow-2xl p-7 sm:p-9 border-t-4 border-corp-gold">
-      <div class="mb-6">
-        <div class="text-[11px] font-bold uppercase tracking-widest text-corp-plum">Executive Authentication</div>
-        <h1 class="font-display text-2xl font-bold text-corp-navy mt-1">Sign In to Founder HQ</h1>
-        <p class="text-xs text-slate-500 mt-1">Authorized Co-Founders: Sohrab Ansari &amp; Imran Ansari.</p>
+    <!-- Right Clean Login Form -->
+    <div class="lg:col-span-7 flex flex-col justify-between p-6 sm:p-12 bg-slate-50/50">
+      <div class="flex items-center justify-between gap-3">
+        <a href="index.html" class="lg:hidden flex items-center gap-2.5">
+          <svg viewBox="0 0 56 56" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#38BDF8" stroke-width="2.2"/>
+            <text x="28" y="32" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
+          </svg>
+          <span class="text-sm font-extrabold text-corp-navy">SI IT CONSULTING</span>
+        </a>
+        <div class="ml-auto flex items-center gap-2 text-xs">
+          <a href="employee-login.html" class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/70 font-semibold transition">Recruiter Desk</a>
+          <a href="index.html" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy font-semibold transition">&larr; Main Website</a>
+        </div>
       </div>
-      <form onsubmit="handleFounderLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Founder Email</label>
-          <input id="hqEmail" type="email" required placeholder="imran@siitconsulting.com" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-gold focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
-          <input id="hqPassword" type="password" required placeholder="Enter founder password" class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-corp-gold focus:outline-none" />
-        </div>
-        <div id="hqError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"></div>
-        <button id="hqLoginBtn" type="submit" class="w-full py-3 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-[0.14em] shadow-md transition">
-          Unlock Founder HQ &rarr;
-        </button>
-      </form>
-    </div>
 
-    <div class="max-w-6xl mx-auto w-full text-center text-[11px] text-slate-400">
-      &copy; 2026 SI IT Consulting &amp; Staffing &bull; Founder Command Cloud
+      <div class="max-w-md mx-auto w-full my-10 bg-white rounded-2xl border border-slate-200 shadow-sm p-7 sm:p-9">
+        <div class="mb-7">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-corp-teal">Partner Sign In</div>
+          <h1 class="font-display text-2xl font-bold text-corp-navy mt-1">Sign in to Executive Portal</h1>
+          <p class="text-xs text-slate-500 mt-1.5">Authorized Co-Founders: Sohrab Ansari &amp; Imran Ansari.</p>
+        </div>
+
+        <form onsubmit="handleFounderLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Work Email</label>
+            <input id="hqEmail" type="email" required placeholder="imran@siitconsulting.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-corp-teal/30 focus:border-corp-teal focus:outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+            <input id="hqPassword" type="password" required placeholder="Enter your password" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-corp-teal/30 focus:border-corp-teal focus:outline-none transition" />
+          </div>
+          <div id="hqError" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"></div>
+          <button id="hqLoginBtn" type="submit" class="w-full py-2.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-sm font-semibold shadow-sm transition">
+            Sign In
+          </button>
+        </form>
+      </div>
+
+      <div class="text-center text-[11px] text-slate-400 lg:text-right">
+        Protected internal workspace &bull; Authorized personnel only
+      </div>
     </div>
   </section>
 
-  <!-- 2. FOUNDER HQ APP -->
+  <!-- 2. EXECUTIVE WORKSPACE APP -->
   <div id="hqApp" class="hidden min-h-screen flex flex-col lg:flex-row">
-    <aside class="w-full lg:w-64 bg-corp-deep text-slate-300 flex flex-col justify-between shrink-0 border-r border-white/10">
+    <!-- Clean Monochrome Corporate Sidebar -->
+    <aside class="w-full lg:w-64 bg-corp-deep text-slate-300 flex flex-col justify-between shrink-0 border-r border-slate-800">
       <div>
         <div class="px-5 py-4 flex items-center justify-between border-b border-white/10">
           <a href="index.html" class="flex items-center gap-2.5">
             <svg viewBox="0 0 56 56" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#D99B26" stroke-width="2.4"/>
-              <rect x="17" y="38" width="5" height="4" rx="1" fill="#0EA5E9"/>
-              <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#D99B26"/>
-              <rect x="34" y="33" width="5" height="9" rx="1" fill="#10B981"/>
+              <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#38BDF8" stroke-width="2.2"/>
+              <rect x="17" y="38" width="5" height="4" rx="1" fill="#38BDF8"/>
+              <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#0E7490"/>
+              <rect x="34" y="33" width="5" height="9" rx="1" fill="#E2E8F0"/>
               <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text>
             </svg>
             <div class="leading-tight">
-              <div class="text-sm font-extrabold text-white">FOUNDER <span class="text-amber-300">HQ v2</span></div>
-              <div class="text-[10px] font-bold uppercase tracking-widest text-emerald-300 flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Cloud
+              <div class="text-sm font-bold text-white tracking-tight">SI IT <span class="text-sky-400">Executive</span></div>
+              <div class="text-[10px] font-medium text-slate-400 flex items-center gap-1.5 mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Connected
               </div>
             </div>
           </a>
-          <button onclick="document.getElementById('hqNav').classList.toggle('hidden')" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-white">&#9776;</button>
+          <button onclick="document.getElementById('hqNav').classList.toggle('hidden')" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-white" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
         </div>
 
-        <div class="px-5 py-3.5 border-b border-white/10 bg-amber-400/10">
-          <div id="founderNameLabel" class="text-sm font-bold text-white truncate">Founder</div>
-          <div id="founderEmailLabel" class="text-[10px] text-amber-200 truncate"></div>
+        <div class="px-5 py-3.5 border-b border-white/10 bg-white/[0.03]">
+          <div id="founderNameLabel" class="text-sm font-semibold text-white truncate">Founder</div>
+          <div id="founderEmailLabel" class="text-[11px] text-slate-400 truncate"></div>
         </div>
 
-        <nav id="hqNav" class="hidden lg:block py-4 px-3 space-y-1 text-xs font-semibold">
-          <button onclick="switchTab('overview')" data-tab="overview" class="sidebar-link active w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#9889; AI Command &amp; KPIs</span>
+        <nav id="hqNav" class="hidden lg:block py-4 px-3 space-y-1 text-xs font-medium">
+          <button onclick="switchTab('overview')" data-tab="overview" class="sidebar-link active w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            <span>Executive Overview</span>
           </button>
-          <button onclick="switchTab('mandates')" data-tab="mandates" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128188; Mandates &amp; Client Rooms</span>
+          <button onclick="switchTab('mandates')" data-tab="mandates" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>Mandates &amp; Client Rooms</span>
           </button>
-          <button onclick="switchTab('pipeline')" data-tab="pipeline" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128101; Global Pipeline</span>
+          <button onclick="switchTab('pipeline')" data-tab="pipeline" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Global Pipeline</span>
           </button>
-          <button onclick="switchTab('inquiries')" data-tab="inquiries" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128233; Client Inquiries</span>
-            <span id="inqBadge" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-corp-deep text-[9px] font-extrabold">0</span>
+          <button onclick="switchTab('inquiries')" data-tab="inquiries" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>Client Inquiries</span>
+            </span>
+            <span id="inqBadge" class="px-2 py-0.5 rounded-full bg-corp-teal text-white text-[10px] font-bold">0</span>
           </button>
-          <button onclick="switchTab('team')" data-tab="team" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128100; Live Team &amp; Employees</span>
+          <button onclick="switchTab('team')" data-tab="team" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <span>Team &amp; Access</span>
           </button>
-          <button onclick="switchTab('eods')" data-tab="eods" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128221; Recruiter EOD Logs</span>
+          <button onclick="switchTab('eods')" data-tab="eods" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Recruiter EOD Logs</span>
           </button>
-          <button onclick="switchTab('margin')" data-tab="margin" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left hover:bg-white/10 transition">
-            <span>&#128176; C2C / W2 Margin Calc</span>
+          <button onclick="switchTab('margin')" data-tab="margin" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span>C2C / W2 Margin Calc</span>
           </button>
         </nav>
       </div>
 
       <div class="p-4 border-t border-white/10 space-y-2">
-        <a href="employee-login.html" class="w-full block text-center py-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-bold transition">Open Recruiter Desk</a>
-        <a href="index.html" class="w-full block text-center py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">&larr; Main Website</a>
-        <button onclick="handleFounderLogout()" class="w-full py-2 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-200 text-xs font-bold transition">Sign Out</button>
+        <a href="employee-login.html" class="w-full block text-center py-2 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold transition">Open Recruiter Desk</a>
+        <a href="index.html" class="w-full block text-center py-2 rounded-lg border border-white/15 hover:bg-white/5 text-slate-300 text-xs font-medium transition">&larr; Main Website</a>
+        <button onclick="handleFounderLogout()" class="w-full py-2 rounded-lg text-rose-300 hover:bg-rose-500/15 text-xs font-semibold transition">Sign Out</button>
       </div>
     </aside>
 
+    <!-- Main Workspace Area -->
     <main class="flex-1 min-w-0 flex flex-col">
       <header class="bg-white border-b border-slate-200 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
         <div>
-          <h1 id="hqTitle" class="font-display text-xl sm:text-2xl font-bold text-corp-navy">AI Command Brief &amp; Agency KPIs</h1>
-          <p id="hqSub" class="text-xs text-slate-500">Real-time view across US IT, Dubai BIM/EPC, and India operations.</p>
+          <h1 id="hqTitle" class="font-display text-xl sm:text-2xl font-bold text-corp-navy">Executive Overview &amp; Agency KPIs</h1>
+          <p id="hqSub" class="text-xs text-slate-500">Live operational view across US IT, Dubai BIM/EPC, and India delivery.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="generateAiBrief()" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-corp-deep text-xs font-extrabold transition">&#9889; Run Daily AI Brief</button>
-          <button onclick="openMandateModal()" class="px-4 py-2 rounded-full bg-corp-navy hover:bg-corp-plum text-white text-xs font-bold uppercase tracking-wider transition">+ New Mandate</button>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="generateAiBrief()" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Refresh Brief</button>
+          <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold shadow-sm transition">+ New Mandate</button>
         </div>
       </header>
 
-      <div class="p-5 sm:p-8 space-y-7 max-w-7xl w-full mx-auto">
+      <div class="p-5 sm:p-8 space-y-6 max-w-7xl w-full mx-auto">
 
-        <!-- TAB 1: OVERVIEW + FOUNDER DAILY AI COMMAND BRIEF -->
+        <!-- TAB 1: OVERVIEW + DAILY OPERATIONS BRIEF -->
         <section id="tab-overview" class="space-y-6">
           <div id="hqKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-          <!-- FOUNDER DAILY AI COMMAND BRIEF CARD -->
-          <div class="bg-corp-deep text-white rounded-2xl p-6 sm:p-7 shadow-lg border border-amber-400/30 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+          <!-- CLEAN LIGHT-MODE DAILY OPERATIONS BRIEF -->
+          <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
-                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300">Executive Decision Engine</div>
-                <h2 class="font-display text-lg font-bold text-white">Founder Daily AI Command Brief</h2>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-corp-teal">Daily Audit Summary</div>
+                <h2 class="font-display text-lg font-bold text-corp-navy">Operations &amp; Pipeline Brief</h2>
               </div>
-              <button onclick="generateAiBrief()" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-corp-deep text-xs font-extrabold transition">&#8635; Refresh AI Analysis</button>
+              <button onclick="generateAiBrief()" class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">Refresh Summary</button>
             </div>
-            <div id="aiBriefBox" class="grid md:grid-cols-2 gap-3.5 text-xs"></div>
+            <div id="aiBriefBox" class="grid md:grid-cols-2 gap-4 text-xs"></div>
           </div>
 
           <div class="grid lg:grid-cols-2 gap-6">
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
               <div class="flex justify-between items-center mb-4">
-                <h3 class="font-display font-bold text-corp-navy text-base">Live Team Presence</h3>
-                <button onclick="switchTab('team')" class="text-xs font-bold text-corp-teal hover:underline">Manage &rarr;</button>
+                <h3 class="font-display font-bold text-corp-navy text-base">Team Presence</h3>
+                <button onclick="switchTab('team')" class="text-xs font-semibold text-corp-teal hover:underline">Manage &rarr;</button>
               </div>
               <div id="livePresencePreview" class="space-y-2.5"></div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
               <div class="flex justify-between items-center mb-4">
                 <h3 class="font-display font-bold text-corp-navy text-base">Recent Client Room Decisions</h3>
-                <button onclick="switchTab('pipeline')" class="text-xs font-bold text-corp-teal hover:underline">All Pipeline &rarr;</button>
+                <button onclick="switchTab('pipeline')" class="text-xs font-semibold text-corp-teal hover:underline">All Pipeline &rarr;</button>
               </div>
               <div id="clientDecisionsPreview" class="space-y-2.5"></div>
             </div>
@@ -222,16 +271,16 @@
         <section id="tab-mandates" class="hidden space-y-5">
           <div class="flex flex-wrap justify-between items-center gap-3">
             <div class="text-xs text-slate-600">Every mandate automatically generates a <strong>Zero-Login Client Hiring Room Link</strong> and a <strong>Shareable Public Job URL</strong>.</div>
-            <button onclick="openMandateModal()" class="px-4 py-2 rounded-full bg-corp-navy text-white text-xs font-bold uppercase">+ Create Mandate</button>
+            <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Create Mandate</button>
           </div>
           <div id="hqMandatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
 
         <!-- TAB 3: GLOBAL PIPELINE -->
         <section id="tab-pipeline" class="hidden space-y-5">
-          <div class="flex flex-wrap gap-2">
-            <input id="hqPipeSearch" type="text" oninput="renderPipeline()" placeholder="Search candidate, skill, recruiter..." class="px-4 py-2 text-xs bg-white border border-slate-300 rounded-full" />
-            <select id="hqPipeStage" onchange="renderPipeline()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-full">
+          <div class="flex flex-wrap gap-2.5">
+            <input id="hqPipeSearch" type="text" oninput="renderPipeline()" placeholder="Search candidate, skill, recruiter..." class="px-3.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal w-64" />
+            <select id="hqPipeStage" onchange="renderPipeline()" class="px-3.5 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal">
               <option value="ALL">All Stages</option>
               <option value="Sourced">Sourced</option>
               <option value="Screened">Screened</option>
@@ -241,16 +290,16 @@
               <option value="Rejected">Rejected</option>
             </select>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 text-slate-600 uppercase text-[10px]">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider">
                   <tr>
-                    <th class="px-5 py-3">Candidate &amp; Verification</th>
-                    <th class="px-4 py-3">Mandate / Source</th>
-                    <th class="px-4 py-3">Joining Risk</th>
-                    <th class="px-4 py-3">Stage &amp; Client Decision</th>
-                    <th class="px-5 py-3 text-right">Actions</th>
+                    <th class="px-5 py-3 font-semibold">Candidate &amp; Verification</th>
+                    <th class="px-4 py-3 font-semibold">Mandate / Source</th>
+                    <th class="px-4 py-3 font-semibold">Joining Risk</th>
+                    <th class="px-4 py-3 font-semibold">Stage &amp; Client Decision</th>
+                    <th class="px-5 py-3 font-semibold text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="hqPipeBody" class="divide-y divide-slate-100"></tbody>
@@ -261,30 +310,30 @@
 
         <!-- TAB 4: CLIENT INQUIRIES INBOX -->
         <section id="tab-inquiries" class="hidden space-y-4">
-          <div class="text-xs text-slate-600">Inbound hiring briefs &amp; split-desk partnership requests submitted on <strong>index.html</strong>.</div>
+          <div class="text-xs text-slate-600">Inbound hiring briefs &amp; split-desk partnership requests submitted via the main website.</div>
           <div id="inquiriesList" class="space-y-4"></div>
         </section>
 
-        <!-- TAB 5: LIVE TEAM & MANAGE EMPLOYEES -->
+        <!-- TAB 5: TEAM & ACCESS -->
         <section id="tab-team" class="hidden grid lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
             <div class="flex justify-between items-center">
-              <h3 class="font-display font-bold text-corp-navy text-base">Team Roster &amp; Live Presence</h3>
-              <button onclick="loadAll()" class="text-xs font-bold text-corp-teal hover:underline">&#8635; Refresh</button>
+              <h3 class="font-display font-bold text-corp-navy text-base">Team Roster &amp; Status</h3>
+              <button onclick="loadAll()" class="text-xs font-semibold text-corp-teal hover:underline">Refresh</button>
             </div>
             <div id="teamRoster" class="space-y-3"></div>
           </div>
 
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <h3 class="font-display font-bold text-corp-navy text-base mb-1">Create Employee / Recruiter Account</h3>
-            <p class="text-xs text-slate-500 mb-4">Creates a live login for <code>employee-login.html</code> without logging you out.</p>
+          <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+            <h3 class="font-display font-bold text-corp-navy text-base mb-1">Add Recruiter Account</h3>
+            <p class="text-xs text-slate-500 mb-4">Issues a login for the Recruiter Desk (<code>employee-login.html</code>) without ending your session.</p>
             <form onsubmit="handleCreateEmployee(event)" class="space-y-3 text-xs">
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Full Name *</label><input type="text" name="full_name" required placeholder="e.g., Rohan Verma" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Work Email *</label><input type="email" name="email" required placeholder="rohan@siitconsulting.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Desk / Specialty *</label><input type="text" name="desk" required placeholder="US IT Recruiting / Dubai BIM Desk" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Initial Password *</label><input type="text" name="password" required value="SI@Rec2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono" /></div>
-              <div id="createEmpMsg" class="hidden rounded-lg px-3 py-2 font-semibold"></div>
-              <button id="createEmpBtn" type="submit" class="w-full py-2.5 rounded-full bg-corp-navy hover:bg-corp-teal text-white font-bold uppercase tracking-wider transition">Create Recruiter Login</button>
+              <div><label class="block font-semibold text-slate-700 mb-1">Full Name *</label><input type="text" name="full_name" required placeholder="e.g., Rohan Verma" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" /></div>
+              <div><label class="block font-semibold text-slate-700 mb-1">Work Email *</label><input type="email" name="email" required placeholder="rohan@siitconsulting.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" /></div>
+              <div><label class="block font-semibold text-slate-700 mb-1">Desk / Specialty *</label><input type="text" name="desk" required placeholder="US IT Recruiting / Dubai BIM Desk" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" /></div>
+              <div><label class="block font-semibold text-slate-700 mb-1">Initial Password *</label><input type="text" name="password" required value="SI@Rec2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono focus:outline-none focus:border-corp-teal" /></div>
+              <div id="createEmpMsg" class="hidden rounded-lg px-3 py-2 font-medium"></div>
+              <button id="createEmpBtn" type="submit" class="w-full py-2.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold transition">Create Recruiter Login</button>
             </form>
           </div>
         </section>
@@ -295,27 +344,27 @@
         </section>
 
         <!-- TAB 7: C2C / W2 MARGIN CALCULATOR -->
-        <section id="tab-margin" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <section id="tab-margin" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
           <div>
-            <h2 class="font-display text-lg font-bold text-corp-navy">Executive C2C / W2 &amp; Split-Desk Margin Calculator</h2>
-            <p class="text-xs text-slate-500">Calculate net spread after VMS/MSP fees and US W2 burden in USD, INR, and AED before signing vendor rates.</p>
+            <h2 class="font-display text-lg font-bold text-corp-navy">C2C / W2 &amp; Split-Desk Margin Calculator</h2>
+            <p class="text-xs text-slate-500">Calculate net hourly spread after VMS/MSP fees and US W2 burden in USD, INR, and AED before locking vendor rates.</p>
           </div>
           <div class="grid lg:grid-cols-12 gap-6">
             <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label class="block font-bold uppercase text-slate-600 mb-1">Contract Model</label>
-                <select id="hqCalcType" onchange="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold">
+                <label class="block font-semibold text-slate-700 mb-1">Contract Model</label>
+                <select id="hqCalcType" onchange="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
                   <option value="C2C">US C2C / Sub-Vendor (0% Burden)</option>
                   <option value="W2">US W2 (Payroll Burden Applied)</option>
                 </select>
               </div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Bill Rate ($/hr)</label><input id="hqBill" type="number" value="90" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Pay Rate ($/hr)</label><input id="hqPay" type="number" value="68" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">MSP / VMS Fee (%)</label><input id="hqVms" type="number" value="3" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">W2 Burden (%)</label><input id="hqBurden" type="number" value="15" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-              <div><label class="block font-bold uppercase text-slate-600 mb-1">Monthly Hours</label><input id="hqHrs" type="number" value="160" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+              <div><label class="block font-semibold text-slate-700 mb-1">Bill Rate ($/hr)</label><input id="hqBill" type="number" value="90" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+              <div><label class="block font-semibold text-slate-700 mb-1">Pay Rate ($/hr)</label><input id="hqPay" type="number" value="68" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+              <div><label class="block font-semibold text-slate-700 mb-1">MSP / VMS Fee (%)</label><input id="hqVms" type="number" value="3" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+              <div><label class="block font-semibold text-slate-700 mb-1">W2 Burden (%)</label><input id="hqBurden" type="number" value="15" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+              <div><label class="block font-semibold text-slate-700 mb-1">Monthly Hours</label><input id="hqHrs" type="number" value="160" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
             </div>
-            <div id="hqMarginOut" class="lg:col-span-6 bg-corp-deep text-white rounded-2xl p-6 space-y-4"></div>
+            <div id="hqMarginOut" class="lg:col-span-6 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl p-6 space-y-4"></div>
           </div>
         </section>
 
@@ -324,32 +373,32 @@
   </div>
 
   <!-- CREATE MANDATE MODAL -->
-  <div id="mandateModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border-t-4 border-corp-navy">
-      <button onclick="document.getElementById('mandateModal').classList.add('hidden')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">&times;</button>
-      <h3 class="font-display text-lg font-bold text-corp-navy mb-1">Launch New Global Mandate</h3>
-      <p class="text-xs text-slate-500 mb-4">Publishes live to Website, Recruiter Desk, and Zero-Login Client Hiring Room.</p>
+  <div id="mandateModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border border-slate-200">
+      <button onclick="document.getElementById('mandateModal').classList.add('hidden')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">&times;</button>
+      <h3 class="font-display text-lg font-bold text-corp-navy mb-1">Create New Mandate</h3>
+      <p class="text-xs text-slate-500 mb-4">Publishes to the Website Job Board, Recruiter Desk, and Zero-Login Client Hiring Room.</p>
       <form id="newMandateForm" onsubmit="handleCreateMandate(event)" class="space-y-3.5 text-xs">
         <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Mandate ID *</label><input id="mIdInput" type="text" name="id" required placeholder="SI-IT-301 or SI-ENG-205" class="w-full px-3 py-2 border border-slate-300 rounded-lg uppercase" /></div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Client Passcode (Client Room) *</label><input type="text" name="client_passcode" required value="SI2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Mandate ID *</label><input id="mIdInput" type="text" name="id" required placeholder="SI-IT-301 or SI-ENG-205" class="w-full px-3 py-2 border border-slate-300 rounded-lg uppercase" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Client Room Passcode *</label><input type="text" name="client_passcode" required value="SI2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono" /></div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Role Title *</label><input id="mTitleInput" type="text" name="title" required placeholder="Senior Revit BIM Coordinator" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Client / Prime Vendor *</label><input id="mClientInput" type="text" name="client" required placeholder="Confidential UAE EPC / US Prime" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Role Title *</label><input id="mTitleInput" type="text" name="title" required placeholder="Senior Revit BIM Coordinator" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Client / Prime Vendor *</label><input id="mClientInput" type="text" name="client" required placeholder="Confidential UAE EPC / US Prime" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
         </div>
         <div class="grid sm:grid-cols-3 gap-3">
           <div>
-            <label class="block font-bold uppercase text-slate-600 mb-1">Market *</label>
+            <label class="block font-semibold text-slate-700 mb-1">Market *</label>
             <select id="mMarketInput" name="market" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
               <option value="USA">USA</option>
               <option value="Dubai">Dubai</option>
               <option value="India">India</option>
             </select>
           </div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Division *</label><input type="text" name="division" required value="Enterprise IT" placeholder="BIM & EPC / Enterprise IT" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Division *</label><input type="text" name="division" required value="Enterprise IT" placeholder="BIM & EPC / Enterprise IT" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
           <div>
-            <label class="block font-bold uppercase text-slate-600 mb-1">Priority</label>
+            <label class="block font-semibold text-slate-700 mb-1">Priority</label>
             <select name="priority" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
               <option value="Urgent (48h SLA)">Urgent (48h SLA)</option>
               <option value="High">High</option>
@@ -358,34 +407,34 @@
           </div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Location *</label><input type="text" name="location" required placeholder="Dubai Onsite / Remote USA" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Rate / Budget *</label><input type="text" name="rate" required placeholder="$80/hr C2C / AED 18,000/mo" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Location *</label><input type="text" name="location" required placeholder="Dubai Onsite / Remote USA" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Rate / Budget *</label><input type="text" name="rate" required placeholder="$80/hr C2C / AED 18,000/mo" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Core Skills (Comma Separated) *</label><input type="text" name="skills" required placeholder="Revit BIM, AutoCAD, STAAD-Pro" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-bold uppercase text-slate-600 mb-1">Assign Recruiter</label><select id="mAssignSelect" name="assigned_to_email" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></select></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Core Skills (Comma Separated) *</label><input type="text" name="skills" required placeholder="Revit BIM, AutoCAD, STAAD-Pro" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Assign Recruiter</label><select id="mAssignSelect" name="assigned_to_email" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></select></div>
         </div>
         <div>
-          <label class="block font-bold uppercase text-slate-600 mb-1">Pre-Search Market Reality Pulse (Shown in Client Room)</label>
+          <label class="block font-semibold text-slate-700 mb-1">Market Reality Pulse (Visible in Client Room)</label>
           <textarea name="market_pulse" rows="2" placeholder="Realistic market rate range, average notice period, and expected 48-hr shortlist timeline..." class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
         </div>
-        <label class="inline-flex items-center gap-2 font-bold text-corp-navy cursor-pointer">
+        <label class="inline-flex items-center gap-2 font-medium text-slate-700 cursor-pointer">
           <input type="checkbox" name="is_public" value="true" checked class="w-4 h-4 accent-corp-navy" />
           <span>Show on Public Website Live Job Board (index.html)</span>
         </label>
-        <button id="saveMandateBtn" type="submit" class="w-full py-3 rounded-full bg-corp-navy hover:bg-corp-plum text-white font-bold uppercase tracking-wider">Publish Live Mandate</button>
+        <button id="saveMandateBtn" type="submit" class="w-full py-2.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold transition">Publish Mandate</button>
       </form>
     </div>
   </div>
 
   <!-- BLIND SCORECARD PDF MODAL -->
-  <div id="scorecardModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl relative max-h-[92vh] overflow-y-auto">
-      <div class="no-print px-6 py-3.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between sticky top-0">
+  <div id="scorecardModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-2xl w-full shadow-2xl relative max-h-[92vh] overflow-y-auto border border-slate-200">
+      <div class="no-print px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between sticky top-0">
         <div class="text-xs font-bold text-corp-navy">Executive Blind Scorecard (PDF Ready)</div>
         <div class="flex gap-2">
-          <button onclick="window.print()" class="px-4 py-1.5 rounded-full bg-corp-plum text-white text-[11px] font-bold uppercase">Save PDF</button>
-          <button onclick="document.getElementById('scorecardModal').classList.add('hidden')" class="w-7 h-7 rounded-full bg-slate-200 font-bold">&times;</button>
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">Save PDF</button>
+          <button onclick="document.getElementById('scorecardModal').classList.add('hidden')" class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 font-bold">&times;</button>
         </div>
       </div>
       <div id="printableScorecard" class="p-7 bg-white text-slate-800 space-y-5"></div>
@@ -410,13 +459,13 @@
       const err = document.getElementById('hqError');
       const btn = document.getElementById('hqLoginBtn');
       err.classList.add('hidden');
-      btn.disabled = true; btn.textContent = 'Verifying Founder...';
+      btn.disabled = true; btn.textContent = 'Signing in...';
 
       const { data, error } = await sb.auth.signInWithPassword({
         email: document.getElementById('hqEmail').value.trim().toLowerCase(),
         password: document.getElementById('hqPassword').value
       });
-      btn.disabled = false; btn.textContent = 'Unlock Founder HQ →';
+      btn.disabled = false; btn.textContent = 'Sign In';
       if (error) { err.textContent = error.message; err.classList.remove('hidden'); return; }
       await verifyFounder(data.user);
     }
@@ -426,7 +475,7 @@
       if (!prof || prof.role !== 'founder') {
         await sb.auth.signOut();
         const err = document.getElementById('hqError');
-        err.textContent = 'Access denied. Only authorized Co-Founders can enter Founder HQ.';
+        err.textContent = 'Access denied. Only authorized Co-Founders can access this portal.';
         err.classList.remove('hidden');
         return;
       }
@@ -475,13 +524,13 @@
     }
 
     const TAB_META = {
-      overview: ['AI Command Brief & Agency KPIs', 'Executive overview, stale mandate radar, conversion health, and live presence.'],
-      mandates: ['Mandates & Zero-Login Client Rooms', 'Publish jobs to index.html and copy 1-click Client Hiring Room links.'],
+      overview: ['Executive Overview & Agency KPIs', 'Live operational view across US IT, Dubai BIM/EPC, and India delivery.'],
+      mandates: ['Mandates & Client Hiring Rooms', 'Publish roles to the website and share zero-login Client Room links.'],
       pipeline: ['Global Candidate Pipeline', 'Audit SI Verified profiles, client decisions, and export Blind Scorecards.'],
-      inquiries: ['Client Hiring Inquiries Inbox', 'Direct inbound briefs from index.html—convert into active mandates in 1 click.'],
-      team: ['Live Team Presence & Employee Access', 'Monitor recruiter status live and issue new Employee Desk logins.'],
-      eods: ['Recruiter Daily EOD Reports', 'Track calls, 10-minute screenings, submittals, and interview bookings.'],
-      margin: ['Executive C2C / W2 Margin Calculator', 'Lock hourly spreads and multi-currency profit before vendor sign-off.']
+      inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—convert into active mandates in one click.'],
+      team: ['Team Roster & Access Control', 'Monitor recruiter availability and manage Recruiter Desk logins.'],
+      eods: ['Recruiter Daily EOD Logs', 'Review daily calls, screenings, submittals, and interview bookings.'],
+      margin: ['C2C / W2 Margin Calculator', 'Verify hourly spreads and monthly profit across USD, INR, and AED.']
     };
 
     function switchTab(t) {
@@ -503,25 +552,25 @@
       document.getElementById('inqBadge').textContent = newInq;
 
       document.getElementById('hqKpis').innerHTML = `
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-[11px] font-bold uppercase text-slate-500">Active Mandates</div>
-          <div class="text-3xl font-extrabold text-corp-navy mt-1">${openMandates}</div>
-          <div class="text-[11px] text-corp-teal font-semibold mt-1">${newInq} New Client Inquiries</div>
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Active Mandates</div>
+          <div class="text-3xl font-bold text-corp-navy mt-1.5">${openMandates}</div>
+          <div class="text-xs text-corp-teal font-medium mt-1">${newInq} new client inquiries</div>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-[11px] font-bold uppercase text-slate-500">Submittal &rarr; Interview</div>
-          <div class="text-3xl font-extrabold text-corp-plum mt-1">${submitted.length ? Math.round((interviews.length / submitted.length) * 100) : 0}%</div>
-          <div class="text-[11px] text-slate-500 mt-1">${interviews.length} Interviews / ${submitted.length} Submittals</div>
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Submittal to Interview</div>
+          <div class="text-3xl font-bold text-corp-navy mt-1.5">${submitted.length ? Math.round((interviews.length / submitted.length) * 100) : 0}%</div>
+          <div class="text-xs text-slate-500 mt-1">${interviews.length} interviews / ${submitted.length} submittals</div>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-[11px] font-bold uppercase text-emerald-700">SI Verified Ratio</div>
-          <div class="text-3xl font-extrabold text-emerald-600 mt-1">${db.pipeline.length ? Math.round((verified.length / db.pipeline.length) * 100) : 0}%</div>
-          <div class="text-[11px] text-slate-500 mt-1">${verified.length} / ${db.pipeline.length} Anti-Proxy Verified</div>
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">SI Verified Ratio</div>
+          <div class="text-3xl font-bold text-emerald-700 mt-1.5">${db.pipeline.length ? Math.round((verified.length / db.pipeline.length) * 100) : 0}%</div>
+          <div class="text-xs text-slate-500 mt-1">${verified.length} of ${db.pipeline.length} verified</div>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-[11px] font-bold uppercase text-amber-700">Team Live Now</div>
-          <div class="text-3xl font-extrabold text-amber-600 mt-1">${onlineTeam.length}</div>
-          <div class="text-[11px] text-slate-500 mt-1">Active on Recruiter Desk</div>
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Team Active Now</div>
+          <div class="text-3xl font-bold text-corp-teal mt-1.5">${onlineTeam.length}</div>
+          <div class="text-xs text-slate-500 mt-1">Online on Recruiter Desk</div>
         </div>
       `;
 
@@ -534,53 +583,42 @@
       renderEods();
     }
 
-    // =========================================================================
-    // FOUNDER DAILY AI COMMAND BRIEF (EXECUTIVE AUDIT ENGINE)
-    // =========================================================================
+    // DAILY OPERATIONS AUDIT BRIEF
     function generateAiBrief() {
-      // 1. Stale mandates (0 pipeline profiles or 0 submitted)
       const zeroMove = db.mandates.filter(m => !db.pipeline.some(c => c.mandate_id === m.id));
       const noSub = db.mandates.filter(m => !db.pipeline.some(c => c.mandate_id === m.id && ['Submitted','Interview','Placed'].includes(c.stage)));
-
-      // 2. Joining risk alerts (Red or Amber in Submitted/Interview)
       const riskCands = db.pipeline.filter(c => ['Red','Amber'].includes(c.joining_risk) && ['Submitted','Interview'].includes(c.stage));
-
-      // 3. Unverified submittals warning
       const unverifiedSubs = db.pipeline.filter(c => !c.si_verified && ['Submitted','Interview'].includes(c.stage));
-
-      // 4. Recruiter conversion & EOD check
       const today = new Date().toISOString().slice(0,10);
       const todayLogs = db.logs.filter(l => l.log_date === today);
       const totalCallsToday = todayLogs.reduce((a, b) => a + (b.calls || 0), 0);
       const totalSubsToday = todayLogs.reduce((a, b) => a + (b.submittals || 0), 0);
-
-      // 5. Client Room approvals waiting for scheduling
       const approvedCands = db.pipeline.filter(c => c.client_decision === 'Approved for Interview');
 
       document.getElementById('aiBriefBox').innerHTML = `
-        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-          <div class="text-[10px] font-extrabold uppercase text-amber-300">1. Mandate Bottleneck Radar</div>
-          <p class="text-slate-200 leading-relaxed">${zeroMove.length
-            ? `<strong>${zeroMove.length} mandate(s) have ZERO candidates sourced:</strong> ${esc(zeroMove.slice(0,3).map(m => m.id).join(', '))}. Total <strong>${noSub.length}</strong> mandate(s) still awaiting first client submittal.`
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 border-l-4 border-l-amber-500 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700">1. Mandate Coverage</div>
+          <p class="text-slate-600 leading-relaxed">${zeroMove.length
+            ? `<strong class="text-slate-900">${zeroMove.length} mandate(s) have zero candidates sourced:</strong> ${esc(zeroMove.slice(0,3).map(m => m.id).join(', '))}. Total <strong class="text-slate-900">${noSub.length}</strong> mandate(s) still awaiting first client submittal.`
             : `All ${db.mandates.length} active mandates have candidates moving in pipeline.`}</p>
         </div>
-        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-          <div class="text-[10px] font-extrabold uppercase text-rose-300">2. Offer Drop-Off &amp; Risk Alerts</div>
-          <p class="text-slate-200 leading-relaxed">${riskCands.length
-            ? `<strong>${riskCands.length} active submittal(s) flagged Amber/Red Joining Risk:</strong> ${esc(riskCands.slice(0,3).map(c => c.candidate_name + ' (' + c.joining_risk + ')').join(', '))}. Schedule retention check-in before offer stage.`
-            : `Clean risk sheet—no active Submitted/Interview candidates flagged Red or Amber.`}</p>
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 border-l-4 border-l-rose-500 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700">2. Joining Risk Alerts</div>
+          <p class="text-slate-600 leading-relaxed">${riskCands.length
+            ? `<strong class="text-slate-900">${riskCands.length} active submittal(s) flagged Amber/Red:</strong> ${esc(riskCands.slice(0,3).map(c => c.candidate_name + ' (' + c.joining_risk + ')').join(', '))}. Schedule a retention check-in before offer stage.`
+            : `Clean risk sheet—no active Submitted or Interview candidates flagged Red or Amber.`}</p>
         </div>
-        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-          <div class="text-[10px] font-extrabold uppercase text-sky-300">3. Today&rsquo;s Recruiter Execution (${today})</div>
-          <p class="text-slate-200 leading-relaxed">${todayLogs.length
-            ? `<strong>${todayLogs.length} EOD report(s) logged today:</strong> ${totalCallsToday} total calls, ${totalSubsToday} client submittals. Check EOD Logs tab for individual ratios.`
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 border-l-4 border-l-corp-teal space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700">3. Today&rsquo;s Recruiter Execution (${today})</div>
+          <p class="text-slate-600 leading-relaxed">${todayLogs.length
+            ? `<strong class="text-slate-900">${todayLogs.length} EOD report(s) logged today:</strong> ${totalCallsToday} total calls, ${totalSubsToday} client submittals. Check EOD Logs for individual ratios.`
             : `No EOD reports submitted yet for today (${today}). Remind active recruiters before shift close.`}</p>
         </div>
-        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-          <div class="text-[10px] font-extrabold uppercase text-emerald-300">4. Anti-Proxy &amp; Client Room Action</div>
-          <p class="text-slate-200 leading-relaxed"><strong>${approvedCands.length}</strong> candidate(s) approved in Live Client Rooms. ${unverifiedSubs.length
-            ? `<span class="text-amber-300 font-bold">Warning: ${unverifiedSubs.length} submitted profile(s) missing SI Verified badge.</span>`
-            : `100% of active submittals meet SI Verified quality standards.`}</p>
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-600 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700">4. Quality &amp; Client Room Status</div>
+          <p class="text-slate-600 leading-relaxed"><strong class="text-slate-900">${approvedCands.length}</strong> candidate(s) approved in Client Rooms. ${unverifiedSubs.length
+            ? `<span class="text-amber-700 font-semibold">Action needed: ${unverifiedSubs.length} submitted profile(s) pending SI Verification.</span>`
+            : `All active submittals meet SI Verified quality standards.`}</p>
         </div>
       `;
     }
@@ -588,23 +626,26 @@
     function renderOverviewCards() {
       const staff = db.profiles.filter(p => p.role !== 'candidate');
       document.getElementById('livePresencePreview').innerHTML = staff.map(p => {
-        const dot = p.active_status === 'Online' ? '&#128994;' : (p.active_status === 'On Call' ? '&#128309;' : (p.active_status === 'Break' ? '&#128993;' : '&#9898;'));
-        return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
-          <div><div class="font-bold text-corp-navy">${esc(p.full_name)} <span class="text-[10px] text-slate-400">(${esc(p.role)})</span></div><div class="text-[10px] text-slate-500">${esc(p.desk || p.email)}</div></div>
-          <div class="text-right"><div class="font-bold text-[11px]">${dot} ${esc(p.active_status || 'Offline')}</div><div class="text-[10px] text-slate-400">${esc(p.last_active || '')}</div></div>
+        const dotClass = p.active_status === 'Online' ? 'bg-emerald-500' : (p.active_status === 'On Call' ? 'bg-sky-500' : (p.active_status === 'Break' ? 'bg-amber-400' : 'bg-slate-300'));
+        return `<div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+          <div><div class="font-semibold text-corp-navy">${esc(p.full_name)} <span class="text-[10px] font-normal text-slate-400 capitalize">(${esc(p.role)})</span></div><div class="text-[11px] text-slate-500">${esc(p.desk || p.email)}</div></div>
+          <div class="text-right">
+            <div class="font-semibold text-[11px] text-slate-700 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${dotClass}"></span>${esc(p.active_status || 'Offline')}</div>
+            <div class="text-[10px] text-slate-400">${esc(p.last_active || '')}</div>
+          </div>
         </div>`;
-      }).join('') || '<div class="text-xs text-slate-400">No staff yet.</div>';
+      }).join('') || '<div class="text-xs text-slate-400">No staff profiles yet.</div>';
 
       const decs = db.pipeline.filter(c => c.client_decision && c.client_decision !== 'Pending').slice(0, 5);
       document.getElementById('clientDecisionsPreview').innerHTML = decs.map(c => `
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1">
           <div class="flex justify-between items-center">
             <strong class="text-corp-navy">${esc(c.candidate_name)} (${esc(c.mandate_id)})</strong>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.client_decision === 'Approved for Interview' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">${esc(c.client_decision)}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${c.client_decision === 'Approved for Interview' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${esc(c.client_decision)}</span>
           </div>
           <div class="text-[11px] text-slate-600">${esc(c.client_feedback || 'No client note')}</div>
         </div>
-      `).join('') || '<div class="text-xs text-slate-400 py-6 text-center">No Client Room approvals/rejections yet. Share a Client Room link from the Mandates tab!</div>';
+      `).join('') || '<div class="text-xs text-slate-400 py-8 text-center">No Client Room approvals or rejections yet. Share a Client Room link from the Mandates tab.</div>';
     }
 
     function renderMandates() {
@@ -615,24 +656,24 @@
         const count = db.pipeline.filter(c => c.mandate_id === m.id).length;
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-corp-navy p-5 shadow-sm flex flex-col justify-between space-y-4 text-xs">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4 text-xs">
             <div>
-              <div class="flex justify-between items-center mb-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-corp-navy font-bold text-[10px]">${esc(m.id)} &bull; ${esc(m.market)}</span>
-                <span class="text-[10px] font-bold ${m.is_public ? 'text-emerald-700' : 'text-slate-400'}">${m.is_public ? 'Public on Site' : 'Private'}</span>
+              <div class="flex justify-between items-center mb-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-slate-100 text-corp-navy font-semibold text-[10px]">${esc(m.id)} &bull; ${esc(m.market)}</span>
+                <span class="text-[10px] font-semibold ${m.is_public ? 'text-emerald-700' : 'text-slate-400'}">${m.is_public ? 'Public on Site' : 'Private'}</span>
               </div>
               <h3 class="font-display font-bold text-corp-navy text-sm">${esc(m.title)}</h3>
-              <div class="text-[11px] text-slate-500 mt-0.5">${esc(m.client)} &bull; ${esc(m.location)}</div>
-              <div class="font-bold text-corp-teal mt-1">${esc(m.rate)} &bull; <span class="text-corp-navy">${count} in Pipeline</span></div>
-              <div class="mt-2.5 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px]">
-                <strong>Client Room Passcode:</strong> <code class="font-mono font-bold text-corp-navy">${esc(code)}</code>
+              <div class="text-[11px] text-slate-500 mt-1">${esc(m.client)} &bull; ${esc(m.location)}</div>
+              <div class="font-semibold text-corp-teal mt-1.5">${esc(m.rate)} &bull; <span class="text-slate-700">${count} in Pipeline</span></div>
+              <div class="mt-3 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+                Client Room Passcode: <code class="font-mono font-bold text-corp-navy ml-1">${esc(code)}</code>
               </div>
             </div>
             <div class="pt-3 border-t border-slate-100 space-y-2">
-              <button onclick="copyUrl('${esc(clientRoomUrl)}', this)" class="w-full py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-corp-deep font-extrabold text-[11px] transition">&#128279; Copy 1-Click Client Room Link</button>
-              <div class="flex gap-1.5">
-                <button onclick="copyUrl('${esc(publicJobUrl)}', this)" class="flex-1 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-corp-navy font-bold text-[10px]">Copy Public Job URL</button>
-                <a href="${esc(clientRoomUrl)}" target="_blank" class="px-3 py-1.5 rounded-full bg-corp-navy text-white font-bold text-[10px]">Preview</a>
+              <button onclick="copyUrl('${esc(clientRoomUrl)}', this)" class="w-full py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold text-[11px] transition">Copy Client Room Link</button>
+              <div class="flex gap-2">
+                <button onclick="copyUrl('${esc(publicJobUrl)}', this)" class="flex-1 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] transition">Copy Job URL</button>
+                <a href="${esc(clientRoomUrl)}" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-corp-navy font-semibold text-[11px] transition">Preview</a>
               </div>
             </div>
           </div>
@@ -649,98 +690,96 @@
       );
 
       document.getElementById('hqPipeBody').innerHTML = list.map(c => `
-        <tr class="hover:bg-slate-50 align-top">
+        <tr class="hover:bg-slate-50/80 align-top">
           <td class="px-5 py-4">
-            <div class="flex items-center gap-1.5 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
               <strong class="text-corp-navy">${esc(c.candidate_name)}</strong>
-              ${c.si_verified ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-bold">&#9989; SI Verified</span>' : '<button onclick="verifyCandidate(\''+esc(c.id)+'\')" class="px-2 py-0.5 rounded-full bg-slate-200 hover:bg-emerald-100 text-slate-700 text-[9px] font-bold">Mark SI Verified</button>'}
+              ${c.si_verified ? '<span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold">SI Verified</span>' : '<button onclick="verifyCandidate(\''+esc(c.id)+'\')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-emerald-50 text-slate-600 text-[10px] font-semibold transition">Verify Profile</button>'}
             </div>
-            <div class="text-[11px] text-slate-500">${esc(c.candidate_email)} &bull; ${esc(c.candidate_phone)}</div>
-            <div class="flex gap-1.5 mt-1">
-              ${c.resume_url ? `<a href="${esc(c.resume_url)}" target="_blank" class="text-[10px] font-bold text-emerald-700 underline">Resume PDF</a>` : ''}
-              ${c.video_intro_url ? `<a href="${esc(c.video_intro_url)}" target="_blank" class="text-[10px] font-bold text-sky-700 underline">60s Video</a>` : ''}
+            <div class="text-[11px] text-slate-500 mt-0.5">${esc(c.candidate_email)} &bull; ${esc(c.candidate_phone)}</div>
+            <div class="flex gap-3 mt-1.5">
+              ${c.resume_url ? `<a href="${esc(c.resume_url)}" target="_blank" class="text-[11px] font-semibold text-corp-teal hover:underline">Resume PDF</a>` : ''}
+              ${c.video_intro_url ? `<a href="${esc(c.video_intro_url)}" target="_blank" class="text-[11px] font-semibold text-corp-navy hover:underline">60s Video</a>` : ''}
             </div>
           </td>
           <td class="px-4 py-4">
-            <div class="font-bold text-slate-800">${esc(c.mandate_id)}</div>
-            <div class="text-[11px] text-corp-teal font-semibold">${esc(c.expected_rate)}</div>
+            <div class="font-semibold text-slate-800">${esc(c.mandate_id)}</div>
+            <div class="text-[11px] text-corp-teal font-medium">${esc(c.expected_rate)}</div>
             <div class="text-[10px] text-slate-400">${esc(c.source || c.recruiter_email || '')}</div>
           </td>
           <td class="px-4 py-4">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.joining_risk === 'Red' ? 'bg-red-100 text-red-700' : (c.joining_risk === 'Amber' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800')}">${esc(c.joining_risk || 'Green')}</span>
-            <div class="text-[10px] text-slate-500 mt-0.5 max-w-[160px]">${esc(c.risk_notes || '')}</div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-semibold ${c.joining_risk === 'Red' ? 'bg-rose-100 text-rose-700' : (c.joining_risk === 'Amber' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800')}">${esc(c.joining_risk || 'Green')}</span>
+            <div class="text-[10px] text-slate-500 mt-1 max-w-[160px]">${esc(c.risk_notes || '')}</div>
           </td>
-          <td class="px-4 py-4 space-y-1">
-            <select onchange="updateCandStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded-full text-[10px] font-bold stage-badge-${esc(c.stage)}">
+          <td class="px-4 py-4 space-y-1.5">
+            <select onchange="updateCandStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded text-[11px] font-semibold stage-badge-${esc(c.stage)}">
               ${['Sourced','Screened','Submitted','Interview','Placed','Rejected'].map(x => `<option value="${x}" ${c.stage === x ? 'selected' : ''}>${x}</option>`).join('')}
             </select>
-            ${c.client_decision && c.client_decision !== 'Pending' ? `<div class="text-[10px] font-bold ${c.client_decision === 'Approved for Interview' ? 'text-emerald-700' : 'text-red-600'}">Client: ${esc(c.client_decision)}</div>` : ''}
+            ${c.client_decision && c.client_decision !== 'Pending' ? `<div class="text-[10px] font-semibold ${c.client_decision === 'Approved for Interview' ? 'text-emerald-700' : 'text-rose-600'}">Client: ${esc(c.client_decision)}</div>` : ''}
           </td>
           <td class="px-5 py-4 text-right">
-            <button onclick="openScorecard('${esc(c.id)}')" class="px-3 py-1.5 rounded-full bg-corp-navy text-white text-[10px] font-bold uppercase">Blind PDF</button>
+            <button onclick="openScorecard('${esc(c.id)}')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold transition">Blind PDF</button>
           </td>
         </tr>
-      `).join('') || '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No candidates yet.</td></tr>';
+      `).join('') || '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No candidates in pipeline yet.</td></tr>';
     }
 
     function renderInquiries() {
       document.getElementById('inquiriesList').innerHTML = db.inquiries.map(i => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap justify-between items-start gap-4 text-xs">
-          <div class="space-y-1 max-w-2xl">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-wrap justify-between items-start gap-4 text-xs">
+          <div class="space-y-1.5 max-w-2xl">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">${esc(i.status)}</span>
+              <span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-corp-teal font-semibold text-[10px]">${esc(i.status)}</span>
               <strong class="text-corp-navy text-sm">${esc(i.company_name)}</strong>
               <span class="text-slate-500">&bull; ${esc(i.market)} &bull; ${esc(i.hiring_model)}</span>
             </div>
-            <div class="text-slate-600">Contact: <strong>${esc(i.contact_name)}</strong> (<a href="mailto:${esc(i.contact_email)}" class="text-corp-teal underline">${esc(i.contact_email)}</a>)</div>
-            <p class="text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100 mt-2">${esc(i.role_details)}</p>
+            <div class="text-slate-600">Contact: <strong>${esc(i.contact_name)}</strong> (<a href="mailto:${esc(i.contact_email)}" class="text-corp-teal hover:underline">${esc(i.contact_email)}</a>)</div>
+            <p class="text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-200/70 mt-2 whitespace-pre-line">${esc(i.role_details)}</p>
           </div>
           <div class="flex flex-col gap-2">
-            <button onclick="convertInquiryToMandate('${esc(i.id)}')" class="px-4 py-2 rounded-full bg-corp-navy hover:bg-corp-plum text-white font-bold text-[11px]">Convert to Mandate &rarr;</button>
-            ${i.status === 'New' ? `<button onclick="markInquiryReviewed('${esc(i.id)}')" class="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[10px]">Mark Reviewed</button>` : ''}
+            <button onclick="convertInquiryToMandate('${esc(i.id)}')" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold text-xs transition">Convert to Mandate &rarr;</button>
+            ${i.status === 'New' ? `<button onclick="markInquiryReviewed('${esc(i.id)}')" class="px-4 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-semibold text-[11px] transition">Mark Reviewed</button>` : ''}
           </div>
         </div>
-      `).join('') || '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-400">No website inquiries submitted yet.</div>';
+      `).join('') || '<div class="bg-white rounded-xl border border-slate-200 p-10 text-center text-xs text-slate-400">No website inquiries submitted yet.</div>';
     }
 
     function renderTeam() {
       const staff = db.profiles.filter(p => p.role !== 'candidate');
       document.getElementById('teamRoster').innerHTML = staff.map(p => `
-        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div>
-            <div class="font-bold text-corp-navy">${esc(p.full_name)} <span class="px-2 py-0.5 rounded-full bg-white border text-[9px] uppercase">${esc(p.role)}</span></div>
-            <div class="text-[11px] text-slate-500">${esc(p.email)} &bull; ${esc(p.desk || 'General Desk')}</div>
-            <div class="text-[10px] text-corp-teal font-semibold mt-0.5">Status: ${esc(p.active_status || 'Offline')} ${p.last_active ? '(' + esc(p.last_active) + ')' : ''}</div>
+            <div class="font-semibold text-corp-navy">${esc(p.full_name)} <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-medium text-slate-600 capitalize ml-1">${esc(p.role)}</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${esc(p.email)} &bull; ${esc(p.desk || 'General Desk')}</div>
+            <div class="text-[11px] text-corp-teal font-medium mt-0.5">Status: ${esc(p.active_status || 'Offline')} ${p.last_active ? '(' + esc(p.last_active) + ')' : ''}</div>
           </div>
           ${p.role !== 'founder' ? `
-            <button onclick="toggleAccount('${esc(p.id)}', ${!p.account_enabled})" class="px-3.5 py-1.5 rounded-full text-[10px] font-bold ${p.account_enabled ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">
+            <button onclick="toggleAccount('${esc(p.id)}', ${!p.account_enabled})" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold ${p.account_enabled ? 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100' : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'} transition">
               ${p.account_enabled ? 'Suspend Login' : 'Re-Enable Login'}
             </button>
-          ` : '<span class="text-[10px] font-bold text-amber-700">Co-Founder</span>'}
+          ` : '<span class="text-[11px] font-semibold text-slate-500">Co-Founder</span>'}
         </div>
       `).join('');
     }
 
     function renderEods() {
       document.getElementById('hqEodsList').innerHTML = db.logs.map(l => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm text-xs">
-          <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm text-xs">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-2.5">
             <div><strong class="text-corp-navy text-sm">${esc(l.recruiter_name)}</strong> <span class="text-slate-400">&bull; ${esc(l.log_date)}</span></div>
-            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
-              <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-corp-navy">Calls: ${l.calls}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-corp-teal">Screened: ${l.screened}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-corp-plum">Submittals: ${l.submittals}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Interviews: ${l.interviews}</span>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+              <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">Calls: ${l.calls}</span>
+              <span class="px-2.5 py-0.5 rounded bg-sky-50 text-corp-teal">Screened: ${l.screened}</span>
+              <span class="px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-800">Submittals: ${l.submittals}</span>
+              <span class="px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800">Interviews: ${l.interviews}</span>
             </div>
           </div>
-          <p class="text-slate-600">${esc(l.notes)}</p>
+          <p class="text-slate-600 leading-relaxed">${esc(l.notes)}</p>
         </div>
-      `).join('') || '<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-xs text-slate-400">No EOD logs submitted yet.</div>';
+      `).join('') || '<div class="bg-white rounded-xl border border-slate-200 p-10 text-center text-xs text-slate-400">No EOD logs submitted yet.</div>';
     }
 
-    // =========================================================================
     // MUTATIONS
-    // =========================================================================
     function openMandateModal(prefill = null) {
       const sel = document.getElementById('mAssignSelect');
       const staff = db.profiles.filter(p => p.role !== 'candidate');
@@ -775,7 +814,7 @@
         market_pulse: (fd.market_pulse || '').trim(),
         is_public: fd.is_public === 'true'
       });
-      btn.disabled = false; btn.textContent = 'Publish Live Mandate';
+      btn.disabled = false; btn.textContent = 'Publish Mandate';
       if (error) return alert('Error: ' + error.message);
       document.getElementById('mandateModal').classList.add('hidden');
       await loadAll();
@@ -785,13 +824,12 @@
       e.preventDefault();
       const btn = document.getElementById('createEmpBtn');
       const msg = document.getElementById('createEmpMsg');
-      btn.disabled = true; btn.textContent = 'Provisioning Account...';
+      btn.disabled = true; btn.textContent = 'Creating account...';
       msg.classList.add('hidden');
 
       const fd = Object.fromEntries(new FormData(e.target).entries());
       const email = fd.email.trim().toLowerCase();
 
-      // Secondary non-persisting client so Founder stays logged in!
       const tempSb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
         auth: { persistSession: false, autoRefreshToken: false }
       });
@@ -804,7 +842,7 @@
 
       if (error) {
         btn.disabled = false; btn.textContent = 'Create Recruiter Login';
-        msg.className = 'rounded-lg px-3 py-2 font-semibold bg-red-50 text-red-700 border border-red-200';
+        msg.className = 'rounded-lg px-3 py-2 font-medium bg-rose-50 text-rose-700 border border-rose-200';
         msg.textContent = error.message;
         msg.classList.remove('hidden');
         return;
@@ -824,8 +862,8 @@
 
       btn.disabled = false; btn.textContent = 'Create Recruiter Login';
       e.target.reset();
-      msg.className = 'rounded-lg px-3 py-2 font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
-      msg.textContent = `Recruiter login created for ${email}! They can now sign in at employee-login.html.`;
+      msg.className = 'rounded-lg px-3 py-2 font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+      msg.textContent = `Recruiter login created for ${email}. They can now sign in at employee-login.html.`;
       msg.classList.remove('hidden');
       await loadAll();
     }
@@ -867,7 +905,7 @@
             <div class="text-xl font-extrabold text-corp-navy">SI IT <span class="text-corp-teal">CONSULTING &amp; STAFFING</span></div>
             <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Executive Blind Submittal Scorecard</div>
           </div>
-          <div>${c.si_verified ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">&#9989; SI Verified</span>' : '<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">Screened</span>'}</div>
+          <div>${c.si_verified ? '<span class="px-3 py-1 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">SI Verified</span>' : '<span class="px-3 py-1 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">Screened</span>'}</div>
         </div>
         <div class="grid sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
           <div><span class="text-[10px] text-slate-500 uppercase font-bold block">Candidate (Blind)</span><strong class="text-corp-navy text-sm">${esc(safeName)}</strong></div>
@@ -903,16 +941,16 @@
       const moUsd = spread * hrs;
 
       document.getElementById('hqMarginOut').innerHTML = `
-        <div class="text-xs font-bold uppercase text-amber-300 border-b border-white/15 pb-2">${type} Executive Spread</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-corp-teal border-b border-slate-200 pb-2">${type} Spread Summary</div>
         <div class="grid grid-cols-2 gap-4">
-          <div><div class="text-[10px] text-slate-400 uppercase">Net Bill (Post-VMS)</div><div class="text-xl font-extrabold">$${netBill.toFixed(2)}/hr</div></div>
-          <div><div class="text-[10px] text-slate-400 uppercase">Loaded Cost</div><div class="text-xl font-extrabold">$${cost.toFixed(2)}/hr</div></div>
-          <div><div class="text-[10px] text-amber-300 uppercase">Hourly Margin</div><div class="text-2xl font-extrabold text-amber-300">$${spread.toFixed(2)}/hr (${pct.toFixed(1)}%)</div></div>
-          <div><div class="text-[10px] text-emerald-300 uppercase">Monthly Profit</div><div class="text-2xl font-extrabold text-emerald-300">$${moUsd.toFixed(0)}</div></div>
+          <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Net Bill (Post-VMS)</div><div class="text-xl font-bold text-corp-navy">$${netBill.toFixed(2)}/hr</div></div>
+          <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Loaded Cost</div><div class="text-xl font-bold text-corp-navy">$${cost.toFixed(2)}/hr</div></div>
+          <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Hourly Margin</div><div class="text-2xl font-bold text-corp-teal">$${spread.toFixed(2)}/hr (${pct.toFixed(1)}%)</div></div>
+          <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Profit</div><div class="text-2xl font-bold text-emerald-700">$${moUsd.toFixed(0)}</div></div>
         </div>
-        <div class="pt-3 border-t border-white/15 flex justify-between text-[11px] text-slate-300">
-          <span>INR: <strong>&#8377;${Math.round(moUsd * 84.5).toLocaleString('en-IN')}/mo</strong></span>
-          <span>AED: <strong>AED ${Math.round(moUsd * 3.67).toLocaleString()}/mo</strong></span>
+        <div class="pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-600">
+          <span>INR: <strong class="text-slate-900">&#8377;${Math.round(moUsd * 84.5).toLocaleString('en-IN')}/mo</strong></span>
+          <span>AED: <strong class="text-slate-900">AED ${Math.round(moUsd * 3.67).toLocaleString()}/mo</strong></span>
         </div>
       `;
     }
@@ -920,7 +958,7 @@
     function copyUrl(url, btn) {
       navigator.clipboard.writeText(url).then(() => {
         const old = btn.textContent;
-        btn.textContent = 'Copied ✓';
+        btn.textContent = 'Copied';
         setTimeout(() => btn.textContent = old, 1600);
       });
     }
