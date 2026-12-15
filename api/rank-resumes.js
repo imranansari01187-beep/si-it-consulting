@@ -116,7 +116,7 @@ Return STRICT JSON matching this exact schema:
 
     const sorted = parsed.results
       .sort((a, b) => (Number(b.overallScore) || 0) - (Number(a.overallScore) || 0))
-      .slice(0, 5)
+      .slice(0, 10)
       .map((item, idx) => ({ ...item, rank: idx + 1 }));
 
     return res.status(200).json({
