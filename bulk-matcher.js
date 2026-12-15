@@ -111,7 +111,7 @@
   }
 
   function buildLocalFallbackResults(rankedDocs, roleTitle, location) {
-    return rankedDocs.slice(0, 5).map((doc, idx) => {
+    return rankedDocs.slice(0, 10).map((doc, idx) => {
       const emailMatch = doc.text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
       const phoneMatch = doc.text.match(/(\+?\d[\d\s\-()]{8,}\d)/);
       const yrsMatch = doc.text.match(/(\d{1,2})\+?\s*(years|yrs)/i);
