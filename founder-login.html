@@ -103,7 +103,7 @@
           <div id="founderNameLabel" class="text-sm font-semibold text-white truncate">Founder</div>
           <div id="founderEmailLabel" class="text-[11px] text-slate-400 truncate"></div>
         </div>
-       <nav id="hqNav" class="hidden lg:block py-4 px-3 space-y-1 text-xs font-medium">
+        <nav id="hqNav" class="hidden lg:block py-4 px-3 space-y-1 text-xs font-medium">
           <button onclick="switchTab('overview')" data-tab="overview" class="sidebar-link active w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
             <span>Executive Overview</span>
@@ -138,6 +138,10 @@
           <button onclick="switchTab('matcher')" data-tab="matcher" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
             <span>Bulk Resume Matcher</span>
+          </button>
+          <button onclick="switchTab('chat')" data-tab="chat" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            <span>Team Chat</span>
           </button>
         </nav>
       </div>
@@ -299,6 +303,9 @@
 
         <!-- TAB 8: BULK RESUME MATCHER -->
         <section id="tab-matcher" class="hidden space-y-6"><div id="hqBulkMatcherMount"></div></section>
+
+        <!-- TAB 9: TEAM CHAT -->
+        <section id="tab-chat" class="hidden space-y-6"><div id="hqChatMount"></div></section>
       </div>
     </main>
   </div>
@@ -427,6 +434,7 @@
       document.getElementById('founderNameLabel').textContent = prof.full_name;
       document.getElementById('founderEmailLabel').textContent = prof.email;
       await loadAll(); calcHqMargin(); setupRealtime();
+      if (window.refreshWorkspaceChat) window.refreshWorkspaceChat();
     }
 
     async function handleFounderLogout() {
@@ -468,11 +476,12 @@
       team: ['Team Roster & Access Control', 'Monitor recruiter availability and manage Recruiter Desk logins.'],
       eods: ['Recruiter Daily EOD Logs', 'Review daily calls, screenings, submittals, and interview bookings.'],
       margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and placement fees across USA (USD), Dubai (AED), and India (INR).'],
-      matcher: ['Bulk Resume Matcher', 'Screen 5 to 100 PDF/DOCX resumes and rank the Top 5 client-ready candidates.']
+      matcher: ['Bulk Resume Matcher', 'Screen 5 to 100 PDF/DOCX resumes and rank the Top 10 client-ready candidates.'],
+      chat: ['Team Chat & Channels', 'Real-time internal messaging, group channels, and archived discussions.']
     };
 
     function switchTab(t) {
-      ['overview','mandates','pipeline','inquiries','team','eods','margin','matcher'].forEach(x => {
+      ['overview','mandates','pipeline','inquiries','team','eods','margin','matcher','chat'].forEach(x => {
         const el = document.getElementById('tab-' + x);
         if (el) el.classList.toggle('hidden', x !== t);
       });
@@ -480,6 +489,7 @@
       if (TAB_META[t]) { document.getElementById('hqTitle').textContent = TAB_META[t][0]; document.getElementById('hqSub').textContent = TAB_META[t][1]; }
       if (t === 'margin') calcHqMargin();
       if (t === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
+      if (t === 'chat' && window.refreshWorkspaceChat) window.refreshWorkspaceChat();
     }
 
     function renderEverything() {
@@ -836,6 +846,12 @@
   <script>
     if (window.initBulkMatcher) {
       window.initBulkMatcher({ containerId: 'hqBulkMatcherMount', sb: sb, getMandates: () => db.mandates, getUserEmail: () => founder ? founder.email : '', onSaved: () => loadAll() });
+    }
+  </script>
+  <script src="workspace-chat.js"></script>
+  <script>
+    if (window.initWorkspaceChat) {
+      window.initWorkspaceChat({ containerId: 'hqChatMount', sb: sb, getUser: () => founder });
     }
   </script>
 </body>
