@@ -148,6 +148,10 @@
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
             <span>Bulk Resume Matcher</span>
           </button>
+          <button onclick="switchSection('chat')" data-sec="chat" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            <span>Team Chat</span>
+          </button>
         </nav>
       </div>
 
@@ -340,6 +344,9 @@
 
         <!-- SECTION 7: BULK RESUME MATCHER -->
         <section id="sec-matcher" class="hidden space-y-6"><div id="empBulkMatcherMount"></div></section>
+
+        <!-- SECTION 8: TEAM CHAT -->
+        <section id="sec-chat" class="hidden space-y-6"><div id="empChatMount"></div></section>
       </div>
     </main>
   </div>
@@ -434,6 +441,7 @@
       document.getElementById('eodDate').value = new Date().toISOString().slice(0,10);
       await updateLiveStatus('Online', true);
       await loadData(); subscribeRealtime(); calcMargin(); switchSection('desk');
+      if (window.refreshWorkspaceChat) window.refreshWorkspaceChat();
     }
 
     function showLoginErr(msg) { const err = document.getElementById('empError'); err.textContent = msg; err.classList.remove('hidden'); }
@@ -481,11 +489,12 @@
       toolkit: ['Sourcing & Screening Tools', 'Boolean strings, technical screening questions, PII stripping, and Candidate DB search.'],
       margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and placement fees across USA (USD), Dubai (AED), and India (INR).'],
       eod: ['Daily EOD Activity Report', 'Log daily calls, screenings, submittals, and interview bookings.'],
-      matcher: ['Bulk Resume Matcher', 'Upload 5 to 100 resumes to identify the Top 5 candidates for client submittal.']
+      matcher: ['Bulk Resume Matcher', 'Upload 5 to 100 resumes to identify the Top 10 candidates for client submittal.'],
+      chat: ['Team Chat & Channels', 'Real-time internal messaging, group channels, and archived discussions.']
     };
 
     function switchSection(sec) {
-      ['desk','mandates','pipeline','toolkit','margin','eod','matcher'].forEach(s => {
+      ['desk','mandates','pipeline','toolkit','margin','eod','matcher','chat'].forEach(s => {
         const el = document.getElementById('sec-' + s);
         if (el) el.classList.toggle('hidden', s !== sec);
       });
@@ -493,6 +502,7 @@
       if (META[sec]) { document.getElementById('pageHeading').textContent = META[sec][0]; document.getElementById('pageSubheading').textContent = META[sec][1]; }
       if (sec === 'margin') calcMargin();
       if (sec === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
+      if (sec === 'chat' && window.refreshWorkspaceChat) window.refreshWorkspaceChat();
       renderAll();
     }
 
@@ -814,6 +824,12 @@
   <script>
     if (window.initBulkMatcher) {
       window.initBulkMatcher({ containerId: 'empBulkMatcherMount', sb: sb, getMandates: () => state.mandates, getUserEmail: () => currentUser ? currentUser.email : '', onSaved: () => loadData() });
+    }
+  </script>
+  <script src="workspace-chat.js"></script>
+  <script>
+    if (window.initWorkspaceChat) {
+      window.initWorkspaceChat({ containerId: 'empChatMount', sb: sb, getUser: () => currentUser });
     }
   </script>
 </body>
