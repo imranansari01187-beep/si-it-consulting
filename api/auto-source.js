@@ -1,4 +1,4 @@
-// Vercel Serverless Function: Fast 1-Click AI Auto-Sourcing Engine (<5s, Timeout-Safe)
+// Vercel Serverless Function: Fast 1-Click AI Auto-Sourcing Engine (Serper Free-Tier Compatible)
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -33,14 +33,13 @@ function buildSmartQueries(roleTitle, location, jdText, extraKeywords) {
   const cleanTitle = String(roleTitle || 'Specialist').replace(/\(.*?\)/g, '').trim();
   const titleLower = cleanTitle.toLowerCase();
 
-  // Clean location like "Findlay, PA (On-site)" -> ["Findlay", "PA"]
-  const locClean = String(location || '').replace(/\(.*?\)/g, '').replace(/\b(on-?site|remote|hybrid|contract|full-?time)\b/gi, '').trim();
+  const locClean = String(location || '')
+    .replace(/\(.*?\)/g, '')
+    .replace(/\b(on-?site|remote|hybrid|contract|full-?time)\b/gi, '')
+    .trim();
   const locParts = locClean.split(/[,/|-]+/).map(s => s.trim()).filter(s => s.length >= 2).slice(0, 2);
-  const locExpr = locParts.length > 1
-    ? `(${locParts.map(p => `"${p}"`).join(' OR ')})`
-    : (locParts.length === 1 ? `"${locParts[0]}"` : '');
+  const locStr = locParts.join(' ');
 
-  // Gather keywords from extraKeywords or JD skills line
   let terms = String(extraKeywords || '').split(/[,;|]+/).map(s => s.trim()).filter(Boolean);
   if (!terms.length) {
     const m = String(jdText || '').match(/(?:core skills|must-have skills|skills)\s*:\s*([^\n]+)/i);
@@ -49,16 +48,15 @@ function buildSmartQueries(roleTitle, location, jdText, extraKeywords) {
     }
   }
 
-  // Deduplicate terms already inside role title
   const uniqueSkills = terms
-    .filter(t => t.length >= 2 && t.length <= 30 && !titleLower.includes(t.toLowerCase()))
-    .slice(0, 3);
+    .filter(t => t.length >= 2 && t.length <= 28 && !titleLower.includes(t.toLowerCase()))
+    .slice(0, 2);
+  const skillStr = uniqueSkills.join(' ');
 
-  const skillExpr = uniqueSkills.length ? `(${uniqueSkills.map(s => `"${s}"`).join(' OR ')})` : '';
-
-  const q1 = `site:linkedin.com/in/ "${cleanTitle}" ${skillExpr} ${locExpr} -recruiter -jobs`.replace(/\s+/g, ' ').trim();
+  // Free-tier safe queries (avoids blocked "site:" operator while surfacing LinkedIn /in/ profiles)
+  const q1 = `linkedin "${cleanTitle}" ${skillStr} ${locStr}`.replace(/\s+/g, ' ').trim();
   const shortTitle = cleanTitle.split(/\s+/).slice(0, 2).join(' ');
-  const q2 = `site:linkedin.com/in/ "${shortTitle}" ${locExpr} -recruiter -jobs`.replace(/\s+/g, ' ').trim();
+  const q2 = `linkedin "${shortTitle}" ${locStr}`.replace(/\s+/g, ' ').trim();
 
   return q1 === q2 ? [q1] : [q1, q2];
 }
@@ -107,7 +105,7 @@ function parseLinkedinSnippetLocally(item, idx, roleTitle, location, recruiterNa
     matchScore: Math.max(64, 88 - idx * 2),
     skillsMatched: [],
     matchReasons: [
-      snippet ? snippet.slice(0, 160) : 'Matched live LinkedIn X-Ray search for this mandate.'
+      snippet ? snippet.slice(0, 160) : 'Matched live LinkedIn search for this mandate.'
     ],
     personalizedOutreach: `Hi ${name.split(' ')[0]},\n\nI saw your background as ${currentTitle}${currentCompany !== 'See LinkedIn Profile' ? ' at ' + currentCompany : ''}. We have an urgent ${roleTitle || 'specialist'} opening (${location || 'target market'}) that fits your experience well.\n\nOpen to a quick 10-min call this week?\n\nBest,\n${recruiterName || 'SI IT Talent Desk'} | SI IT Consulting & Staffing`
   };
@@ -136,13 +134,11 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ ok: false, message: 'Role title or Job Description is required.' });
     }
 
-    // STEP 1: Build sharp X-Ray queries instantly (0ms)
     const queries = buildSmartQueries(roleTitle, location, jdText, extraKeywords);
     const usedQueries = [];
     const rawProfiles = [];
     const seenUrls = new Set();
 
-    // STEP 2: Fetch live LinkedIn profiles via Serper (run 2nd broader query only if < 6 results)
     for (let i = 0; i < queries.length; i++) {
       usedQueries.push(queries[i]);
       const results = await searchSerper(queries[i], serperKey, market, 20);
@@ -165,7 +161,7 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         mode: 'empty',
-        model: 'Serper X-Ray',
+        model: 'Serper Search',
         queriesUsed: usedQueries,
         totalScanned: 0,
         candidates: [],
@@ -173,7 +169,6 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // STEP 3: Single fast Gemini AI ranking pass (capped at 5.5s so Vercel never times out)
     const batch = rawProfiles.slice(0, 14);
     const geminiKey = process.env.GEMINI_API_KEY;
     let rankedCandidates = null;
@@ -234,7 +229,6 @@ Return STRICT JSON only:
             }
           }
         } catch {
-          // Timeout or transient error -> smoothly fall through to local live shortlist
           break;
         }
       }
