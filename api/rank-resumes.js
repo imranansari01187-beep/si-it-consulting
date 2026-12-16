@@ -1,4 +1,6 @@
-// Vercel Serverless Function: Deep Resume Ranking, AI Forensic Authenticity Audit & Anti-Proxy Trap Questions
+// Vercel Serverless Function: Deep Resume Ranking, AI Forensic Audit & Anti-Proxy Trap Questions (with 503 Failover)
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
 async function callGemini(model, apiKey, prompt) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   return await fetch(endpoint, {
@@ -15,10 +17,10 @@ async function callGemini(model, apiKey, prompt) {
   });
 }
 
-async function discoverFlashModel(apiKey, triedModels) {
+async function discoverFlashModels(apiKey, triedModels) {
   try {
     const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-    if (!resp.ok) return null;
+    if (!resp.ok) return [];
     const data = await resp.json();
     const list = (data.models || [])
       .filter(m =>
@@ -30,25 +32,21 @@ async function discoverFlashModel(apiKey, triedModels) {
       .filter(name => !triedModels.includes(name));
 
     list.sort((a, b) => {
-      const rank = n => (n.includes('lite') ? 0 : 2) + (n.includes('exp') || n.includes('preview') ? 0 : 1);
+      const rank = n => (n.includes('lite') ? 1 : 2) + (n.includes('exp') || n.includes('preview') ? 0 : 1);
       if (rank(b) !== rank(a)) return rank(b) - rank(a);
       return b.localeCompare(a, undefined, { numeric: true });
     });
-    return list[0] || null;
+    return list.slice(0, 2);
   } catch {
-    return null;
+    return [];
   }
 }
 
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -147,20 +145,24 @@ Return STRICT JSON matching this exact schema (no markdown, no extra text):
 }`;
 
     const envModel = (process.env.GEMINI_MODEL || '').replace(/^models\//, '').trim();
-    const candidateModels = [
-      'gemini-3.8-flash',
-      envModel
-    ].filter((m, i, arr) => m && arr.indexOf(m) === i);
+    const candidateModels = ['gemini-3.8-flash', envModel].filter((m, i, arr) => m && arr.indexOf(m) === i);
 
     let aiData = null;
     let activeModel = candidateModels[0];
     let lastError = '';
+    let shouldFailover = false;
     const tried = [];
 
     for (const model of candidateModels) {
       activeModel = model;
       tried.push(model);
-      const aiResp = await callGemini(model, apiKey, prompt);
+      let aiResp = await callGemini(model, apiKey, prompt);
+
+      // Quick single retry on temporary 503/429 spike
+      if (aiResp.status === 503 || aiResp.status === 429) {
+        await sleep(700);
+        aiResp = await callGemini(model, apiKey, prompt);
+      }
 
       if (aiResp.ok) {
         aiData = await aiResp.json();
@@ -169,23 +171,25 @@ Return STRICT JSON matching this exact schema (no markdown, no extra text):
 
       const errText = await aiResp.text();
       lastError = `Gemini API (${model}) returned ${aiResp.status}: ${errText.slice(0, 220)}`;
-      if (aiResp.status !== 404 && aiResp.status !== 400) {
+      if ([400, 404, 429, 503].includes(aiResp.status)) {
+        shouldFailover = true;
+      } else {
         break;
       }
     }
 
-    // Auto-discover latest active Flash model if hardcoded/env models returned 404
-    if (!aiData && lastError.includes('404')) {
-      const discovered = await discoverFlashModel(apiKey, tried);
-      if (discovered) {
-        activeModel = discovered;
-        const retryResp = await callGemini(discovered, apiKey, prompt);
+    // Auto-failover to another active Flash model (e.g., flash-lite) on 404 / 429 / 503
+    if (!aiData && shouldFailover) {
+      const backups = await discoverFlashModels(apiKey, tried);
+      for (const backupModel of backups) {
+        activeModel = backupModel;
+        const retryResp = await callGemini(backupModel, apiKey, prompt);
         if (retryResp.ok) {
           aiData = await retryResp.json();
-        } else {
-          const errText = await retryResp.text();
-          lastError = `Gemini API (${discovered}) returned ${retryResp.status}: ${errText.slice(0, 220)}`;
+          break;
         }
+        const errText = await retryResp.text();
+        lastError = `Gemini API (${backupModel}) returned ${retryResp.status}: ${errText.slice(0, 220)}`;
       }
     }
 
