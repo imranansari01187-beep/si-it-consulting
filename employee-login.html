@@ -55,12 +55,12 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Recruiter Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Focused Desk for Technical Recruiting</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Manage assigned US IT, Dubai BIM/EPC, and India mandates, screen bulk resume batches, generate client-ready blind scorecards, and calculate multi-market margins in one place.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Manage assigned US IT, Dubai BIM/EPC, and India mandates, generate AI Boolean strings, screen bulk resume batches, and build client-ready submittal packs in one place.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Real-time pipeline sync with leadership and Client Rooms</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Built-in Boolean builder, bulk resume matcher, and multi-market calculator</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>1-page Blind Scorecard PDF export with SI Verified tracking</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI Boolean sourcing, bulk resume matcher, and multi-market calculator</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>1-click Skills Matrix Submittal Packs &amp; Digital RTR tracking</span></div>
         </div>
       </div>
       <div class="text-[11px] text-slate-400">&copy; 2026 SI IT Consulting &amp; Staffing &bull; Internal Delivery Desk</div>
@@ -138,7 +138,11 @@
           </button>
           <button onclick="switchSection('toolkit')" data-sec="toolkit" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <span>Sourcing &amp; Screening Tools</span>
+            <span>AI Boolean &amp; Tools</span>
+          </button>
+          <button onclick="switchSection('matcher')" data-sec="matcher" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span>Bulk Resume Matcher</span>
           </button>
           <button onclick="switchSection('margin')" data-sec="margin" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
@@ -147,10 +151,6 @@
           <button onclick="switchSection('eod')" data-sec="eod" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span>Daily EOD Report</span>
-          </button>
-          <button onclick="switchSection('matcher')" data-sec="matcher" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
-            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-            <span>Bulk Resume Matcher</span>
           </button>
           <button onclick="switchSection('chat')" data-sec="chat" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
@@ -169,9 +169,10 @@
       <header class="bg-white border-b border-slate-200 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
         <div>
           <h1 id="pageHeading" class="font-display text-xl sm:text-2xl font-bold text-corp-navy">Recruiting Desk</h1>
-          <p id="pageSubheading" class="text-xs text-slate-500">Assigned mandates, candidate pipeline, and sourcing utilities.</p>
+          <p id="pageSubheading" class="text-xs text-slate-500">Assigned mandates, candidate pipeline, and AI sourcing utilities.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="switchSection('toolkit'); switchAiTab('boolean');" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-xs font-semibold transition">AI Boolean</button>
           <button onclick="switchSection('matcher')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Bulk Matcher</button>
           <button onclick="openAddCandidateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold shadow-sm transition">+ Submit Candidate</button>
         </div>
@@ -228,28 +229,15 @@
           </div>
         </section>
 
-        <!-- SECTION 4: SOURCING & SCREENING TOOLS -->
+        <!-- SECTION 4: AI BOOLEAN & SOURCING TOOLS -->
         <section id="sec-toolkit" class="hidden space-y-5">
           <div class="flex flex-wrap gap-2">
-            <button onclick="switchAiTab('boolean')" id="aiTab-boolean" class="tool-tab active px-4 py-2 rounded-lg text-xs font-semibold transition">1. Boolean &amp; Screening Kit</button>
+            <button onclick="switchAiTab('boolean')" id="aiTab-boolean" class="tool-tab active px-4 py-2 rounded-lg text-xs font-semibold transition">1. AI Boolean &amp; Screening Kit</button>
             <button onclick="switchAiTab('blind')" id="aiTab-blind" class="tool-tab px-4 py-2 rounded-lg text-xs font-semibold transition">2. Blind Formatter &amp; Risk Check</button>
             <button onclick="switchAiTab('silver')" id="aiTab-silver" class="tool-tab px-4 py-2 rounded-lg text-xs font-semibold transition">3. Candidate DB Search</button>
           </div>
 
-          <div id="aiPanel-boolean" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
-            <div><h2 class="font-display text-lg font-bold text-corp-navy">JD-to-Boolean &amp; Technical Screening Kit</h2><p class="text-xs text-slate-500 mt-0.5">Paste any US IT, Dubai BIM/CAD, or India JD below to extract core skills, Boolean strings, 5 screening questions, and outreach copy.</p></div>
-            <div class="grid lg:grid-cols-12 gap-5">
-              <div class="lg:col-span-5 space-y-3">
-                <div class="grid grid-cols-2 gap-2.5 text-xs">
-                  <div><label class="block font-semibold text-slate-700 mb-1">Role Title</label><input id="jdTitle" type="text" placeholder="Senior Revit BIM Lead" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-                  <div><label class="block font-semibold text-slate-700 mb-1">Target Location</label><input id="jdLoc" type="text" placeholder="Dubai OR Dallas TX" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-                </div>
-                <div><label class="block text-xs font-semibold text-slate-700 mb-1">Job Description / Must-Have Skills</label><textarea id="jdInput" rows="7" placeholder="Paste JD text here..." class="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg"></textarea></div>
-                <button onclick="generateBooleanKit()" class="w-full py-2.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">Generate Sourcing &amp; Screening Kit</button>
-              </div>
-              <div id="booleanOutput" class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-lg p-5 space-y-4 text-xs"><div class="text-slate-400 text-center py-12">Paste a JD on the left and click <strong>Generate Sourcing &amp; Screening Kit</strong>.</div></div>
-            </div>
-          </div>
+          <div id="aiPanel-boolean"><div id="empBooleanMount"></div></div>
 
           <div id="aiPanel-blind" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
             <div><h2 class="font-display text-lg font-bold text-corp-navy">Blind PII Stripper &amp; Screening Notes Audit</h2><p class="text-xs text-slate-500 mt-0.5">Remove direct contacts (email/phone/LinkedIn) and check for notice, buyout, rate-gap, or verification risks.</p></div>
@@ -477,6 +465,7 @@
       state = { mandates: mRes.data||[], pipeline: pRes.data||[], logs: lRes.data||[] };
       renderAll();
       if (window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
+      if (window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
     }
 
     function subscribeRealtime() {
@@ -489,9 +478,9 @@
 
     const META = {
       desk: ['Recruiting Desk', 'Overview of assigned mandates, submittals, and verification status.'],
-      mandates: ['Active Mandates & Market Pulse', 'Share direct job links or update market rate benchmarks for clients.'],
+      mandates: ['Active Mandates & Market Pulse', 'Share direct job links, launch AI Boolean strings, or update market rate benchmarks.'],
       pipeline: ['Candidate Pipeline & Scorecards', 'Add, edit, or remove candidates, generate AI Submittal Packs, and lock Digital RTRs.'],
-      toolkit: ['Sourcing & Screening Tools', 'Boolean strings, technical screening questions, PII stripping, and Candidate DB search.'],
+      toolkit: ['AI Boolean & Screening Tools', 'Gemini AI Boolean strings, Native LinkedIn & Google X-Ray search, PII stripping, and DB search.'],
       margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and placement fees across USA (USD), Dubai (AED), and India (INR).'],
       eod: ['Daily EOD Activity Report', 'Log daily calls, screenings, submittals, and interview bookings.'],
       matcher: ['Bulk Resume Matcher', 'Upload 5 to 100 resumes with AI Authenticity Audit to rank the Top 10 client-ready candidates.'],
@@ -506,6 +495,7 @@
       document.querySelectorAll('.sidebar-link').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
       if (META[sec]) { document.getElementById('pageHeading').textContent = META[sec][0]; document.getElementById('pageSubheading').textContent = META[sec][1]; }
       if (sec === 'margin') calcMargin();
+      if (sec === 'toolkit' && window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
       if (sec === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
       if (sec === 'chat' && window.refreshWorkspaceChat) window.refreshWorkspaceChat();
       renderAll();
@@ -516,6 +506,7 @@
         document.getElementById('aiTab-' + t).classList.toggle('active', t === tab);
         document.getElementById('aiPanel-' + t).classList.toggle('hidden', t !== tab);
       });
+      if (tab === 'boolean' && window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
     }
 
     function riskBadge(risk) {
@@ -538,7 +529,7 @@
         <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm"><div class="text-[11px] font-semibold uppercase text-slate-500">SI Verified Profiles</div><div class="text-3xl font-bold text-emerald-700 mt-1.5">${verifiedCnt}</div><div class="text-xs text-slate-500 mt-1">Anti-proxy checked</div></div>
         <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm"><div class="text-[11px] font-semibold uppercase text-slate-500">Interviews / Placed</div><div class="text-3xl font-bold text-corp-teal mt-1.5">${intCnt}</div><div class="text-xs text-slate-500 mt-1">Active conversions</div></div>`;
 
-      document.getElementById('deskMandatesList').innerHTML = myMandates.slice(0,5).map(m => `<div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-semibold text-corp-navy">${esc(m.title)}</div><div class="text-[11px] text-slate-500 mt-0.5">${esc(m.id)} &bull; ${esc(m.market)} &bull; ${esc(m.rate)}</div></div><div class="flex gap-1.5"><button onclick="sendToBooleanTool('${esc(m.id)}')" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-[11px]">Boolean Kit</button><button onclick="openAddCandidateModal('${esc(m.id)}')" class="px-2.5 py-1 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold text-[11px]">+ Submit</button></div></div>`).join('') || '<div class="text-xs text-slate-400 py-8 text-center">No mandates assigned yet.</div>';
+      document.getElementById('deskMandatesList').innerHTML = myMandates.slice(0,5).map(m => `<div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-semibold text-corp-navy">${esc(m.title)}</div><div class="text-[11px] text-slate-500 mt-0.5">${esc(m.id)} &bull; ${esc(m.market)} &bull; ${esc(m.rate)}</div></div><div class="flex gap-1.5"><button onclick="sendToBooleanTool('${esc(m.id)}')" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-[11px]">AI Boolean</button><button onclick="openAddCandidateModal('${esc(m.id)}')" class="px-2.5 py-1 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold text-[11px]">+ Submit</button></div></div>`).join('') || '<div class="text-xs text-slate-400 py-8 text-center">No mandates assigned yet.</div>';
 
       document.getElementById('deskRecentPipe').innerHTML = myPipe.slice(0,5).map(c => `<div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50 text-xs flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-semibold text-corp-navy flex items-center gap-1.5"><span>${esc(c.candidate_name)}</span>${c.si_verified?'<span class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] font-semibold">SI Verified</span>':''}</div><div class="text-[11px] text-slate-500 truncate mt-0.5">${esc(c.mandate_id)} &bull; ${esc(c.expected_rate)}</div></div><span class="px-2.5 py-0.5 rounded text-[10px] font-semibold stage-badge-${esc(c.stage)}">${esc(c.stage)}</span></div>`).join('') || '<div class="text-xs text-slate-400 py-8 text-center">No candidates submitted yet.</div>';
 
@@ -561,7 +552,7 @@
           </div>
           <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
             <button onclick="openAddCandidateModal('${esc(m.id)}')" class="flex-1 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-semibold">+ Submit</button>
-            <button onclick="sendToBooleanTool('${esc(m.id)}')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Boolean</button>
+            <button onclick="sendToBooleanTool('${esc(m.id)}')" class="px-3 py-1.5 rounded-lg bg-corp-teal hover:bg-corp-navy text-white text-[11px] font-semibold">AI Boolean</button>
             <button onclick="copyText('${esc(shareUrl)}', this)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-corp-navy text-[11px] font-semibold">Copy Link</button>
           </div>
         </div>`;
@@ -723,34 +714,10 @@
 
     function copyScorecardText() { navigator.clipboard.writeText(activeScorecardPlainText).then(() => { document.getElementById('copyScBtn').textContent = 'Copied'; }); }
 
-    const KNOWN_SKILLS = ['AWS','Azure','GCP','Kubernetes','Docker','Terraform','DevOps','CI/CD','Python','Java','Spring Boot','React','Node.js','Angular','.NET','C#','SQL','Snowflake','Databricks','SAP','Salesforce','ServiceNow','Cybersecurity','IAM','Power BI','Tableau','AutoCAD','Revit','Revit BIM','BIM','STAAD-Pro','ETABS','Navisworks','Civil 3D','Tekla','Primavera','MEP','Structural','HVAC','QA/QC','EPC','Recruiting','Sales','Finance','HR'];
-
     function sendToBooleanTool(mandateId) {
-      const m = state.mandates.find(x => x.id === mandateId); if (!m) return;
-      document.getElementById('jdTitle').value = m.title; document.getElementById('jdLoc').value = m.location;
-      document.getElementById('jdInput').value = `${m.title} (${m.division} - ${m.market})\nSkills: ${(m.skills||[]).join(', ')}\nBudget: ${m.rate}`;
-      switchSection('toolkit'); switchAiTab('boolean'); generateBooleanKit();
-    }
-
-    function generateBooleanKit() {
-      const title = document.getElementById('jdTitle').value.trim()||'Technical Specialist', loc = document.getElementById('jdLoc').value.trim()||'USA OR Dubai OR India', raw = document.getElementById('jdInput').value.trim();
-      if (!raw) return alert('Please paste a JD or skills first.');
-      const found = KNOWN_SKILLS.filter(s => raw.toLowerCase().includes(s.toLowerCase()));
-      const skills = found.length ? found : raw.split(/[,\n]/).map(x=>x.trim()).filter(x=>x.length>1&&x.length<28).slice(0,6);
-      const mustHave = skills.slice(0,4), goodHave = skills.slice(4,8);
-      const isBim = /revit|autocad|staad|bim|civil|etabs|navisworks|mep|epc/i.test(raw+' '+title);
-      const xrayBool = `site:linkedin.com/in/ "${title}" (${mustHave.map(s=>`"${s}"`).join(' AND ')}) ("${loc.split(',')[0].trim()}") -recruiter -hiring -jobs`;
-      const diceNaukri = `(${mustHave.map(s=>`"${s}"`).join(' AND ')}) ${goodHave.length?'AND ('+goodHave.map(s=>`"${s}"`).join(' OR ')+')':''}`;
-      const questions = isBim
-        ? [`1. Walk me through your recent ${mustHave[0]||'BIM/CAD'} project — LOD level & design codes used?`,`2. How do you handle multi-discipline clash detection in Navisworks/Revit?`,`3. Share a drawing revision challenge solved in ${mustHave[1]||'STAAD-Pro/AutoCAD'}.`,`4. Comfortable with a 2-min live camera walkthrough of a sample model/sheet?`,`5. Confirm exact notice period, buyout, visa/relocation, and expected package.`]
-        : [`1. Walk me through your latest production architecture using ${mustHave[0]||'core stack'} & ${mustHave[1]||'cloud tools'}.`,`2. Tell me about a real production outage you debugged recently — root cause & fix?`,`3. How do you handle security, scalability, and clean deployments?`,`4. Confirm exact work authorization / visa validity (or India notice & buyout).`,`5. What is your locked C2C/W2 rate or CTC expectation, and any competing offers?`];
-      const outreach = `Hi [First Name],\n\nSaw your hands-on background in ${mustHave.slice(0,3).join(', ')}. We have a priority ${title} role (${loc}) with a 48-hr client feedback loop.\n\nOpen to a quick 10-min calibration call today or tomorrow?\n\nBest,\n${currentUser.full_name} | SI IT Consulting & Staffing`;
-      document.getElementById('booleanOutput').innerHTML = `
-        <div class="flex flex-wrap gap-1.5">${mustHave.map(s=>`<span class="px-2 py-0.5 rounded bg-corp-navy text-white text-[10px] font-semibold">Must: ${esc(s)}</span>`).join('')}${goodHave.map(s=>`<span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 text-[10px] font-semibold">Good: ${esc(s)}</span>`).join('')}</div>
-        <div class="p-3 rounded-lg bg-white border border-slate-200"><div class="flex justify-between mb-1"><strong class="text-[10px] uppercase text-corp-teal">LinkedIn X-Ray</strong><button onclick="copyText(${JSON.stringify(xrayBool)}, this)" class="text-[11px] font-semibold text-corp-navy hover:underline">Copy</button></div><code class="text-[11px] text-slate-700 break-all">${esc(xrayBool)}</code></div>
-        <div class="p-3 rounded-lg bg-white border border-slate-200"><div class="flex justify-between mb-1"><strong class="text-[10px] uppercase text-corp-teal">Naukri / Dice Boolean</strong><button onclick="copyText(${JSON.stringify(diceNaukri)}, this)" class="text-[11px] font-semibold text-corp-navy hover:underline">Copy</button></div><code class="text-[11px] text-slate-700 break-all">${esc(diceNaukri)}</code></div>
-        <div class="p-3 rounded-lg bg-white border border-slate-200"><strong class="text-[10px] uppercase text-corp-navy block mb-1">5 Screening Questions</strong><ul class="space-y-1 text-[11px] text-slate-700">${questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>
-        <div class="p-3 rounded-lg bg-white border border-slate-200"><div class="flex justify-between mb-1"><strong class="text-[10px] uppercase text-corp-navy">Outreach Note</strong><button onclick="copyText(${JSON.stringify(outreach)}, this)" class="text-[11px] font-semibold text-corp-navy hover:underline">Copy</button></div><pre class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans">${esc(outreach)}</pre></div>`;
+      switchSection('toolkit');
+      switchAiTab('boolean');
+      if (window.loadMandateIntoBoolean) window.loadMandateIntoBoolean(mandateId);
     }
 
     function runBlindAndRedFlag() {
@@ -829,6 +796,12 @@
   <script>
     if (window.initBulkMatcher) {
       window.initBulkMatcher({ containerId: 'empBulkMatcherMount', sb: sb, getMandates: () => state.mandates, getUserEmail: () => currentUser ? currentUser.email : '', onSaved: () => loadData() });
+    }
+  </script>
+  <script src="ai-boolean.js"></script>
+  <script>
+    if (window.initAiBooleanKit) {
+      window.initAiBooleanKit({ containerId: 'empBooleanMount', getMandates: () => state.mandates, getUser: () => currentUser });
     }
   </script>
   <script src="workspace-chat.js"></script>
