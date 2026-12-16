@@ -1,4 +1,4 @@
-// Vercel Serverless Function: Deep Resume Ranking, AI Forensic Audit & Anti-Proxy Trap Questions (with 503 Failover)
+// Vercel Serverless Function: Deep Resume Ranking, AI Forensic Audit & Anti-Proxy Trap Questions
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function callGemini(model, apiKey, prompt) {
@@ -17,26 +17,34 @@ async function callGemini(model, apiKey, prompt) {
   });
 }
 
-async function discoverFlashModels(apiKey, triedModels) {
+async function discoverStandardFlashModels(apiKey, triedModels) {
   try {
     const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
     if (!resp.ok) return [];
     const data = await resp.json();
+
+    // Only allow standard numbered text Flash / Flash-Lite models (excludes omni, image, audio, tts, exp)
+    const stdRegex = /^gemini-(\d+(?:\.\d+)?)-flash(-lite)?$/i;
+
     const list = (data.models || [])
       .filter(m =>
         Array.isArray(m.supportedGenerationMethods) &&
-        m.supportedGenerationMethods.includes('generateContent') &&
-        /gemini.*flash/i.test(m.name || '')
+        m.supportedGenerationMethods.includes('generateContent')
       )
-      .map(m => String(m.name).replace(/^models\//, ''))
-      .filter(name => !triedModels.includes(name));
+      .map(m => String(m.name || '').replace(/^models\//, ''))
+      .filter(name => stdRegex.test(name) && !triedModels.includes(name));
 
     list.sort((a, b) => {
-      const rank = n => (n.includes('lite') ? 1 : 2) + (n.includes('exp') || n.includes('preview') ? 0 : 1);
-      if (rank(b) !== rank(a)) return rank(b) - rank(a);
-      return b.localeCompare(a, undefined, { numeric: true });
+      const ma = a.match(stdRegex);
+      const mb = b.match(stdRegex);
+      const verA = parseFloat(ma[1]) || 0;
+      const verB = parseFloat(mb[1]) || 0;
+      if (verB !== verA) return verB - verA;
+      // Prefer non-lite first, then lite
+      return (ma[2] ? 1 : 0) - (mb[2] ? 1 : 0);
     });
-    return list.slice(0, 2);
+
+    return list.slice(0, 3);
   } catch {
     return [];
   }
@@ -145,7 +153,11 @@ Return STRICT JSON matching this exact schema (no markdown, no extra text):
 }`;
 
     const envModel = (process.env.GEMINI_MODEL || '').replace(/^models\//, '').trim();
-    const candidateModels = ['gemini-3.8-flash', envModel].filter((m, i, arr) => m && arr.indexOf(m) === i);
+    const candidateModels = [
+      'gemini-3.8-flash',
+      'gemini-3.8-flash-lite',
+      envModel
+    ].filter((m, i, arr) => m && arr.indexOf(m) === i);
 
     let aiData = null;
     let activeModel = candidateModels[0];
@@ -158,9 +170,8 @@ Return STRICT JSON matching this exact schema (no markdown, no extra text):
       tried.push(model);
       let aiResp = await callGemini(model, apiKey, prompt);
 
-      // Quick single retry on temporary 503/429 spike
-      if (aiResp.status === 503 || aiResp.status === 429) {
-        await sleep(700);
+      if (aiResp.status === 503) {
+        await sleep(800);
         aiResp = await callGemini(model, apiKey, prompt);
       }
 
@@ -178,9 +189,8 @@ Return STRICT JSON matching this exact schema (no markdown, no extra text):
       }
     }
 
-    // Auto-failover to another active Flash model (e.g., flash-lite) on 404 / 429 / 503
     if (!aiData && shouldFailover) {
-      const backups = await discoverFlashModels(apiKey, tried);
+      const backups = await discoverStandardFlashModels(apiKey, tried);
       for (const backupModel of backups) {
         activeModel = backupModel;
         const retryResp = await callGemini(backupModel, apiKey, prompt);
