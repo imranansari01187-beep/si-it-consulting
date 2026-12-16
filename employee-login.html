@@ -586,7 +586,7 @@
           <td class="px-4 py-4"><div class="font-semibold text-slate-800">${esc(m?m.title:c.mandate_id)}</div><div class="text-[11px] font-medium text-corp-teal mt-0.5">${esc(c.expected_rate)}</div>${c.skill_ratings?`<div class="text-[10px] text-slate-500 mt-1">${esc(c.skill_ratings)}</div>`:''}</td>
           <td class="px-4 py-4 max-w-[200px]">${riskBadge(c.joining_risk)}<div class="text-[10px] text-slate-500 mt-1">${esc(c.risk_notes||'Standard notice check')}</div></td>
           <td class="px-4 py-4 space-y-1.5"><select onchange="updateStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded text-[11px] font-semibold border-0 cursor-pointer stage-badge-${esc(c.stage)}">${['Sourced','Screened','Submitted','Interview','Placed','Rejected'].map(st=>`<option value="${st}" ${c.stage===st?'selected':''}>${st}</option>`).join('')}</select>${c.client_decision&&c.client_decision!=='Pending'?`<div class="text-[10px] font-semibold ${c.client_decision==='Approved for Interview'?'text-emerald-700':'text-rose-600'}">Client: ${esc(c.client_decision)}</div>`:''}</td>
-          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="openRtrModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
+          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="openRtrModal <button onclick="openSubmittalPack('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-semibold">Submittal Pack</button>('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
         </tr>`;
       }).join('') || '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No candidates in pipeline yet.</td></tr>';
     }
@@ -868,5 +868,17 @@
       });
     }
   </script>
+  <script src="submittal-pack.js"></script>
+<script>
+  if (window.initSubmittalPack) {
+    window.initSubmittalPack({
+      sb: sb,
+      getPipeline: () => state.pipeline,
+      getMandates: () => state.mandates,
+      getUser: () => currentUser,
+      onUpdated: () => loadData()
+    });
+  }
+</script>
 </body>
 </html>
