@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Executive Portal | SI IT Consulting &amp; Staffing</title>
   <meta name="robots" content="noindex, nofollow" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -17,9 +17,9 @@
       }
     }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; color: #1E293B; background: #F8FAFC; }
     .sidebar-link { color: #CBD5E1; border-left: 3px solid transparent; }
@@ -52,11 +52,11 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Executive Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Centralized Operations for Global Delivery</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT, Dubai BIM/EPC, and Pan-India mandates, screen bulk resume batches, issue Client Hiring Rooms, and calculate multi-market margins from one workspace.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT, Dubai BIM/EPC, and Pan-India mandates, generate AI Boolean strings, screen bulk resume batches, issue Client Hiring Rooms, and calculate multi-market margins from one workspace.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Real-time pipeline sync across all active recruiting desks</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Zero-login Client Room publishing &amp; blind scorecard PDFs</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI Boolean sourcing, Digital RTR, and 1-click Skills Matrix packs</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Role-based access restricted to authorized Co-Founders</span></div>
         </div>
       </div>
@@ -120,6 +120,14 @@
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <span>Global Pipeline</span>
           </button>
+          <button onclick="switchTab('boolean')" data-tab="boolean" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <span>AI Boolean &amp; Sourcing</span>
+          </button>
+          <button onclick="switchTab('matcher')" data-tab="matcher" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span>Bulk Resume Matcher</span>
+          </button>
           <button onclick="switchTab('inquiries')" data-tab="inquiries" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -138,10 +146,6 @@
           <button onclick="switchTab('margin')" data-tab="margin" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
             <span>Global Margin Calc</span>
-          </button>
-          <button onclick="switchTab('matcher')" data-tab="matcher" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
-            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-            <span>Bulk Resume Matcher</span>
           </button>
           <button onclick="switchTab('chat')" data-tab="chat" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
@@ -163,6 +167,7 @@
           <p id="hqSub" class="text-xs text-slate-500">Live operational view across US IT, Dubai BIM/EPC, and India delivery.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="switchTab('boolean')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-xs font-semibold transition">AI Boolean</button>
           <button onclick="switchTab('matcher')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Bulk Matcher</button>
           <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold shadow-sm transition">+ New Mandate</button>
         </div>
@@ -194,7 +199,7 @@
         <!-- TAB 2: MANDATES -->
         <section id="tab-mandates" class="hidden space-y-5">
           <div class="flex flex-wrap justify-between items-center gap-3">
-            <div class="text-xs text-slate-600">Every mandate generates a <strong>Zero-Login Client Room Link</strong> and <strong>Public Job URL</strong>. Edit or remove anytime.</div>
+            <div class="text-xs text-slate-600">Every mandate generates a <strong>Zero-Login Client Room Link</strong>, <strong>Public Job URL</strong>, and <strong>1-Click AI Boolean Kit</strong>.</div>
             <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Create Mandate</button>
           </div>
           <div id="hqMandatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -221,13 +226,16 @@
           </div>
         </section>
 
-        <!-- TAB 4: INQUIRIES -->
+        <!-- TAB 4: AI BOOLEAN & SOURCING -->
+        <section id="tab-boolean" class="hidden space-y-6"><div id="hqBooleanMount"></div></section>
+
+        <!-- TAB 5: INQUIRIES -->
         <section id="tab-inquiries" class="hidden space-y-4">
           <div class="text-xs text-slate-600">Inbound hiring briefs &amp; split-desk partnership requests from the main website.</div>
           <div id="inquiriesList" class="space-y-4"></div>
         </section>
 
-        <!-- TAB 5: TEAM -->
+        <!-- TAB 6: TEAM -->
         <section id="tab-team" class="hidden grid lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
             <div class="flex justify-between items-center"><h3 class="font-display font-bold text-corp-navy text-base">Team Roster &amp; Status</h3><button onclick="loadAll()" class="text-xs font-semibold text-corp-teal hover:underline">Refresh</button></div>
@@ -247,10 +255,10 @@
           </div>
         </section>
 
-        <!-- TAB 6: EOD LOGS -->
+        <!-- TAB 7: EOD LOGS -->
         <section id="tab-eods" class="hidden space-y-4"><div id="hqEodsList" class="space-y-3"></div></section>
 
-        <!-- TAB 7: 3-MARKET MARGIN CALCULATOR -->
+        <!-- TAB 8: 3-MARKET MARGIN CALCULATOR -->
         <section id="tab-margin" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div><h2 class="font-display text-lg font-bold text-corp-navy">Global Margin &amp; Placement Fee Calculator</h2><p class="text-xs text-slate-500">Calculate spreads and placement fees across USA (USD), Dubai/UAE (AED), and India (INR).</p></div>
@@ -305,10 +313,10 @@
           </div>
         </section>
 
-        <!-- TAB 8: BULK RESUME MATCHER -->
+        <!-- TAB 9: BULK RESUME MATCHER -->
         <section id="tab-matcher" class="hidden space-y-6"><div id="hqBulkMatcherMount"></div></section>
 
-        <!-- TAB 9: TEAM CHAT -->
+        <!-- TAB 10: TEAM CHAT -->
         <section id="tab-chat" class="hidden space-y-6"><div id="hqChatMount"></div></section>
       </div>
     </main>
@@ -406,7 +414,7 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://gncbszbmuuzgrxgcxvmn.supabase.co';
+    const SUPABASE_URL = '[https://gncbszbmuuzgrxgcxvmn.supabase.co](https://gncbszbmuuzgrxgcxvmn.supabase.co)';
     const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -461,6 +469,7 @@
       db = { profiles: pr.data||[], mandates: ma.data||[], pipeline: pi.data||[], logs: lo.data||[], inquiries: inq.data||[] };
       renderEverything();
       if (window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
+      if (window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
     }
 
     function setupRealtime() {
@@ -476,8 +485,9 @@
 
     const TAB_META = {
       overview: ['Executive Overview & Agency KPIs', 'Live operational view across US IT, Dubai BIM/EPC, and India delivery.'],
-      mandates: ['Mandates & Client Hiring Rooms', 'Publish, edit, or remove roles and copy zero-login Client Room links.'],
+      mandates: ['Mandates & Client Hiring Rooms', 'Publish, edit, or remove roles, launch AI Boolean strings, and copy Client Room links.'],
       pipeline: ['Global Candidate Pipeline', 'Add, edit, or remove candidates, generate AI Submittal Packs, and lock Digital RTRs.'],
+      boolean: ['AI Boolean & Sourcing Kit', 'Generate Native LinkedIn Boolean, 1-Click Google X-Ray, and domain screening questions.'],
       inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—convert into active mandates.'],
       team: ['Team Roster & Access Control', 'Monitor recruiter availability and manage Recruiter Desk logins.'],
       eods: ['Recruiter Daily EOD Logs', 'Review daily calls, screenings, submittals, and interview bookings.'],
@@ -487,15 +497,21 @@
     };
 
     function switchTab(t) {
-      ['overview','mandates','pipeline','inquiries','team','eods','margin','matcher','chat'].forEach(x => {
+      ['overview','mandates','pipeline','boolean','inquiries','team','eods','margin','matcher','chat'].forEach(x => {
         const el = document.getElementById('tab-' + x);
         if (el) el.classList.toggle('hidden', x !== t);
       });
       document.querySelectorAll('.sidebar-link').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
       if (TAB_META[t]) { document.getElementById('hqTitle').textContent = TAB_META[t][0]; document.getElementById('hqSub').textContent = TAB_META[t][1]; }
       if (t === 'margin') calcHqMargin();
+      if (t === 'boolean' && window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
       if (t === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
       if (t === 'chat' && window.refreshWorkspaceChat) window.refreshWorkspaceChat();
+    }
+
+    function openBooleanForMandate(id) {
+      switchTab('boolean');
+      if (window.loadMandateIntoBoolean) window.loadMandateIntoBoolean(id);
     }
 
     function renderEverything() {
@@ -557,7 +573,10 @@
             <div class="mt-3 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600">Passcode: <code class="font-mono font-bold text-corp-navy ml-1">${esc(code)}</code></div>
           </div>
           <div class="pt-3 border-t border-slate-100 space-y-2">
-            <button onclick="copyUrl('${esc(roomUrl)}', this)" class="w-full py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold text-[11px] transition">Copy Client Room Link</button>
+            <div class="flex gap-2">
+              <button onclick="openBooleanForMandate('${esc(m.id)}')" class="flex-1 py-2 rounded-lg bg-corp-teal hover:bg-corp-navy text-white font-semibold text-[11px] transition">AI Boolean Kit</button>
+              <button onclick="copyUrl('${esc(roomUrl)}', this)" class="flex-1 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold text-[11px] transition">Copy Room Link</button>
+            </div>
             <div class="flex gap-2">
               <button onclick="copyUrl('${esc(jobUrl)}', this)" class="flex-1 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px]">Copy Job URL</button>
               <a href="${esc(roomUrl)}" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-corp-navy font-semibold text-[11px]">Preview</a>
@@ -862,6 +881,12 @@
   <script>
     if (window.initBulkMatcher) {
       window.initBulkMatcher({ containerId: 'hqBulkMatcherMount', sb: sb, getMandates: () => db.mandates, getUserEmail: () => founder ? founder.email : '', onSaved: () => loadAll() });
+    }
+  </script>
+  <script src="ai-boolean.js"></script>
+  <script>
+    if (window.initAiBooleanKit) {
+      window.initAiBooleanKit({ containerId: 'hqBooleanMount', getMandates: () => db.mandates, getUser: () => founder });
     }
   </script>
   <script src="workspace-chat.js"></script>
