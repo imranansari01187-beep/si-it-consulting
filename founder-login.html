@@ -577,14 +577,14 @@
       document.getElementById('hqPipeBody').innerHTML = list.map(c => `
         <tr class="hover:bg-slate-50/80 align-top">
           <td class="px-5 py-4">
-            <div class="flex items-center gap-2 flex-wrap"><strong class="text-corp-navy">${esc(c.candidate_name)}</strong>${c.si_verified?'<span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold">SI Verified</span>':'<button onclick="verifyCandidate(\''+esc(c.id)+'\')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-emerald-50 text-slate-600 text-[10px] font-semibold">Verify</button>'}</div>
+            <div class="flex items-center gap-2 flex-wrap"><strong class="text-corp-navy">${esc(c.candidate_name)}</strong>${c.si_verified?'<span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold">SI Verified</span>':'<button onclick="verifyCandidate(\''+esc(c.id)+'\')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-emerald-50 text-slate-600 text-[10px] font-semibold">Verify</button>'}${window.renderRtrBadge ? window.renderRtrBadge(c) : ''}</div>
             <div class="text-[11px] text-slate-500 mt-0.5">${esc(c.candidate_email)} &bull; ${esc(c.candidate_phone)}</div>
             <div class="flex gap-3 mt-1.5">${c.resume_url?`<a href="${esc(c.resume_url)}" target="_blank" class="text-[11px] font-semibold text-corp-teal hover:underline">Resume PDF</a>`:''}${c.video_intro_url?`<a href="${esc(c.video_intro_url)}" target="_blank" class="text-[11px] font-semibold text-corp-navy hover:underline">60s Video</a>`:''}</div>
           </td>
           <td class="px-4 py-4"><div class="font-semibold text-slate-800">${esc(c.mandate_id)}</div><div class="text-[11px] text-corp-teal font-medium">${esc(c.expected_rate)}</div><div class="text-[10px] text-slate-400">${esc(c.source||c.recruiter_email||'')}</div></td>
           <td class="px-4 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${c.joining_risk==='Red'?'bg-rose-100 text-rose-700':(c.joining_risk==='Amber'?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800')}">${esc(c.joining_risk||'Green')}</span><div class="text-[10px] text-slate-500 mt-1 max-w-[160px]">${esc(c.risk_notes||'')}</div></td>
           <td class="px-4 py-4 space-y-1.5"><select onchange="updateCandStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded text-[11px] font-semibold stage-badge-${esc(c.stage)}">${['Sourced','Screened','Submitted','Interview','Placed','Rejected'].map(x=>`<option value="${x}" ${c.stage===x?'selected':''}>${x}</option>`).join('')}</select>${c.client_decision&&c.client_decision!=='Pending'?`<div class="text-[10px] font-semibold ${c.client_decision==='Approved for Interview'?'text-emerald-700':'text-rose-600'}">Client: ${esc(c.client_decision)}</div>`:''}</td>
-          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditHqCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
+          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="openRtrModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditHqCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
         </tr>`).join('') || '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No candidates in pipeline yet.</td></tr>';
     }
 
@@ -886,6 +886,19 @@
           if (fAv) fAv.innerHTML = updated.avatar_url ? `<img src="${esc(updated.avatar_url)}" class="w-full h-full object-cover" />` : esc((updated.full_name || 'SI').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase());
           await loadAll();
         }
+      });
+    }
+  </script>
+  <script src="rtr-radar.js"></script>
+  <script>
+    if (window.initRtrAndRadar) {
+      window.initRtrAndRadar({
+        sb: sb,
+        formId: 'hqCandidateForm',
+        getPipeline: () => db.pipeline,
+        getMandates: () => db.mandates,
+        getEditingId: () => editingCandId,
+        onUpdated: () => loadAll()
       });
     }
   </script>
