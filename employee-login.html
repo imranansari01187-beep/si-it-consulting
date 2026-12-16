@@ -104,10 +104,14 @@
         </div>
 
         <div class="px-5 py-4 border-b border-white/10 bg-white/[0.03] space-y-3">
-          <div class="flex items-center gap-3">
-            <div id="empAvatar" class="w-9 h-9 rounded-lg bg-corp-teal text-white font-display font-bold text-xs flex items-center justify-center shrink-0">RE</div>
-            <div class="min-w-0"><div id="empNameDisplay" class="text-sm font-semibold text-white truncate">Recruiter</div><div id="empDeskDisplay" class="text-[11px] text-slate-400 truncate">US IT / Engineering Desk</div></div>
-          </div>
+          <button type="button" onclick="openMyProfile()" class="w-full text-left flex items-center gap-3 p-1.5 -m-1.5 rounded-lg hover:bg-white/[0.07] transition">
+            <div id="empAvatar" class="w-9 h-9 rounded-lg bg-corp-teal text-white font-display font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-white/15">RE</div>
+            <div class="min-w-0 flex-1">
+              <div id="empNameDisplay" class="text-sm font-semibold text-white truncate">Recruiter</div>
+              <div id="empDeskDisplay" class="text-[11px] text-slate-400 truncate">US IT / Engineering Desk</div>
+              <div class="text-[10px] font-semibold text-sky-400 mt-0.5">Edit Profile &amp; Photo &rarr;</div>
+            </div>
+          </button>
           <div>
             <label class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5"><span id="statusDotIndicator" class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Desk Availability</span></label>
             <select id="liveStatusSelect" onchange="updateLiveStatus(this.value)" class="w-full px-3 py-1.5 rounded-lg bg-slate-900/90 border border-white/15 text-xs font-medium text-white focus:outline-none focus:border-sky-400">
@@ -437,7 +441,8 @@
       document.getElementById('empApp').classList.remove('hidden');
       document.getElementById('empNameDisplay').textContent = prof.full_name;
       document.getElementById('empDeskDisplay').textContent = prof.desk || prof.title || 'Recruiting Desk';
-      document.getElementById('empAvatar').textContent = prof.full_name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+     const eAv = document.getElementById('empAvatar');
+      eAv.innerHTML = prof.avatar_url ? `<img src="${esc(prof.avatar_url)}" class="w-full h-full object-cover" />` : esc(prof.full_name.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase());
       document.getElementById('eodDate').value = new Date().toISOString().slice(0,10);
       await updateLiveStatus('Online', true);
       await loadData(); subscribeRealtime(); calcMargin(); switchSection('desk');
@@ -830,6 +835,24 @@
   <script>
     if (window.initWorkspaceChat) {
       window.initWorkspaceChat({ containerId: 'empChatMount', sb: sb, getUser: () => currentUser });
+    }
+  </script>
+  <script src="user-profile.js"></script>
+  <script>
+    if (window.initUserProfile) {
+      window.initUserProfile({
+        sb: sb,
+        getUser: () => currentUser,
+        getProfiles: () => currentUser ? [currentUser] : [],
+        getPipeline: () => state.pipeline,
+        onUpdated: async (updated) => {
+          currentUser = updated;
+          document.getElementById('empNameDisplay').textContent = updated.full_name;
+          document.getElementById('empDeskDisplay').textContent = updated.desk || updated.title || 'Recruiting Desk';
+          const eAv = document.getElementById('empAvatar');
+          if (eAv) eAv.innerHTML = updated.avatar_url ? `<img src="${esc(updated.avatar_url)}" class="w-full h-full object-cover" />` : esc(updated.full_name.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase());
+        }
+      });
     }
   </script>
 </body>
