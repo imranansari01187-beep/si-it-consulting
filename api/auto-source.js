@@ -1,4 +1,4 @@
-// Vercel Serverless Function: Fast 1-Click AI Auto-Sourcing Engine (Serper Free-Tier Safe)
+// Vercel Serverless Function: 1-Click AI Auto-Sourcing Engine (Tavily LinkedIn X-Ray + Gemini 3.8 Flash)
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -29,11 +29,8 @@ async function callGemini(model, apiKey, prompt, timeoutMs = 5500) {
   );
 }
 
-function buildPlainQueries(roleTitle, location, jdText, extraKeywords) {
-  const cleanTitle = String(roleTitle || 'Specialist')
-    .replace(/["'()]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+function buildTavilyQueries(roleTitle, location, jdText, extraKeywords) {
+  const cleanTitle = String(roleTitle || 'Specialist').replace(/["'()]/g, ' ').replace(/\s+/g, ' ').trim();
   const titleLower = cleanTitle.toLowerCase();
 
   const locClean = String(location || '')
@@ -57,55 +54,38 @@ function buildPlainQueries(roleTitle, location, jdText, extraKeywords) {
     .slice(0, 2);
   const skillStr = uniqueSkills.join(' ');
 
-  // 100% plain queries (no site:, no quotes, no "linkedin" word) so Serper free tier allows them
-  const q1 = `${cleanTitle} ${skillStr} ${locStr} resume profile`.replace(/\s+/g, ' ').trim();
-  const q2 = `${cleanTitle} ${locStr} experience profile`.replace(/\s+/g, ' ').trim();
+  const q1 = `${cleanTitle} ${skillStr} ${locStr}`.replace(/\s+/g, ' ').trim();
+  const shortTitle = cleanTitle.split(/\s+/).slice(0, 2).join(' ');
+  const q2 = `${shortTitle} ${locStr}`.replace(/\s+/g, ' ').trim();
 
   return q1 === q2 ? [q1] : [q1, q2];
 }
 
-async function searchSerper(query, serperKey, market, num = 20) {
-  const glMap = { USA: 'us', Dubai: 'ae', UAE: 'ae', India: 'in' };
-  const gl = glMap[market] || 'us';
-
+async function searchTavilyLinkedIn(query, tavilyKey, maxResults = 15) {
   const resp = await fetchWithTimeout(
-    'https://google.serper.dev/search',
+    'https://api.tavily.com/search',
     {
       method: 'POST',
-      headers: {
-        'X-API-KEY': serperKey,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ q: query, gl, hl: 'en', num })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        api_key: tavilyKey,
+        query,
+        topic: 'general',
+        search_depth: 'basic',
+        max_results: maxResults,
+        include_domains: ['linkedin.com/in']
+      })
     },
-    3500
+    4200
   );
 
   if (!resp.ok) {
     const txt = await resp.text();
-    throw new Error(`Serper API returned ${resp.status}: ${txt.slice(0, 160)}`);
+    throw new Error(`Tavily API returned ${resp.status}: ${txt.slice(0, 160)}`);
   }
 
   const data = await resp.json();
-  return Array.isArray(data.organic) ? data.organic : [];
-}
-
-function isCandidateProfileUrl(url) {
-  const u = url.toLowerCase();
-  // Always keep LinkedIn personal profiles, GitHub, and public resume/portfolio profiles
-  if (/linkedin\.com\/in\/[^/]+$/i.test(u)) return true;
-  // Block job boards, salary sites, and generic articles
-  const blocked = [
-    'linkedin.com/jobs', 'linkedin.com/company', 'linkedin.com/pulse',
-    'indeed.com', 'glassdoor.com', 'ziprecruiter.com', 'monster.com',
-    'simplyhired.com', 'salary.com', 'payscale.com', 'bls.gov',
-    'coursera.org', 'udemy.com', 'wikipedia.org', 'reddit.com',
-    'youtube.com', 'naukri.com/jobs', 'dice.com/jobs', 'builtin.com',
-    'zety.com', 'resume.io', 'livecareer.com', 'myperfectresume.com',
-    'enhancv.com', 'novoresume.com', 'kickresume.com', 'tealhq.com'
-  ];
-  if (blocked.some(b => u.includes(b))) return false;
-  return /(github\.com\/[^/]+$|about\.me\/|behance\.net\/|dribbble\.com\/|rocketreach\.co\/|contactout\.com\/|signalhire\.com\/|zoominfo\.com\/p\/)/i.test(u);
+  return Array.isArray(data.results) ? data.results : [];
 }
 
 function parseSnippetLocally(item, idx, roleTitle, location, recruiterName) {
@@ -113,22 +93,22 @@ function parseSnippetLocally(item, idx, roleTitle, location, recruiterName) {
   const parts = rawTitle.split(/\s+[-–—|]\s+/);
   const name = (parts[0] || `Candidate ${idx + 1}`).trim();
   const currentTitle = (parts[1] || roleTitle || 'Relevant Professional').trim();
-  const currentCompany = (parts[2] || 'See Profile').trim();
-  const snippet = String(item.snippet || '').trim();
+  const currentCompany = (parts[2] || 'See LinkedIn Profile').trim();
+  const snippet = String(item.content || '').trim();
 
   return {
     rank: idx + 1,
     name,
     currentTitle,
     currentCompany,
-    location: location || 'Verify on Profile',
-    linkedinUrl: item.link,
-    matchScore: Math.max(64, 88 - idx * 2),
+    location: location || 'Verify on LinkedIn',
+    linkedinUrl: item.url,
+    matchScore: Math.max(66, 90 - idx * 2),
     skillsMatched: [],
     matchReasons: [
-      snippet ? snippet.slice(0, 160) : 'Matched live web profile search for this mandate.'
+      snippet ? snippet.slice(0, 165) : 'Matched live LinkedIn profile via Tavily search.'
     ],
-    personalizedOutreach: `Hi ${name.split(' ')[0]},\n\nI saw your background as ${currentTitle}${currentCompany !== 'See Profile' ? ' at ' + currentCompany : ''}. We have an urgent ${roleTitle || 'specialist'} opening (${location || 'target market'}) that fits your experience well.\n\nOpen to a quick 10-min call this week?\n\nBest,\n${recruiterName || 'SI IT Talent Desk'} | SI IT Consulting & Staffing`
+    personalizedOutreach: `Hi ${name.split(' ')[0]},\n\nI saw your background as ${currentTitle}${currentCompany !== 'See LinkedIn Profile' ? ' at ' + currentCompany : ''}. We have an urgent ${roleTitle || 'specialist'} opening (${location || 'target market'}) that aligns closely with your experience.\n\nOpen to a quick 10-min call this week?\n\nBest,\n${recruiterName || 'SI IT Talent Desk'} | SI IT Consulting & Staffing`
   };
 }
 
@@ -138,12 +118,12 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const serperKey = process.env.SERPER_API_KEY;
-  if (!serperKey) {
+  const tavilyKey = process.env.TAVILY_API_KEY;
+  if (!tavilyKey) {
     return res.status(200).json({
       ok: false,
-      reason: 'NO_SERPER_KEY',
-      message: 'SERPER_API_KEY is not configured in Vercel Environment Variables.'
+      reason: 'NO_TAVILY_KEY',
+      message: 'TAVILY_API_KEY is not configured in Vercel Environment Variables. Add your free Tavily.com key (1,000 free searches/mo).'
     });
   }
 
@@ -155,24 +135,24 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ ok: false, message: 'Role title or Job Description is required.' });
     }
 
-    const queries = buildPlainQueries(roleTitle, location, jdText, extraKeywords);
+    const queries = buildTavilyQueries(roleTitle, location, jdText, extraKeywords);
     const usedQueries = [];
     const rawProfiles = [];
     const seenUrls = new Set();
 
     for (let i = 0; i < queries.length; i++) {
       usedQueries.push(queries[i]);
-      const results = await searchSerper(queries[i], serperKey, market, 20);
+      const results = await searchTavilyLinkedIn(queries[i], tavilyKey, 15);
       for (const item of results) {
-        const url = String(item.link || '').split('?')[0].replace(/\/+$/, '');
-        if (!isCandidateProfileUrl(url)) continue;
+        const url = String(item.url || '').split('?')[0].replace(/\/+$/, '');
+        if (!/linkedin\.com\/in\/[^/]+$/i.test(url)) continue;
         const norm = url.toLowerCase();
         if (seenUrls.has(norm)) continue;
         seenUrls.add(norm);
         rawProfiles.push({
           title: String(item.title || '').slice(0, 140),
           link: url,
-          snippet: String(item.snippet || '').slice(0, 260)
+          snippet: String(item.content || '').slice(0, 260)
         });
       }
       if (rawProfiles.length >= 6) break;
@@ -182,11 +162,11 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         mode: 'empty',
-        model: 'Serper Free Search',
+        model: 'Tavily LinkedIn Search',
         queriesUsed: usedQueries,
         totalScanned: 0,
         candidates: [],
-        message: 'Serper free tier blocks direct LinkedIn X-Ray, so no public profiles surfaced for this exact city. Try a major metro city (e.g., Pittsburgh PA) or switch to Tavily API (1,000 free X-Ray searches/mo).'
+        message: 'No live LinkedIn profiles matched this exact city/keyword combination. Try a nearby major city or state (e.g., Pittsburgh PA or Ohio).'
       });
     }
 
@@ -194,11 +174,11 @@ module.exports = async function handler(req, res) {
     const geminiKey = process.env.GEMINI_API_KEY;
     let rankedCandidates = null;
     let rankingMode = 'local';
-    let activeModel = 'Serper Local Rank';
+    let activeModel = 'Tavily Local Rank';
 
     if (geminiKey) {
       const rankPrompt = `You are a Principal Recruiter at SI IT Consulting & Staffing.
-Evaluate these ${batch.length} live public profiles for the role below. Filter out recruiters, job boards, or irrelevant pages.
+Evaluate these ${batch.length} live LinkedIn profiles for the role below. Filter out recruiters/agency staff (unless the role IS recruiting).
 Return the TOP ${Math.min(10, batch.length)} MOST ELIGIBLE candidates sorted by matchScore (highest first).
 
 ROLE: ${roleTitle || 'Not specified'} | LOCATION: ${location || 'Not specified'} | MARKET: ${market || 'USA'}
@@ -232,7 +212,7 @@ Return STRICT JSON only:
 
       for (const model of models) {
         try {
-          const aiResp = await callGemini(model, geminiKey, rankPrompt, 5200);
+          const aiResp = await callGemini(model, geminiKey, rankPrompt, 5000);
           if (aiResp.ok) {
             const aiData = await aiResp.json();
             const rawText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
