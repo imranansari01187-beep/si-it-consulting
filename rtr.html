@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Right-to-Represent (RTR) | SI IT Consulting &amp; Staffing</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { corp: { navy: '#0F2156', deep: '#0B1638', teal: '#0E7490' } },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'], display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; background: #F8FAFC; color: #1E293B; }
+    @media print { .no-print { display: none !important; } body { background: #FFF; } }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-4 sm:px-6">
+  <div class="max-w-2xl mx-auto">
+    <div class="bg-corp-deep text-white rounded-t-2xl px-6 sm:px-8 py-6 flex items-center justify-between gap-4 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 56 56" class="w-10 h-10 shrink-0" fill="none"><polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#38BDF8" stroke-width="2.2"/><text x="28" y="32" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text></svg>
+        <div>
+          <div class="text-base font-extrabold tracking-tight">SI IT <span class="text-sky-400 font-semibold">CONSULTING &amp; STAFFING</span></div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Official Digital Right-to-Represent (RTR)</div>
+        </div>
+      </div>
+      <span id="statusPill" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 text-sky-300">Loading...</span>
+    </div>
+
+    <div id="rtrCard" class="bg-white rounded-b-2xl border border-t-0 border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="text-center py-12 text-xs text-slate-500">Verifying your RTR link...</div>
+    </div>
+
+    <div class="text-center text-[11px] text-slate-400 mt-5 no-print">
+      &copy; 2026 SI IT Consulting &amp; Staffing &bull; Secure Digital Authorization Record
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://gncbszbmuuzgrxgcxvmn.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const token = new URLSearchParams(window.location.search).get('token') || '';
+
+    async function loadRtr() {
+      const card = document.getElementById('rtrCard');
+      const pill = document.getElementById('statusPill');
+      if (!token) {
+        pill.textContent = 'Invalid Link';
+        pill.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-200';
+        card.innerHTML = `<div class="text-center py-10 space-y-2"><div class="text-sm font-bold text-rose-700">Missing RTR Token</div><p class="text-xs text-slate-500">Please use the exact Digital RTR link shared by your SI IT recruiter.</p></div>`;
+        return;
+      }
+
+      const { data, error } = await sb.rpc('get_rtr_details', { p_token: token });
+      if (error || !data || data.error) {
+        pill.textContent = 'Invalid Link';
+        pill.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-200';
+        card.innerHTML = `<div class="text-center py-10 space-y-2"><div class="text-sm font-bold text-rose-700">${esc(data?.error || error?.message || 'RTR link not found')}</div><p class="text-xs text-slate-500">Contact your SI IT recruiter for an updated link.</p></div>`;
+        return;
+      }
+
+      renderRtr(data);
+    }
+
+    function renderRtr(d) {
+      const card = document.getElementById('rtrCard');
+      const pill = document.getElementById('statusPill');
+      const isSigned = d.rtr_status === 'Signed';
+
+      if (isSigned) {
+        pill.textContent = 'Signed & Locked';
+        pill.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+      } else {
+        pill.textContent = 'Awaiting Signature';
+        pill.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30';
+      }
+
+      const signedTime = d.rtr_signed_at ? new Date(d.rtr_signed_at).toLocaleString() : '';
+
+      card.innerHTML = `
+        <div class="space-y-6 text-xs">
+          <div class="grid sm:grid-cols-2 gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Candidate Name</span><strong class="text-corp-navy text-sm">${esc(d.candidate_name)}</strong></div>
+            <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Candidate Email</span><strong class="text-slate-700">${esc(d.candidate_email)}</strong></div>
+            <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Target Role</span><strong class="text-corp-navy">${esc(d.role_title)} (${esc(d.mandate_id)})</strong></div>
+            <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Client / End-Vendor</span><strong class="text-corp-navy">${esc(d.client_name)} &bull; ${esc(d.market)}</strong></div>
+            <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Agreed Rate / CTC</span><strong class="text-corp-teal">${esc(d.rtr_rate_agreed || d.expected_rate)}</strong></div>
+            <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Work Auth / Notice</span><strong class="text-slate-700">${esc(d.rtr_work_auth_confirmed || d.work_auth)}</strong></div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white space-y-2.5 leading-relaxed text-slate-700">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-corp-navy">Exclusive Authorization Terms</div>
+            <p>I, <strong>${esc(d.candidate_name)}</strong>, hereby grant <strong>SI IT Consulting &amp; Staffing</strong> the exclusive Right-to-Represent (RTR) me for the position of <strong>${esc(d.role_title)}</strong> with <strong>${esc(d.client_name)}</strong> (Mandate ID: <strong>${esc(d.mandate_id)}</strong>).</p>
+            <ul class="list-disc pl-5 space-y-1 text-slate-600">
+              <li>I confirm that I have <strong>not been submitted</strong> to this client/position by any other staffing agency or direct portal within the past 90 days.</li>
+              <li>I agree not to authorize any other vendor to represent me for this specific role/client for the next <strong>90 days</strong>.</li>
+              <li>I confirm that the agreed compensation rate/CTC and work authorization / notice period stated below are accurate and locked for client submittal.</li>
+            </ul>
+          </div>
+
+          ${isSigned ? `
+            <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Digital RTR Signed &amp; Verified</span>
+                <span class="text-[11px] font-mono text-emerald-700">Ref: ${esc(token)}</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-2 text-emerald-900 pt-1">
+                <div><span class="text-[10px] uppercase text-emerald-700 block">Signed By</span><strong class="text-sm">${esc(d.rtr_signed_name)}</strong></div>
+                <div><span class="text-[10px] uppercase text-emerald-700 block">Signed Timestamp</span><strong>${esc(signedTime)}</strong></div>
+              </div>
+              <div class="pt-2 no-print">
+                <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition">Download / Print Receipt PDF</button>
+              </div>
+            </div>
+          ` : `
+            <form id="signRtrForm" class="space-y-4 pt-1">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Confirm Agreed Rate / CTC *</label>
+                  <input id="rtrRateInput" type="text" required value="${esc(d.expected_rate || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Confirm Work Auth / Notice *</label>
+                  <input id="rtrAuthInput" type="text" required value="${esc(d.work_auth || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Type Your Full Legal Name (Digital Signature) *</label>
+                <input id="rtrSignName" type="text" required placeholder="${esc(d.candidate_name)}" class="w-full px-3.5 py-2.5 text-sm font-semibold border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" />
+              </div>
+              <label class="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer">
+                <input id="rtrConsent" type="checkbox" required class="w-4 h-4 mt-0.5 accent-corp-navy" />
+                <span class="text-[11px] text-slate-700">I have read and agree to the exclusive Right-to-Represent terms above and confirm no duplicate submission exists for this role.</span>
+              </label>
+              <div id="rtrErr" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3.5 py-2.5"></div>
+              <button id="rtrSubmitBtn" type="submit" class="w-full py-3 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-sm font-semibold shadow-sm transition">Sign &amp; Lock Digital RTR</button>
+            </form>
+          `}
+        </div>
+      `;
+
+      const form = document.getElementById('signRtrForm');
+      if (form) {
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('rtrSubmitBtn');
+          const err = document.getElementById('rtrErr');
+          err.classList.add('hidden');
+          btn.disabled = true; btn.textContent = 'Locking Digital Signature...';
+
+          const { data: res, error: rpcErr } = await sb.rpc('sign_rtr', {
+            p_token: token,
+            p_signed_name: document.getElementById('rtrSignName').value.trim(),
+            p_rate: document.getElementById('rtrRateInput').value.trim(),
+            p_work_auth: document.getElementById('rtrAuthInput').value.trim(),
+            p_ua: navigator.userAgent || ''
+          });
+
+          btn.disabled = false; btn.textContent = 'Sign & Lock Digital RTR';
+          if (rpcErr || !res || res.error) {
+            err.textContent = res?.error || rpcErr?.message || 'Unable to sign RTR.';
+            err.classList.remove('hidden');
+            return;
+          }
+          renderRtr(res);
+        };
+      }
+    }
+
+    loadRtr();
+  </script>
+</body>
+</html>
