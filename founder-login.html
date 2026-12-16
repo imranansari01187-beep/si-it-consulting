@@ -437,6 +437,8 @@
       document.getElementById('hqApp').classList.remove('hidden');
       document.getElementById('founderNameLabel').textContent = prof.full_name;
       document.getElementById('founderEmailLabel').textContent = prof.email;
+      const fAv = document.getElementById('founderAvatar');
+      if (fAv) fAv.innerHTML = prof.avatar_url ? `<img src="${esc(prof.avatar_url)}" class="w-full h-full object-cover" />` : esc((prof.full_name || 'SI').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase());
       await loadAll(); calcHqMargin(); setupRealtime();
       if (window.refreshWorkspaceChat) window.refreshWorkspaceChat();
     }
@@ -605,8 +607,18 @@
       const staff = db.profiles.filter(p => p.role !== 'candidate');
       document.getElementById('teamRoster').innerHTML = staff.map(p => `
         <div class="p-4 rounded-lg border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div><div class="font-semibold text-corp-navy">${esc(p.full_name)} <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] capitalize ml-1">${esc(p.role)}</span></div><div class="text-[11px] text-slate-500 mt-0.5">${esc(p.email)} &bull; ${esc(p.desk||'General Desk')}</div><div class="text-[11px] text-corp-teal font-medium mt-0.5">Status: ${esc(p.active_status||'Offline')} ${p.last_active?'('+esc(p.last_active)+')':''}</div></div>
-          ${p.role!=='founder'?`<button onclick="toggleAccount('${esc(p.id)}', ${!p.account_enabled})" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold ${p.account_enabled?'bg-rose-50 text-rose-700 border border-rose-200':'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${p.account_enabled?'Suspend Login':'Re-Enable'}</button>`:'<span class="text-[11px] font-semibold text-slate-500">Co-Founder</span>'}
+          <div class="flex items-center gap-3 min-w-0">
+            ${window.renderAvatarChip ? window.renderAvatarChip(p, 'w-10 h-10 text-xs') : ''}
+            <div class="min-w-0">
+              <div class="font-semibold text-corp-navy">${esc(p.full_name)} <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] capitalize ml-1">${esc(p.role)}</span></div>
+              <div class="text-[11px] text-slate-500 mt-0.5 truncate">${esc(p.email)} &bull; ${esc(p.desk || 'General Desk')}</div>
+              <div class="text-[11px] text-corp-teal font-medium mt-0.5">Status: ${esc(p.active_status || 'Offline')} ${p.last_active ? '(' + esc(p.last_active) + ')' : ''}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openTeamProfile('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-corp-navy text-[11px] font-semibold transition">View Profile</button>
+            ${p.role !== 'founder' ? `<button onclick="toggleAccount('${esc(p.id)}', ${!p.account_enabled})" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold ${p.account_enabled ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${p.account_enabled ? 'Suspend Login' : 'Re-Enable'}</button>` : '<span class="text-[11px] font-semibold text-slate-500">Co-Founder</span>'}
+          </div>
         </div>`).join('');
     }
 
@@ -856,6 +868,25 @@
   <script>
     if (window.initWorkspaceChat) {
       window.initWorkspaceChat({ containerId: 'hqChatMount', sb: sb, getUser: () => founder });
+    }
+  </script>
+  <script src="user-profile.js"></script>
+  <script>
+    if (window.initUserProfile) {
+      window.initUserProfile({
+        sb: sb,
+        getUser: () => founder,
+        getProfiles: () => db.profiles,
+        getPipeline: () => db.pipeline,
+        onUpdated: async (updated) => {
+          founder = updated;
+          document.getElementById('founderNameLabel').textContent = updated.full_name;
+          document.getElementById('founderEmailLabel').textContent = updated.title || updated.email;
+          const fAv = document.getElementById('founderAvatar');
+          if (fAv) fAv.innerHTML = updated.avatar_url ? `<img src="${esc(updated.avatar_url)}" class="w-full h-full object-cover" />` : esc((updated.full_name || 'SI').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase());
+          await loadAll();
+        }
+      });
     }
   </script>
 </body>
