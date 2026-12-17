@@ -57,21 +57,21 @@
         </a>
 
         <div class="mt-16 space-y-4">
-          <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Client Hiring Room</div>
-          <h2 class="font-display text-3xl font-bold leading-snug text-white">No Email Clutter. Just Verified Shortlists.</h2>
+          <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Interactive AI Client Room</div>
+          <h2 class="font-display text-3xl font-bold leading-snug text-white">No Email Clutter. Interrogate Verified Shortlists Instantly.</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Review curated blind scorecards, watch 60-second camera-on technical intros, inspect honest joining certainty ratings, and approve interviews in one click—with zero account setup.
+            Skip scanning long PDF resumes. Ask our AI Advisor direct questions about any shortlisted candidate's projects, rate, visa, or gaps, watch 60-second intros, and approve interviews in one click.
           </p>
         </div>
 
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-            <span><strong>SI Verified:</strong> Live ID &amp; camera anti-proxy screening</span>
+            <span><strong>Ask the Candidate AI:</strong> Fact-checked answers from resume &amp; screening notes</span>
           </div>
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-            <span><strong>60-Second Video Intro:</strong> Evaluate communication before booking</span>
+            <span><strong>SI Verified:</strong> Live ID &amp; camera anti-proxy screening</span>
           </div>
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
@@ -187,7 +187,7 @@
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 class="font-display text-lg font-bold text-corp-navy">Vetted Candidate Shortlist (Blind Profiles)</h2>
-          <span class="text-xs text-slate-500">Click <strong>Approve for Interview</strong> to notify SI IT Consulting and unlock scheduling.</span>
+          <span class="text-xs text-slate-500">Use <strong>Ask AI About Candidate</strong> for instant fact-checked Q&amp;A, or click <strong>Approve for Interview</strong>.</span>
         </div>
         <div id="candidatesContainer" class="grid lg:grid-cols-2 gap-6"></div>
       </div>
@@ -225,6 +225,8 @@
 
     let activeMandateId = '';
     let activePasscode = '';
+    let activeMandate = null;
+    let activeCandidates = [];
 
     function esc(str) {
       return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
@@ -271,7 +273,9 @@
 
       activeMandateId = mandateId;
       activePasscode = passcode;
-      renderRoom(data.mandate, data.candidates || []);
+      activeMandate = data.mandate || null;
+      activeCandidates = data.candidates || [];
+      renderRoom(activeMandate, activeCandidates);
       document.getElementById('gateView').classList.add('hidden');
       document.getElementById('roomView').classList.remove('hidden');
     }
@@ -283,8 +287,11 @@
     }
 
     function lockRoom() {
+      if (window.closeAskCandidate) window.closeAskCandidate();
       activeMandateId = '';
       activePasscode = '';
+      activeMandate = null;
+      activeCandidates = [];
       document.getElementById('roomView').classList.add('hidden');
       document.getElementById('gateView').classList.remove('hidden');
     }
@@ -357,8 +364,12 @@
                 <p class="text-slate-700 leading-relaxed whitespace-pre-line">${esc(c.notes)}</p>
               </div>
 
-              <!-- 60-SEC VIDEO + RESUME LINKS -->
+              <!-- ASK AI + 60-SEC VIDEO + RESUME LINKS -->
               <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="openAskCandidate('${esc(c.id)}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-corp-teal hover:bg-corp-navy text-white text-xs font-semibold shadow-sm transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                  <span>Ask AI About Candidate</span>
+                </button>
                 ${c.video_intro_url ? `<a href="${esc(c.video_intro_url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span>Watch 60-Sec Video</span>
@@ -447,6 +458,23 @@
       if (code) document.getElementById('inputPasscode').value = code;
       if (mid && code) loadClientRoom(mid.toUpperCase(), code);
     })();
+  </script>
+  <script src="ask-candidate.js"></script>
+  <script>
+    if (window.initAskCandidate) {
+      window.initAskCandidate({
+        getCandidates: () => activeCandidates,
+        getMandate: () => activeMandate,
+        onApprove: (candId) => {
+          const c = activeCandidates.find(x => String(x.id) === String(candId));
+          if (!c) return;
+          if (c.client_decision === 'Approved for Interview') {
+            return alert('This candidate is already approved for interview.');
+          }
+          openDecisionModal(c.id, 'Approved for Interview', maskName(c.candidate_name, c.id));
+        }
+      });
+    }
   </script>
 </body>
 </html>
