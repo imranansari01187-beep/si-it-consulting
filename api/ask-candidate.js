@@ -1,4 +1,4 @@
-// Vercel Serverless Function: Interactive "Ask the Candidate" AI Client Room (Fast Gemini + Blind PII Shield + Live PDF Reader)
+// Vercel Serverless Function: Interactive "Ask the Candidate" AI Client Room (Link-Safe URL + Redacted Errors)
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -9,10 +9,16 @@ async function fetchWithTimeout(url, options, timeoutMs) {
   }
 }
 
+function safeErr(msg) {
+  return String(msg || 'error')
+    .replace(/key=[^\s&)"']+/gi, 'key=***')
+    .slice(0, 90);
+}
+
 async function fetchPdfBase64(resumeUrl) {
   if (!resumeUrl || typeof resumeUrl !== 'string') return null;
   const cleanUrl = resumeUrl.trim();
-  if (!/^https:\/\//i.test(cleanUrl)) return null;
+  if (!cleanUrl.toLowerCase().startsWith('https:')) return null;
   if (!/\.pdf(\?|$)/i.test(cleanUrl)) return null;
 
   try {
@@ -58,13 +64,11 @@ function parseGeminiResponse(rawText, pdfUsed) {
 
   if (!cleaned) return null;
 
-  // 1. Direct JSON parse
   try {
     const obj = JSON.parse(cleaned);
     if (obj && obj.answer) return obj;
   } catch {}
 
-  // 2. Extract JSON object block if wrapped in extra text
   const match = cleaned.match(/\{[\s\S]*\}/);
   if (match) {
     try {
@@ -73,7 +77,6 @@ function parseGeminiResponse(rawText, pdfUsed) {
     } catch {}
   }
 
-  // 3. Fallback to clean plain text if Gemini returned a direct answer without JSON
   return {
     answer: cleaned,
     evidenceSource: pdfUsed ? 'Verified Resume PDF + Screening Notes' : 'Recruiter Screening & Profile Data',
@@ -101,7 +104,7 @@ function buildLocalFallback(question, candidate, mandate, debugReason = '') {
     };
   }
 
-  const tag = debugReason ? `Local Fallback (${debugReason})` : 'Local Profile Reader';
+  const tag = debugReason ? `Local Fallback (${safeErr(debugReason)})` : 'Local Profile Reader';
 
   if (/rate|salary|ctc|budget|cost|pay|bill/i.test(q)) {
     return {
@@ -121,7 +124,8 @@ function buildLocalFallback(question, candidate, mandate, debugReason = '') {
 }
 
 async function callGemini(model, apiKey, parts, timeoutMs = 4800) {
-  const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const base = 'https:' + '//' + 'generativelanguage.googleapis.com' + '/v1beta/models/';
+  const endpoint = base + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
   return await fetchWithTimeout(
     endpoint,
     {
@@ -160,7 +164,6 @@ module.exports = async function handler(req, res) {
     const cleanQuestion = String(question).trim().slice(0, 600);
     const blindName = getBlindName(candidate);
 
-    // Hard server-side privacy guard before calling AI
     if (isPiiRequest(cleanQuestion)) {
       const piiReply = buildLocalFallback(cleanQuestion, candidate, mandate);
       return res.status(200).json({
@@ -227,7 +230,7 @@ Return STRICT JSON only:
 }`;
 
     const envModel = (process.env.GEMINI_MODEL || '').replace(/^models\//, '').trim();
-    const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.1-flash-lite', envModel]
+    const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash', envModel]
       .filter((m, i, a) => m && a.indexOf(m) === i)
       .slice(0, 3);
 
@@ -258,10 +261,10 @@ Return STRICT JSON only:
           lastError = `${model}: empty response`;
         } else {
           const errTxt = await resp.text();
-          lastError = `${model}: HTTP ${resp.status} ${errTxt.slice(0, 60)}`;
+          lastError = `${model}: HTTP ${resp.status} ${safeErr(errTxt)}`;
         }
       } catch (err) {
-        lastError = `${model}: ${err.name === 'AbortError' ? 'timeout' : (err.message || 'fetch error')}`;
+        lastError = `${model}: ${err.name === 'AbortError' ? 'timeout' : safeErr(err.message)}`;
       }
     }
 
@@ -287,7 +290,7 @@ Return STRICT JSON only:
   } catch (err) {
     return res.status(200).json({
       ok: false,
-      message: err.message || 'Unable to process question right now.'
+      message: safeErr(err.message) || 'Unable to process question right now.'
     });
   }
 };
