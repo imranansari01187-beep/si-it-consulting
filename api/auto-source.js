@@ -1,4 +1,4 @@
-// Vercel Serverless Function: 1-Click AI Auto-Sourcing Engine (Tavily LinkedIn X-Ray + Gemini 3.8 Flash)
+// Vercel Serverless Function: 1-Click AI Auto-Sourcing Engine (Tavily Bearer Auth + Gemini 3.8 Flash)
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -61,22 +61,26 @@ function buildTavilyQueries(roleTitle, location, jdText, extraKeywords) {
   return q1 === q2 ? [q1] : [q1, q2];
 }
 
-async function searchTavilyLinkedIn(query, tavilyKey, maxResults = 15) {
+async function searchTavilyLinkedIn(query, tavilyKey, maxResults = 20) {
+  const cleanKey = String(tavilyKey || '').trim().replace(/^["']|["']$/g, '');
   const resp = await fetchWithTimeout(
     'https://api.tavily.com/search',
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${cleanKey}`
+      },
       body: JSON.stringify({
-        api_key: tavilyKey,
+        api_key: cleanKey,
         query,
         topic: 'general',
         search_depth: 'basic',
         max_results: maxResults,
-        include_domains: ['linkedin.com/in']
+        include_domains: ['linkedin.com']
       })
     },
-    4200
+    4500
   );
 
   if (!resp.ok) {
@@ -94,7 +98,7 @@ function parseSnippetLocally(item, idx, roleTitle, location, recruiterName) {
   const name = (parts[0] || `Candidate ${idx + 1}`).trim();
   const currentTitle = (parts[1] || roleTitle || 'Relevant Professional').trim();
   const currentCompany = (parts[2] || 'See LinkedIn Profile').trim();
-  const snippet = String(item.content || '').trim();
+  const snippet = String(item.snippet || item.content || '').trim();
 
   return {
     rank: idx + 1,
@@ -102,7 +106,7 @@ function parseSnippetLocally(item, idx, roleTitle, location, recruiterName) {
     currentTitle,
     currentCompany,
     location: location || 'Verify on LinkedIn',
-    linkedinUrl: item.url,
+    linkedinUrl: item.link || item.url,
     matchScore: Math.max(66, 90 - idx * 2),
     skillsMatched: [],
     matchReasons: [
@@ -118,12 +122,20 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const tavilyKey = process.env.TAVILY_API_KEY;
+  const tavilyKey = String(process.env.TAVILY_API_KEY || '').trim().replace(/^["']|["']$/g, '');
   if (!tavilyKey) {
     return res.status(200).json({
       ok: false,
       reason: 'NO_TAVILY_KEY',
-      message: 'TAVILY_API_KEY is not configured in Vercel Environment Variables. Add your free Tavily.com key (1,000 free searches/mo).'
+      message: 'TAVILY_API_KEY is not configured in Vercel Environment Variables. Add your free Tavily.com key (starts with tvly-).'
+    });
+  }
+
+  if (!tavilyKey.startsWith('tvly-')) {
+    return res.status(200).json({
+      ok: false,
+      reason: 'INVALID_TAVILY_KEY',
+      message: 'TAVILY_API_KEY in Vercel does not start with "tvly-". Please copy the full API key from app.tavily.com and redeploy.'
     });
   }
 
@@ -142,10 +154,10 @@ module.exports = async function handler(req, res) {
 
     for (let i = 0; i < queries.length; i++) {
       usedQueries.push(queries[i]);
-      const results = await searchTavilyLinkedIn(queries[i], tavilyKey, 15);
+      const results = await searchTavilyLinkedIn(queries[i], tavilyKey, 20);
       for (const item of results) {
         const url = String(item.url || '').split('?')[0].replace(/\/+$/, '');
-        if (!/linkedin\.com\/in\/[^/]+$/i.test(url)) continue;
+        if (!/linkedin\.com\/in\/[^/?#]+/i.test(url)) continue;
         const norm = url.toLowerCase();
         if (seenUrls.has(norm)) continue;
         seenUrls.add(norm);
