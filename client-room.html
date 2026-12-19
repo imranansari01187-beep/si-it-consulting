@@ -160,6 +160,7 @@
               <span id="roomMandateIdBadge" class="px-2.5 py-0.5 rounded bg-white/10 border border-white/15 text-sky-300 text-[10px] font-semibold"></span>
             </div>
             <p id="roomMandateSub" class="text-[11px] text-slate-400 mt-0.5"></p>
+            <div id="roomMandateTerms" class="hidden flex items-center gap-1.5 flex-wrap mt-1.5"></div>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -330,6 +331,8 @@
       activePasscode = '';
       activeMandate = null;
       activeCandidates = [];
+      const termsWrap = document.getElementById('roomMandateTerms');
+      if (termsWrap) { termsWrap.innerHTML = ''; termsWrap.classList.add('hidden'); }
       document.getElementById('roomView').classList.add('hidden');
       document.getElementById('gateView').classList.remove('hidden');
     }
@@ -337,7 +340,22 @@
     function renderRoom(m, list) {
       document.getElementById('roomMandateTitle').textContent = m.title;
       document.getElementById('roomMandateIdBadge').textContent = `${m.id} • ${m.market}`;
-      document.getElementById('roomMandateSub').textContent = `${m.client} • ${m.division} • ${m.location}`;
+      const subParts = [m.client, m.division, m.location].filter(Boolean);
+      document.getElementById('roomMandateSub').textContent = subParts.join(' • ');
+
+      const termsWrap = document.getElementById('roomMandateTerms');
+      const termPills = [];
+      if (m.engagement_type) {
+        termPills.push(`<span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/25 text-sky-200 text-[10px] font-semibold">${esc(m.engagement_type)}</span>`);
+      }
+      if (m.work_auth) {
+        termPills.push(`<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/25 text-emerald-200 text-[10px] font-semibold">Auth: ${esc(m.work_auth)}</span>`);
+      }
+      if (termsWrap) {
+        termsWrap.innerHTML = termPills.join('');
+        termsWrap.classList.toggle('hidden', !termPills.length);
+      }
+
       document.getElementById('roomRateBadge').textContent = `Target Budget: ${m.rate}`;
       document.getElementById('roomMarketPulse').textContent = m.market_pulse || 'Active search calibrated by SI IT Consulting technical leads. Every profile below has passed a live 10-minute screening call, rate alignment, and anti-proxy check.';
 
