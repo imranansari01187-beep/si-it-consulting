@@ -1,5 +1,8 @@
-// Shared Bulletproof AI Engine for SI IT Consulting
+// Shared Bulletproof AI Engine for SI IT Consulting (Link-Safe URLs)
 // Auto-Discovered Gemini (404-proof + 503 retry) -> Groq Llama-3.3 Failover
+
+const GEMINI_BASE = 'https:' + '//generativelanguage.googleapis.com/v1beta/models';
+const GROQ_URL = 'https:' + '//api.groq.com/openai/v1/chat/completions';
 
 let cachedModels = null;
 let cachedWinner = null;
@@ -55,7 +58,7 @@ async function discoverGeminiModels(apiKey) {
   }
   try {
     const resp = await fetchWithTimeout(
-      `[https://generativelanguage.googleapis.com/v1beta/models?key=$](https://generativelanguage.googleapis.com/v1beta/models?key=$){encodeURIComponent(apiKey)}`,
+      `${GEMINI_BASE}?key=${encodeURIComponent(apiKey)}`,
       { method: 'GET' },
       2200
     );
@@ -87,7 +90,7 @@ async function discoverGeminiModels(apiKey) {
 }
 
 async function callGemini({ model, apiKey, parts, system, json, temperature, maxTokens, timeoutMs }) {
-  const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const endpoint = `${GEMINI_BASE}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const body = {
     contents: [{ role: 'user', parts }],
     generationConfig: {
@@ -115,7 +118,7 @@ async function callGroq({ apiKey, promptText, system, json, temperature, maxToke
   messages.push({ role: 'user', content: promptText });
 
   return await fetchWithTimeout(
-    '[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)',
+    GROQ_URL,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
@@ -150,7 +153,6 @@ async function runAi({
   const finalParts = Array.isArray(parts) && parts.length ? parts : [{ text: String(prompt || '') }];
   const textOnlyPrompt = finalParts.filter(p => typeof p.text === 'string').map(p => p.text).join('\n\n').trim() || String(prompt || '');
 
-  // 1. Gemini Auto-Discovered Failover
   if (geminiKey) {
     const discovered = await discoverGeminiModels(geminiKey);
     const envModel = cleanEnv(process.env.GEMINI_MODEL).replace(/^models\//, '');
@@ -184,7 +186,6 @@ async function runAi({
       }
     }
 
-    // Single fast retry on temporary 503 spike
     if (busy.length && msLeft() > 2200) {
       await sleep(500);
       const retryModel = busy[0];
@@ -205,7 +206,6 @@ async function runAi({
     errors.push('GEMINI_API_KEY missing');
   }
 
-  // 2. Groq Llama-3.3 Automatic Backup (text-based failover)
   if (groqKey && textOnlyPrompt && msLeft() > 1400) {
     try {
       const resp = await callGroq({
