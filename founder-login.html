@@ -32,9 +32,10 @@
     .stage-badge-Placed { background: #DCFCE7; color: #166534; }
     .stage-badge-Rejected { background: #FEE2E2; color: #991B1B; }
     @media print {
-      body * { visibility: hidden !important; }
-      #printableScorecard, #printableScorecard * { visibility: visible !important; }
-      #printableScorecard { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; padding: 24px !important; background: #FFF !important; }
+      body:not(.si-printing-jd-audit) * { visibility: hidden !important; }
+      body:not(.si-printing-jd-audit) #printableScorecard,
+      body:not(.si-printing-jd-audit) #printableScorecard * { visibility: visible !important; }
+      body:not(.si-printing-jd-audit) #printableScorecard { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; padding: 24px !important; background: #FFF !important; }
       .no-print { display: none !important; }
     }
   </style>
@@ -52,10 +53,10 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Executive Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Centralized Operations for Global Delivery</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT, Dubai BIM/EPC, and Pan-India mandates, auto-source eligible live candidates, generate AI Boolean strings, screen bulk resume batches, and issue Client Hiring Rooms from one workspace.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT, Dubai BIM/EPC, and Pan-India mandates, audit Day-1 JD &amp; salary feasibility, auto-source eligible live candidates, generate AI Boolean strings, screen bulk resume batches, and issue Client Hiring Rooms from one workspace.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>1-Click AI Auto-Sourcing &amp; real-time pipeline sync across desks</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Day-1 JD Feasibility &amp; Salary Reality Auditor + 1-Click Auto-Sourcing</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI Boolean sourcing, Digital RTR, and 1-click Skills Matrix packs</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Role-based access restricted to authorized Co-Founders</span></div>
         </div>
@@ -174,6 +175,7 @@
           <p id="hqSub" class="text-xs text-slate-500">Live operational view across US IT, Dubai BIM/EPC, and India delivery.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openJdAuditor()" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold shadow-sm transition">JD Reality Audit</button>
           <button onclick="switchTab('sourcer')" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">Auto-Source</button>
           <button onclick="switchTab('boolean')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-xs font-semibold transition">AI Boolean</button>
           <button onclick="switchTab('matcher')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Bulk Matcher</button>
@@ -207,8 +209,11 @@
         <!-- TAB 2: MANDATES -->
         <section id="tab-mandates" class="hidden space-y-5">
           <div class="flex flex-wrap justify-between items-center gap-3">
-            <div class="text-xs text-slate-600">Every mandate supports <strong>1-Click Auto-Source</strong>, <strong>AI Boolean Kit</strong>, <strong>Zero-Login Client Room</strong>, and <strong>Public Job URL</strong>.</div>
-            <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Create Mandate</button>
+            <div class="text-xs text-slate-600">Every mandate supports <strong>Day-1 JD &amp; Salary Audit</strong>, <strong>1-Click Auto-Source</strong>, <strong>AI Boolean Kit</strong>, <strong>Zero-Login Client Room</strong>, and <strong>Public Job URL</strong>.</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openJdAuditor()" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold transition">Audit Fresh JD</button>
+              <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Create Mandate</button>
+            </div>
           </div>
           <div id="hqMandatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
@@ -497,11 +502,11 @@
 
     const TAB_META = {
       overview: ['Executive Overview & Agency KPIs', 'Live operational view across US IT, Dubai BIM/EPC, and India delivery.'],
-      mandates: ['Mandates & Client Hiring Rooms', 'Publish, edit, or remove roles, auto-source live profiles, and copy Client Room links.'],
+      mandates: ['Mandates & Client Hiring Rooms', 'Publish, audit Day-1 feasibility, auto-source live profiles, and copy Client Room links.'],
       pipeline: ['Global Candidate Pipeline', 'Add, edit, or remove candidates, generate AI Submittal Packs, and lock Digital RTRs.'],
       sourcer: ['AI Auto-Sourcing Engine', 'Fetch, filter, and rank eligible live LinkedIn profiles directly inside your workspace.'],
       boolean: ['AI Boolean & Sourcing Kit', 'Generate Native LinkedIn Boolean, 1-Click Google X-Ray, and domain screening questions.'],
-      inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—convert into active mandates.'],
+      inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—audit feasibility or convert into active mandates.'],
       team: ['Team Roster & Access Control', 'Monitor recruiter availability and manage Recruiter Desk logins.'],
       eods: ['Recruiter Daily EOD Logs', 'Review daily calls, screenings, submittals, and interview bookings.'],
       margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and placement fees across USA (USD), Dubai (AED), and India (INR).'],
@@ -531,6 +536,20 @@
     function openAutoSourcerForMandate(id) {
       switchTab('sourcer');
       if (window.loadMandateIntoAutoSourcer) window.loadMandateIntoAutoSourcer(id);
+    }
+
+    function auditInquiry(id) {
+      const inq = db.inquiries.find(x => x.id === id);
+      if (!inq || !window.openJdAuditor) return;
+      window.openJdAuditor('');
+      const firstLine = String(inq.role_details || '').split('\n')[0].trim().slice(0, 75);
+      document.getElementById('jdInRole').value = firstLine || `${inq.company_name || 'Client'} Requirement`;
+      const mktSel = document.getElementById('jdInMarket');
+      if (/india/i.test(inq.market || '')) mktSel.value = 'India';
+      else if (/dubai|uae/i.test(inq.market || '')) mktSel.value = 'Dubai / UAE';
+      else mktSel.value = 'USA';
+      document.getElementById('jdInWorkModel').value = inq.hiring_model || '';
+      document.getElementById('jdInText').value = `Client: ${inq.company_name || ''}\nContact: ${inq.contact_name || ''}\n\n${inq.role_details || ''}`;
     }
 
     function renderEverything() {
@@ -593,6 +612,7 @@
           </div>
           <div class="pt-3 border-t border-slate-100 space-y-2">
             <button onclick="openAutoSourcerForMandate('${esc(m.id)}')" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] transition">1-Click Auto-Source Candidates</button>
+            <button onclick="openJdAuditor('${esc(m.id)}')" class="w-full py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-semibold text-[11px] transition">Day-1 JD &amp; Salary Audit</button>
             <div class="flex gap-2">
               <button onclick="openBooleanForMandate('${esc(m.id)}')" class="flex-1 py-2 rounded-lg bg-corp-teal hover:bg-corp-navy text-white font-semibold text-[11px] transition">AI Boolean Kit</button>
               <button onclick="copyUrl('${esc(roomUrl)}', this)" class="flex-1 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold text-[11px] transition">Copy Room Link</button>
@@ -643,7 +663,8 @@
             <div class="text-slate-600">Contact: <strong>${esc(i.contact_name)}</strong> (<a href="mailto:${esc(i.contact_email)}" class="text-corp-teal hover:underline">${esc(i.contact_email)}</a>)</div>
             <p class="text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-200/70 mt-2 whitespace-pre-line">${esc(i.role_details)}</p>
           </div>
-          <div class="flex flex-col gap-2 min-w-[160px]">
+          <div class="flex flex-col gap-2 min-w-[170px]">
+            <button onclick="auditInquiry('${esc(i.id)}')" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-semibold text-xs transition">Day-1 JD Audit</button>
             <button onclick="convertInquiryToMandate('${esc(i.id)}')" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold text-xs">Convert to Mandate &rarr;</button>
             <div class="flex gap-1.5">${i.status==='New'?`<button onclick="markInquiryReviewed('${esc(i.id)}')" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-semibold text-[11px]">Reviewed</button>`:''}<button onclick="deleteInquiry('${esc(i.id)}')" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-[11px]">Delete</button></div>
           </div>
@@ -970,6 +991,19 @@
         getMandates: () => db.mandates,
         getUser: () => founder,
         onUpdated: () => loadAll()
+      });
+    }
+  </script>
+  <script src="jd-auditor.js"></script>
+  <script>
+    if (window.initJdAuditor) {
+      window.initJdAuditor({
+        getMandates: () => db.mandates,
+        onApplyPulse: async (mandateId, pulseText) => {
+          const { error } = await sb.from('mandates').update({ market_pulse: pulseText }).eq('id', mandateId);
+          if (error) throw new Error(error.message);
+          await loadAll();
+        }
       });
     }
   </script>
