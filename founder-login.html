@@ -53,11 +53,11 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Executive Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Centralized Operations for Global Delivery</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT, Dubai BIM/EPC, and Pan-India mandates, audit Day-1 JD &amp; salary feasibility, auto-source eligible live candidates, generate AI Boolean strings, screen bulk resume batches, and issue Client Hiring Rooms from one workspace.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and Pan-India mandates, audit Day-1 JD &amp; salary feasibility, auto-source eligible live candidates, generate AI Boolean strings, screen bulk resume batches, and issue Client Hiring Rooms from one workspace.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Day-1 JD Feasibility &amp; Salary Reality Auditor + 1-Click Auto-Sourcing</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI Boolean sourcing, Digital RTR, and 1-click Skills Matrix packs</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Full W2 / C2C / 1099 / C2H &amp; Global Work-Auth Compliance</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Role-based access restricted to authorized Co-Founders</span></div>
         </div>
       </div>
@@ -172,7 +172,7 @@
       <header class="bg-white border-b border-slate-200 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
         <div>
           <h1 id="hqTitle" class="font-display text-xl sm:text-2xl font-bold text-corp-navy">Executive Overview &amp; Agency KPIs</h1>
-          <p id="hqSub" class="text-xs text-slate-500">Live operational view across US IT, Dubai BIM/EPC, and India delivery.</p>
+          <p id="hqSub" class="text-xs text-slate-500">Live operational view across US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India delivery.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
           <button onclick="openJdAuditor()" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold shadow-sm transition">JD Reality Audit</button>
@@ -209,7 +209,7 @@
         <!-- TAB 2: MANDATES -->
         <section id="tab-mandates" class="hidden space-y-5">
           <div class="flex flex-wrap justify-between items-center gap-3">
-            <div class="text-xs text-slate-600">Every mandate supports <strong>Day-1 JD &amp; Salary Audit</strong>, <strong>1-Click Auto-Source</strong>, <strong>AI Boolean Kit</strong>, <strong>Zero-Login Client Room</strong>, and <strong>Public Job URL</strong>.</div>
+            <div class="text-xs text-slate-600">Every mandate supports <strong>Day-1 JD &amp; Salary Audit</strong>, <strong>W2/C2C/1099/C2H &amp; Work Auth</strong>, <strong>1-Click Auto-Source</strong>, and <strong>Zero-Login Client Room</strong>.</div>
             <div class="flex flex-wrap gap-2">
               <button onclick="openJdAuditor()" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold transition">Audit Fresh JD</button>
               <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Create Mandate</button>
@@ -222,7 +222,7 @@
         <section id="tab-pipeline" class="hidden space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap gap-2.5">
-              <input id="hqPipeSearch" type="text" oninput="renderPipeline()" placeholder="Search candidate, skill, recruiter..." class="px-3.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal w-64" />
+              <input id="hqPipeSearch" type="text" oninput="renderPipeline()" placeholder="Search candidate, skill, work auth, recruiter..." class="px-3.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal w-64" />
               <select id="hqPipeStage" onchange="renderPipeline()" class="px-3.5 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg"><option value="ALL">All Stages</option><option value="Sourced">Sourced</option><option value="Screened">Screened</option><option value="Submitted">Submitted</option><option value="Interview">Interview</option><option value="Placed">Placed</option><option value="Rejected">Rejected</option></select>
             </div>
             <button onclick="openHqCandidateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Add Candidate</button>
@@ -231,7 +231,7 @@
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider">
-                  <tr><th class="px-5 py-3 font-semibold">Candidate &amp; Verification</th><th class="px-4 py-3 font-semibold">Mandate / Source</th><th class="px-4 py-3 font-semibold">Joining Risk</th><th class="px-4 py-3 font-semibold">Stage &amp; Client Decision</th><th class="px-5 py-3 font-semibold text-right">Actions</th></tr>
+                  <tr><th class="px-5 py-3 font-semibold">Candidate &amp; Verification</th><th class="px-4 py-3 font-semibold">Mandate / Auth / Rate</th><th class="px-4 py-3 font-semibold">Joining Risk</th><th class="px-4 py-3 font-semibold">Stage &amp; Client Decision</th><th class="px-5 py-3 font-semibold text-right">Actions</th></tr>
                 </thead>
                 <tbody id="hqPipeBody" class="divide-y divide-slate-100"></tbody>
               </table>
@@ -274,10 +274,10 @@
         <!-- TAB 8: EOD LOGS -->
         <section id="tab-eods" class="hidden space-y-4"><div id="hqEodsList" class="space-y-3"></div></section>
 
-        <!-- TAB 9: 3-MARKET MARGIN CALCULATOR -->
+        <!-- TAB 9: 3-MARKET MARGIN CALCULATOR (USA W2/C2C/1099/C2H + UAE + INDIA) -->
         <section id="tab-margin" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-            <div><h2 class="font-display text-lg font-bold text-corp-navy">Global Margin &amp; Placement Fee Calculator</h2><p class="text-xs text-slate-500">Calculate spreads and placement fees across USA (USD), Dubai/UAE (AED), and India (INR).</p></div>
+            <div><h2 class="font-display text-lg font-bold text-corp-navy">Global Margin &amp; Placement Fee Calculator</h2><p class="text-xs text-slate-500">Calculate spreads &amp; buyouts across USA (W2 / C2C / 1099 / C2H), Dubai/UAE (AED), and India (INR).</p></div>
             <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
               <button type="button" id="hqMkt-USA" onclick="setHqMarket('USA')" class="px-3.5 py-1.5 rounded-md bg-white text-corp-navy shadow-sm transition">USA (USD)</button>
               <button type="button" id="hqMkt-UAE" onclick="setHqMarket('UAE')" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-corp-navy transition">Dubai / UAE (AED)</button>
@@ -286,13 +286,28 @@
           </div>
           <div class="grid lg:grid-cols-12 gap-6">
             <div class="lg:col-span-6 text-xs space-y-4">
-              <div id="hqInputs-USA" class="grid sm:grid-cols-2 gap-4">
-                <div><label class="block font-semibold text-slate-700 mb-1">Contract Model</label><select id="hqCalcType" onchange="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"><option value="C2C">US C2C (0% Burden)</option><option value="W2">US W2 (Payroll Burden)</option></select></div>
-                <div><label class="block font-semibold text-slate-700 mb-1">Bill Rate ($/hr)</label><input id="hqBill" type="number" value="90" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
-                <div><label class="block font-semibold text-slate-700 mb-1">Pay Rate ($/hr)</label><input id="hqPay" type="number" value="68" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
-                <div><label class="block font-semibold text-slate-700 mb-1">MSP / VMS Fee (%)</label><input id="hqVms" type="number" value="3" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-                <div><label class="block font-semibold text-slate-700 mb-1">W2 Burden (%)</label><input id="hqBurden" type="number" value="15" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-                <div><label class="block font-semibold text-slate-700 mb-1">Monthly Hours</label><input id="hqHrs" type="number" value="160" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+              <div id="hqInputs-USA" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block font-semibold text-slate-700 mb-1">USA Engagement / Tax Model</label>
+                    <select id="hqCalcType" onchange="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold">
+                      <option value="C2C">US C2C (Corp-to-Corp • 0% Burden)</option>
+                      <option value="W2">US W2 (Payroll Burden)</option>
+                      <option value="1099">US 1099 (Independent Contractor • 0% Burden)</option>
+                      <option value="C2H">US Contract-to-Hire (C2H • Spread + Conversion)</option>
+                    </select>
+                  </div>
+                  <div><label class="block font-semibold text-slate-700 mb-1">Bill Rate ($/hr)</label><input id="hqBill" type="number" value="90" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                  <div><label class="block font-semibold text-slate-700 mb-1">Pay Rate ($/hr)</label><input id="hqPay" type="number" value="68" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold" /></div>
+                  <div><label class="block font-semibold text-slate-700 mb-1">MSP / VMS Fee (%)</label><input id="hqVms" type="number" value="3" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                  <div id="hqBurdenWrap"><label class="block font-semibold text-slate-700 mb-1">W2 Payroll Burden (%)</label><input id="hqBurden" type="number" value="15" step="0.5" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                  <div><label class="block font-semibold text-slate-700 mb-1">Monthly Hours</label><input id="hqHrs" type="number" value="160" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+                </div>
+                <div id="hqC2hExtra" class="hidden p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 grid sm:grid-cols-3 gap-3">
+                  <div><label class="block font-semibold text-corp-navy mb-1">Contract Phase (Months)</label><input id="hqC2hMonths" type="number" value="6" min="1" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold" /></div>
+                  <div><label class="block font-semibold text-corp-navy mb-1">FTE Conversion Salary ($)</label><input id="hqC2hSalary" type="number" value="130000" step="5000" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold" /></div>
+                  <div><label class="block font-semibold text-corp-navy mb-1">Conversion Fee (%)</label><input id="hqC2hFeePct" type="number" value="10" step="1" oninput="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold" /></div>
+                </div>
               </div>
               <div id="hqInputs-UAE" class="hidden space-y-4">
                 <div><label class="block font-semibold text-slate-700 mb-1">Dubai Hiring Model</label><select id="hqUaeModel" onchange="calcHqMargin()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"><option value="PERM">Permanent / Direct Hire (Placement Fee)</option><option value="CONTRACT">Monthly Contract / Outsourced Staffing</option></select></div>
@@ -340,10 +355,10 @@
 
   <!-- CREATE / EDIT MANDATE MODAL -->
   <div id="mandateModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border border-slate-200">
+    <div class="bg-white rounded-xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border border-slate-200">
       <button onclick="closeMandateModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">&times;</button>
       <h3 id="mandateModalTitle" class="font-display text-lg font-bold text-corp-navy mb-1">Create New Mandate</h3>
-      <p class="text-xs text-slate-500 mb-4">Publishes to Website Job Board, Recruiter Desk, and Client Hiring Room.</p>
+      <p class="text-xs text-slate-500 mb-4">Publishes to Website Job Board, Recruiter Desk, and Client Hiring Room with full engagement &amp; work-auth tags.</p>
       <form id="newMandateForm" onsubmit="handleSaveMandate(event)" class="space-y-3.5 text-xs">
         <div class="grid sm:grid-cols-2 gap-3">
           <div><label class="block font-semibold text-slate-700 mb-1">Mandate ID *</label><input id="mIdInput" type="text" name="id" required placeholder="SI-IT-301" class="w-full px-3 py-2 border border-slate-300 rounded-lg uppercase disabled:bg-slate-100" /></div>
@@ -354,13 +369,40 @@
           <div><label class="block font-semibold text-slate-700 mb-1">Client / Prime Vendor *</label><input id="mClientInput" type="text" name="client" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
         </div>
         <div class="grid sm:grid-cols-3 gap-3">
-          <div><label class="block font-semibold text-slate-700 mb-1">Market *</label><select id="mMarketInput" name="market" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"><option value="USA">USA</option><option value="Dubai">Dubai</option><option value="India">India</option></select></div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Market *</label>
+            <select id="mMarketInput" name="market" onchange="renderMandateMarketPickers(this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold">
+              <option value="USA">USA</option>
+              <option value="Dubai">Dubai / UAE</option>
+              <option value="India">India</option>
+            </select>
+          </div>
           <div><label class="block font-semibold text-slate-700 mb-1">Division *</label><input type="text" name="division" required value="Enterprise IT" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
           <div><label class="block font-semibold text-slate-700 mb-1">Priority</label><select name="priority" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"><option value="Urgent (48h SLA)">Urgent (48h SLA)</option><option value="High">High</option><option value="Standard">Standard</option></select></div>
         </div>
+
+        <!-- MARKET-AWARE ENGAGEMENT & WORK AUTHORIZATION PICKERS -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label class="font-bold text-corp-navy text-[11px] uppercase tracking-wider">Engagement / Billing Models</label>
+              <span class="text-[10px] text-slate-500">Select one or multiple</span>
+            </div>
+            <div id="mEngagementPills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="pt-2 border-t border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label class="font-bold text-corp-navy text-[11px] uppercase tracking-wider">Allowed Work Authorization / Visas</label>
+              <button type="button" onclick="selectAllMandateWorkAuth()" class="text-[10px] font-semibold text-corp-teal hover:underline">Select All / Open</button>
+            </div>
+            <div id="mWorkAuthPills" class="flex flex-wrap gap-1.5"></div>
+            <input id="mWorkAuthCustom" type="text" placeholder="Optional custom work-auth note (e.g., E3 / TN / Transferable Iqama)..." class="mt-2 w-full px-3 py-1.5 text-[11px] border border-slate-300 rounded-lg bg-white" />
+          </div>
+        </div>
+
         <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="block font-semibold text-slate-700 mb-1">Location *</label><input type="text" name="location" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-semibold text-slate-700 mb-1">Rate / Budget *</label><input type="text" name="rate" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Location *</label><input type="text" name="location" required placeholder="e.g., Greenville, SC (Hybrid 3d)" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Rate / Budget *</label><input type="text" name="rate" required placeholder="e.g., $65–$72/hr W2 or $78/hr C2C" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <div><label class="block font-semibold text-slate-700 mb-1">Core Skills (Comma Separated) *</label><input type="text" name="skills" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
@@ -378,11 +420,11 @@
     <div class="bg-white rounded-xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border border-slate-200">
       <button onclick="closeHqCandidateModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">&times;</button>
       <h3 id="hqCandModalTitle" class="font-display text-lg font-bold text-corp-navy mb-1">Add Candidate to Pipeline</h3>
-      <p class="text-xs text-slate-500 mb-4">Add or update candidate profile, verification status, video intro, or notes.</p>
+      <p class="text-xs text-slate-500 mb-4">Add or update candidate profile, market work authorization, tax term, verification status, video intro, or notes.</p>
       <form id="hqCandidateForm" onsubmit="handleSaveHqCandidate(event)" class="space-y-3.5 text-xs">
         <div class="grid sm:grid-cols-2 gap-3">
           <div><label class="block font-semibold text-slate-700 mb-1">Candidate Full Name *</label><input type="text" name="candidate_name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-semibold text-slate-700 mb-1">Target Mandate *</label><select id="hqCandMandateSelect" name="mandate_id" required class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></select></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Target Mandate *</label><select id="hqCandMandateSelect" name="mandate_id" required onchange="syncCandAuthPresets()" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></select></div>
         </div>
         <div class="grid sm:grid-cols-3 gap-3">
           <div><label class="block font-semibold text-slate-700 mb-1">Email (Private) *</label><input type="email" name="candidate_email" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
@@ -390,8 +432,12 @@
           <div><label class="block font-semibold text-slate-700 mb-1">Location *</label><input type="text" name="location" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
         </div>
         <div class="grid sm:grid-cols-3 gap-3">
-          <div><label class="block font-semibold text-slate-700 mb-1">Work Auth / Notice *</label><input type="text" name="work_auth" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-semibold text-slate-700 mb-1">Expected Rate/CTC *</label><input type="text" name="expected_rate" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Work Auth / Tax Term / Notice *</label>
+            <select id="hqCandAuthPreset" onchange="applyCandAuthPreset(this)" class="w-full mb-1.5 px-2.5 py-1.5 text-[11px] border border-slate-300 rounded-lg bg-slate-50 text-corp-navy font-medium"></select>
+            <input id="hqCandAuthInput" type="text" name="work_auth" required placeholder="e.g., H1B Transfer • C2C • 2 Weeks" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Expected Rate/CTC *</label><input type="text" name="expected_rate" required placeholder="e.g., $68/hr W2 or $75/hr C2C" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
           <div><label class="block font-semibold text-slate-700 mb-1">Stage *</label><select name="stage" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"><option value="Sourced">Sourced</option><option value="Screened">Screened</option><option value="Submitted">Submitted</option><option value="Interview">Interview</option><option value="Placed">Placed</option><option value="Rejected">Rejected</option></select></div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
@@ -433,6 +479,106 @@
     const SUPABASE_URL = 'https:' + '//gncbszbmuuzgrxgcxvmn.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const MARKET_OPTIONS = {
+      USA: {
+        engagements: ['W2', 'C2C', '1099', 'Contract-to-Hire (C2H)', 'Direct Hire (FTE)'],
+        workAuths: ['Any Authorized (Open)', 'USC', 'Green Card (GC)', 'GC-EAD', 'H1B (Transfer / C2C)', 'H4-EAD', 'L2-EAD', 'OPT / STEM-OPT', 'TN Visa', 'E3 / O1'],
+        candPresets: [
+          'USC • W2 / 1099 • Immediate',
+          'Green Card (GC) • W2 / C2C / 1099 • 2 Weeks',
+          'GC-EAD • W2 / C2C • Immediate',
+          'H1B • C2C / Transfer • 2 Weeks',
+          'H4-EAD • W2 / C2C • Immediate',
+          'L2-EAD • W2 / C2C • Immediate',
+          'OPT / STEM-OPT • W2 / C2C • Immediate',
+          'TN Visa • W2 / C2C • 2 Weeks',
+          'E3 / O1 • W2 / C2C • 2 Weeks'
+        ]
+      },
+      Dubai: {
+        engagements: ['Permanent (Direct Hire)', 'Outsourced / Monthly Contract', 'Freelance / Project'],
+        workAuths: ['Any / Open (UAE + Overseas)', 'UAE Golden Visa', 'UAE Residence Visa (NOC Ready)', 'Freelance / Own Visa', 'Visit / Cancelled Visa (In UAE)', 'Overseas (Visa Sponsorship)'],
+        candPresets: [
+          'UAE Golden Visa • Immediate',
+          'UAE Residence Visa • NOC Ready • 30 Days',
+          'UAE Freelance / Own Visa • Immediate',
+          'Visit / Cancelled Visa (In UAE) • Immediate',
+          'Overseas Candidate • Needs UAE Sponsorship'
+        ]
+      },
+      India: {
+        engagements: ['Permanent (FTE)', 'Contract / C2H', 'Third-Party Payroll'],
+        workAuths: ['Any / Open', 'Indian Citizen (Immediate / 15d)', 'Indian Citizen (30d Notice)', 'Indian Citizen (60–90d Notice)', 'OCI Cardholder', 'Indian Employment Visa'],
+        candPresets: [
+          'Indian Citizen • Immediate Joiner',
+          'Indian Citizen • 15 Days Notice',
+          'Indian Citizen • 30 Days Notice',
+          'Indian Citizen • 60 Days Notice (Negotiable)',
+          'Indian Citizen • 90 Days Notice (Buyout)',
+          'OCI Cardholder • Immediate',
+          'Indian Employment Visa'
+        ]
+      }
+    };
+
+    function normalizeMarketKey(m) {
+      const s = String(m || '').toLowerCase();
+      if (s.includes('dubai') || s.includes('uae')) return 'Dubai';
+      if (s.includes('india')) return 'India';
+      return 'USA';
+    }
+
+    function renderMandateMarketPickers(marketVal, selectedEngStr = '', selectedAuthStr = '') {
+      const key = normalizeMarketKey(marketVal);
+      const cfg = MARKET_OPTIONS[key] || MARKET_OPTIONS.USA;
+      const engSet = new Set(String(selectedEngStr || '').split(/\s*[,•|\/]\s*(?![^()]*\))/).map(s => s.trim().toLowerCase()).filter(Boolean));
+      const authListRaw = String(selectedAuthStr || '').split(/\s*[,•|]\s*/).map(s => s.trim()).filter(Boolean);
+      const authSet = new Set(authListRaw.map(s => s.toLowerCase()));
+
+      document.getElementById('mEngagementPills').innerHTML = cfg.engagements.map(opt => {
+        const checked = engSet.size ? engSet.has(opt.toLowerCase()) : (key === 'USA' && ['W2','C2C','1099','Contract-to-Hire (C2H)'].includes(opt));
+        return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-corp-teal cursor-pointer text-[11px] font-semibold text-slate-700 has-[:checked]:bg-corp-navy has-[:checked]:text-white has-[:checked]:border-corp-navy transition">
+          <input type="checkbox" name="eng_opt" value="${esc(opt)}" ${checked ? 'checked' : ''} class="w-3.5 h-3.5 accent-corp-teal" />
+          <span>${esc(opt)}</span>
+        </label>`;
+      }).join('');
+
+      const knownAuthLower = new Set(cfg.workAuths.map(x => x.toLowerCase()));
+      const customAuths = authListRaw.filter(x => !knownAuthLower.has(x.toLowerCase()));
+
+      document.getElementById('mWorkAuthPills').innerHTML = cfg.workAuths.map(opt => {
+        const checked = authSet.size ? authSet.has(opt.toLowerCase()) : opt.toLowerCase().startsWith('any');
+        return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:border-corp-teal cursor-pointer text-[11px] font-semibold text-slate-700 has-[:checked]:bg-corp-teal has-[:checked]:text-white has-[:checked]:border-corp-teal transition">
+          <input type="checkbox" name="auth_opt" value="${esc(opt)}" ${checked ? 'checked' : ''} class="w-3.5 h-3.5 accent-corp-navy" />
+          <span>${esc(opt)}</span>
+        </label>`;
+      }).join('');
+
+      document.getElementById('mWorkAuthCustom').value = customAuths.join(', ');
+    }
+
+    function selectAllMandateWorkAuth() {
+      document.querySelectorAll('#mWorkAuthPills input[name="auth_opt"]').forEach(cb => { cb.checked = true; });
+    }
+
+    function syncCandAuthPresets() {
+      const sel = document.getElementById('hqCandMandateSelect');
+      const m = db.mandates.find(x => x.id === (sel ? sel.value : ''));
+      const key = normalizeMarketKey(m ? m.market : 'USA');
+      const presets = (MARKET_OPTIONS[key] || MARKET_OPTIONS.USA).candPresets;
+      const presetEl = document.getElementById('hqCandAuthPreset');
+      if (!presetEl) return;
+      presetEl.innerHTML = `<option value="">Quick-pick ${key} Work Auth / Notice...</option>` +
+        presets.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    }
+
+    function applyCandAuthPreset(sel) {
+      if (sel.value) {
+        document.getElementById('hqCandAuthInput').value = sel.value;
+        sel.value = '';
+      }
+    }
 
     let founder = null, rt = null, editingMandateId = null, editingCandId = null, hqActiveMarket = 'USA';
     let db = { profiles: [], mandates: [], pipeline: [], logs: [], inquiries: [] };
@@ -501,15 +647,15 @@
     }
 
     const TAB_META = {
-      overview: ['Executive Overview & Agency KPIs', 'Live operational view across US IT, Dubai BIM/EPC, and India delivery.'],
-      mandates: ['Mandates & Client Hiring Rooms', 'Publish, audit Day-1 feasibility, auto-source live profiles, and copy Client Room links.'],
+      overview: ['Executive Overview & Agency KPIs', 'Live operational view across US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India delivery.'],
+      mandates: ['Mandates & Client Hiring Rooms', 'Publish, audit Day-1 feasibility, configure W2/C2C/1099/C2H & work auth, and copy Client Room links.'],
       pipeline: ['Global Candidate Pipeline', 'Add, edit, or remove candidates, generate AI Submittal Packs, and lock Digital RTRs.'],
       sourcer: ['AI Auto-Sourcing Engine', 'Fetch, filter, and rank eligible live LinkedIn profiles directly inside your workspace.'],
       boolean: ['AI Boolean & Sourcing Kit', 'Generate Native LinkedIn Boolean, 1-Click Google X-Ray, and domain screening questions.'],
       inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—audit feasibility or convert into active mandates.'],
       team: ['Team Roster & Access Control', 'Monitor recruiter availability and manage Recruiter Desk logins.'],
       eods: ['Recruiter Daily EOD Logs', 'Review daily calls, screenings, submittals, and interview bookings.'],
-      margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and placement fees across USA (USD), Dubai (AED), and India (INR).'],
+      margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and fees across USA (W2/C2C/1099/C2H), Dubai (AED), and India (INR).'],
       matcher: ['Bulk Resume Matcher', 'Screen 5 to 100 PDF/DOCX resumes with AI Authenticity Audit and rank Top 10 candidates.'],
       chat: ['Team Chat & Channels', 'Real-time internal messaging, group channels, and archived discussions.']
     };
@@ -548,7 +694,7 @@
       if (/india/i.test(inq.market || '')) mktSel.value = 'India';
       else if (/dubai|uae/i.test(inq.market || '')) mktSel.value = 'Dubai / UAE';
       else mktSel.value = 'USA';
-      document.getElementById('jdInWorkModel').value = inq.hiring_model || '';
+      document.getElementById('jdInEngagement').value = inq.hiring_model || '';
       document.getElementById('jdInText').value = `Client: ${inq.company_name || ''}\nContact: ${inq.contact_name || ''}\n\n${inq.role_details || ''}`;
     }
 
@@ -608,6 +754,10 @@
             <h3 class="font-display font-bold text-corp-navy text-sm">${esc(m.title)}</h3>
             <div class="text-[11px] text-slate-500 mt-1">${esc(m.client)} &bull; ${esc(m.location)}</div>
             <div class="font-semibold text-corp-teal mt-1.5">${esc(m.rate)} &bull; <span class="text-slate-700">${count} in Pipeline</span></div>
+            ${(m.engagement_type || m.work_auth) ? `<div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${m.engagement_type ? `<span class="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-800 text-[10px] font-semibold">${esc(m.engagement_type)}</span>` : ''}
+              ${m.work_auth ? `<span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-corp-navy text-[10px] font-semibold">Auth: ${esc(m.work_auth)}</span>` : ''}
+            </div>` : ''}
             <div class="mt-3 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600">Passcode: <code class="font-mono font-bold text-corp-navy ml-1">${esc(code)}</code></div>
           </div>
           <div class="pt-3 border-t border-slate-100 space-y-2">
@@ -632,7 +782,7 @@
 
     function renderPipeline() {
       const q = document.getElementById('hqPipeSearch').value.toLowerCase(), st = document.getElementById('hqPipeStage').value;
-      const list = db.pipeline.filter(c => (st==='ALL'||c.stage===st) && (!q||(c.candidate_name||'').toLowerCase().includes(q)||(c.skills||'').toLowerCase().includes(q)||(c.recruiter_email||'').toLowerCase().includes(q)));
+      const list = db.pipeline.filter(c => (st==='ALL'||c.stage===st) && (!q||(c.candidate_name||'').toLowerCase().includes(q)||(c.skills||'').toLowerCase().includes(q)||(c.work_auth||'').toLowerCase().includes(q)||(c.recruiter_email||'').toLowerCase().includes(q)));
       document.getElementById('hqPipeBody').innerHTML = list.map(c => {
         const proofUrl = `${window.location.origin}/skill-proof.html?id=${encodeURIComponent(c.id)}`;
         const proofScore = c.skill_proof_data?.evaluation?.depthScore;
@@ -647,7 +797,12 @@
             <div class="text-[11px] text-slate-500 mt-0.5">${esc(c.candidate_email)} &bull; ${esc(c.candidate_phone)}</div>
             <div class="flex gap-3 mt-1.5">${c.resume_url?`<a href="${esc(c.resume_url)}" target="_blank" class="text-[11px] font-semibold text-corp-teal hover:underline">Resume PDF</a>`:''}${c.video_intro_url?`<a href="${esc(c.video_intro_url)}" target="_blank" class="text-[11px] font-semibold text-corp-navy hover:underline">60s Video</a>`:''}</div>
           </td>
-          <td class="px-4 py-4"><div class="font-semibold text-slate-800">${esc(c.mandate_id)}</div><div class="text-[11px] text-corp-teal font-medium">${esc(c.expected_rate)}</div><div class="text-[10px] text-slate-400">${esc(c.source||c.recruiter_email||'')}</div></td>
+          <td class="px-4 py-4">
+            <div class="font-semibold text-slate-800">${esc(c.mandate_id)}</div>
+            <div class="text-[11px] text-corp-teal font-medium">${esc(c.expected_rate)}</div>
+            ${c.work_auth ? `<div class="text-[10px] font-semibold text-slate-600 mt-0.5">${esc(c.work_auth)}</div>` : ''}
+            <div class="text-[10px] text-slate-400">${esc(c.source||c.recruiter_email||'')}</div>
+          </td>
           <td class="px-4 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${c.joining_risk==='Red'?'bg-rose-100 text-rose-700':(c.joining_risk==='Amber'?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800')}">${esc(c.joining_risk||'Green')}</span><div class="text-[10px] text-slate-500 mt-1 max-w-[160px]">${esc(c.risk_notes||'')}</div></td>
           <td class="px-4 py-4 space-y-1.5"><select onchange="updateCandStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded text-[11px] font-semibold stage-badge-${esc(c.stage)}">${['Sourced','Screened','Submitted','Interview','Placed','Rejected'].map(x=>`<option value="${x}" ${c.stage===x?'selected':''}>${x}</option>`).join('')}</select>${c.client_decision&&c.client_decision!=='Pending'?`<div class="text-[10px] font-semibold ${c.client_decision==='Approved for Interview'?'text-emerald-700':'text-rose-600'}">Client: ${esc(c.client_decision)}</div>`:''}</td>
           <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="copyUrl('${esc(proofUrl)}', this)" title="Copy 90-sec AI Skill-Proof link for candidate" class="px-2.5 py-1.5 rounded-lg border ${proofBtnCls} text-[11px] font-semibold">${esc(proofBtnLabel)}</button><button onclick="openRtrModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openSubmittalPack('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-semibold">Submittal Pack</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditHqCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
@@ -719,7 +874,14 @@
       document.getElementById('mIdInput').value = 'SI-' + Math.floor(100 + Math.random()*899);
       document.getElementById('mandateModalTitle').textContent = 'Create New Mandate';
       document.getElementById('saveMandateBtn').textContent = 'Publish Mandate';
-      if (prefill) { document.getElementById('mClientInput').value = prefill.company_name; document.getElementById('mMarketInput').value = prefill.market; document.getElementById('mTitleInput').value = prefill.role_details.slice(0,60); }
+      let mkt = 'USA';
+      if (prefill) {
+        document.getElementById('mClientInput').value = prefill.company_name || '';
+        mkt = normalizeMarketKey(prefill.market);
+        document.getElementById('mMarketInput').value = mkt;
+        document.getElementById('mTitleInput').value = String(prefill.role_details || '').slice(0,60);
+      }
+      renderMandateMarketPickers(mkt, prefill?.hiring_model || '', '');
       document.getElementById('mandateModal').classList.remove('hidden');
     }
     function openEditMandateModal(id) {
@@ -728,12 +890,15 @@
       const f = document.getElementById('newMandateForm'); f.reset();
       f.id.value = m.id; document.getElementById('mIdInput').disabled = true;
       f.client_passcode.value = m.client_passcode || 'SI2026';
-      f.title.value = m.title || ''; f.client.value = m.client || ''; f.market.value = m.market || 'USA';
+      f.title.value = m.title || ''; f.client.value = m.client || '';
+      const mktKey = normalizeMarketKey(m.market);
+      f.market.value = mktKey;
       f.division.value = m.division || ''; f.priority.value = m.priority || 'High';
       f.location.value = m.location || ''; f.rate.value = m.rate || '';
       f.skills.value = Array.isArray(m.skills) ? m.skills.join(', ') : (m.skills || '');
       f.assigned_to_email.value = m.assigned_to_email || ''; f.market_pulse.value = m.market_pulse || '';
       f.is_public.checked = !!m.is_public;
+      renderMandateMarketPickers(mktKey, m.engagement_type || '', m.work_auth || '');
       document.getElementById('mandateModalTitle').textContent = `Edit Mandate (${m.id})`;
       document.getElementById('saveMandateBtn').textContent = 'Save Changes';
       document.getElementById('mandateModal').classList.remove('hidden');
@@ -743,9 +908,17 @@
       const btn = document.getElementById('saveMandateBtn'), prev = btn.textContent;
       btn.disabled = true; btn.textContent = 'Saving...';
       const fd = Object.fromEntries(new FormData(e.target).entries());
+
+      const engVals = [...document.querySelectorAll('#mEngagementPills input[name="eng_opt"]:checked')].map(cb => cb.value);
+      const authVals = [...document.querySelectorAll('#mWorkAuthPills input[name="auth_opt"]:checked')].map(cb => cb.value);
+      const customAuth = document.getElementById('mWorkAuthCustom').value.trim();
+      if (customAuth) authVals.push(customAuth);
+
       const payload = {
         title: fd.title.trim(), client: fd.client.trim(), division: fd.division.trim(), market: fd.market,
         location: fd.location.trim(), rate: fd.rate.trim(), priority: fd.priority,
+        engagement_type: engVals.join(' • '),
+        work_auth: authVals.join(', '),
         skills: fd.skills.split(',').map(s=>s.trim()).filter(Boolean),
         assigned_to_email: fd.assigned_to_email || null, client_passcode: fd.client_passcode.trim() || 'SI2026',
         market_pulse: (fd.market_pulse||'').trim(), is_public: fd.is_public === 'true'
@@ -769,7 +942,8 @@
     function openHqCandidateModal() {
       editingCandId = null;
       document.getElementById('hqCandidateForm').reset();
-      document.getElementById('hqCandMandateSelect').innerHTML = db.mandates.map(m=>`<option value="${esc(m.id)}">${esc(m.id)} — ${esc(m.title)}</option>`).join('');
+      document.getElementById('hqCandMandateSelect').innerHTML = db.mandates.map(m=>`<option value="${esc(m.id)}">${esc(m.id)} (${esc(m.market)}) — ${esc(m.title)}</option>`).join('');
+      syncCandAuthPresets();
       document.getElementById('hqCandModalTitle').textContent = 'Add Candidate to Pipeline';
       document.getElementById('saveHqCandBtn').textContent = 'Save Candidate';
       document.getElementById('hqCandidateModal').classList.remove('hidden');
@@ -778,12 +952,13 @@
       const c = db.pipeline.find(x => x.id === id); if (!c) return;
       editingCandId = c.id;
       const f = document.getElementById('hqCandidateForm'); f.reset();
-      document.getElementById('hqCandMandateSelect').innerHTML = db.mandates.map(m=>`<option value="${esc(m.id)}">${esc(m.id)} — ${esc(m.title)}</option>`).join('');
+      document.getElementById('hqCandMandateSelect').innerHTML = db.mandates.map(m=>`<option value="${esc(m.id)}">${esc(m.id)} (${esc(m.market)}) — ${esc(m.title)}</option>`).join('');
       f.candidate_name.value = c.candidate_name||''; f.mandate_id.value = c.mandate_id||''; f.candidate_email.value = c.candidate_email||'';
       f.candidate_phone.value = c.candidate_phone||''; f.location.value = c.location||''; f.work_auth.value = c.work_auth||'';
       f.expected_rate.value = c.expected_rate||''; f.stage.value = c.stage||'Screened'; f.skills.value = c.skills||'';
       f.skill_ratings.value = c.skill_ratings||''; f.si_verified.checked = !!c.si_verified; f.joining_risk.value = c.joining_risk||'Green';
       f.video_intro_url.value = c.video_intro_url||''; f.risk_notes.value = c.risk_notes||''; f.notes.value = c.notes||'';
+      syncCandAuthPresets();
       document.getElementById('hqCandModalTitle').textContent = `Edit Candidate (${c.id})`;
       document.getElementById('saveHqCandBtn').textContent = 'Save Changes';
       document.getElementById('hqCandidateModal').classList.remove('hidden');
@@ -885,9 +1060,51 @@
     function calcHqMargin() {
       const out = document.getElementById('hqMarginOut');
       if (hqActiveMarket === 'USA') {
-        const type = document.getElementById('hqCalcType').value, bill = parseFloat(document.getElementById('hqBill').value)||0, pay = parseFloat(document.getElementById('hqPay').value)||0, vms = parseFloat(document.getElementById('hqVms').value)||0, burden = type==='W2'?(parseFloat(document.getElementById('hqBurden').value)||0):0, hrs = parseFloat(document.getElementById('hqHrs').value)||160;
-        const netBill = bill*(1-vms/100), cost = pay*(1+burden/100), spread = netBill-cost, pct = netBill>0?(spread/netBill)*100:0, moUsd = spread*hrs;
-        out.innerHTML = `<div class="text-xs font-bold uppercase text-corp-teal border-b border-slate-200 pb-2">USA (${type}) Spread Summary</div><div class="grid grid-cols-2 gap-4"><div><div class="text-[10px] text-slate-500 uppercase font-semibold">Net Bill</div><div class="text-xl font-bold text-corp-navy">$${netBill.toFixed(2)}/hr</div></div><div><div class="text-[10px] text-slate-500 uppercase font-semibold">Loaded Cost</div><div class="text-xl font-bold text-corp-navy">$${cost.toFixed(2)}/hr</div></div><div><div class="text-[10px] text-slate-500 uppercase font-semibold">Hourly Margin</div><div class="text-2xl font-bold text-corp-teal">$${spread.toFixed(2)}/hr (${pct.toFixed(1)}%)</div></div><div><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Profit</div><div class="text-2xl font-bold text-emerald-700">$${Math.round(moUsd).toLocaleString()}</div></div></div><div class="pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-600"><span>INR: <strong>&#8377;${Math.round(moUsd*84.5).toLocaleString('en-IN')}/mo</strong></span><span>AED: <strong>AED ${Math.round(moUsd*3.67).toLocaleString()}/mo</strong></span></div>`;
+        const type = document.getElementById('hqCalcType').value;
+        const bill = parseFloat(document.getElementById('hqBill').value)||0;
+        const pay = parseFloat(document.getElementById('hqPay').value)||0;
+        const vms = parseFloat(document.getElementById('hqVms').value)||0;
+        const hasBurden = (type === 'W2' || type === 'C2H');
+        const burden = hasBurden ? (parseFloat(document.getElementById('hqBurden').value)||0) : 0;
+        const hrs = parseFloat(document.getElementById('hqHrs').value)||160;
+
+        document.getElementById('hqC2hExtra').classList.toggle('hidden', type !== 'C2H');
+        document.getElementById('hqBurdenWrap').classList.toggle('opacity-50', !hasBurden);
+
+        const netBill = bill*(1-vms/100);
+        const cost = pay*(1+burden/100);
+        const spread = netBill-cost;
+        const pct = netBill>0?(spread/netBill)*100:0;
+        const moUsd = spread*hrs;
+
+        if (type === 'C2H') {
+          const cMonths = parseFloat(document.getElementById('hqC2hMonths').value)||6;
+          const convSal = parseFloat(document.getElementById('hqC2hSalary').value)||0;
+          const convPct = parseFloat(document.getElementById('hqC2hFeePct').value)||0;
+          const contractProfit = moUsd * cMonths;
+          const buyoutFee = convSal * (convPct / 100);
+          const totalDeal = contractProfit + buyoutFee;
+
+          out.innerHTML = `<div class="text-xs font-bold uppercase text-corp-teal border-b border-slate-200 pb-2">USA Contract-to-Hire (C2H) Full Deal Summary</div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Hourly Margin (W2 Load ${burden}%)</div><div class="text-xl font-bold text-corp-navy">$${spread.toFixed(2)}/hr (${pct.toFixed(1)}%)</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">${cMonths}-Mo Contract Profit</div><div class="text-xl font-bold text-corp-teal">$${Math.round(contractProfit).toLocaleString()}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Conversion Buyout (${convPct}%)</div><div class="text-2xl font-bold text-corp-navy">$${Math.round(buyoutFee).toLocaleString()}</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Total C2H Deal Profit</div><div class="text-2xl font-bold text-emerald-700">$${Math.round(totalDeal).toLocaleString()}</div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-600"><span>Total INR: <strong>&#8377;${Math.round(totalDeal*84.5).toLocaleString('en-IN')}</strong></span><span>Total AED: <strong>AED ${Math.round(totalDeal*3.67).toLocaleString()}</strong></span></div>`;
+        } else {
+          const labelMap = { C2C: 'USA C2C (0% Payroll Burden)', W2: `USA W2 (${burden}% Payroll Burden)`, '1099': 'USA 1099 Independent Contractor (0% Payroll Burden)' };
+          out.innerHTML = `<div class="text-xs font-bold uppercase text-corp-teal border-b border-slate-200 pb-2">${labelMap[type] || 'USA Spread Summary'}</div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Net Bill (After ${vms}% VMS)</div><div class="text-xl font-bold text-corp-navy">$${netBill.toFixed(2)}/hr</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Loaded Cost</div><div class="text-xl font-bold text-corp-navy">$${cost.toFixed(2)}/hr</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Hourly Margin</div><div class="text-2xl font-bold text-corp-teal">$${spread.toFixed(2)}/hr (${pct.toFixed(1)}%)</div></div>
+              <div><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Profit (${hrs}h)</div><div class="text-2xl font-bold text-emerald-700">$${Math.round(moUsd).toLocaleString()}</div></div>
+            </div>
+            ${type === '1099' ? '<div class="text-[11px] bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2.5"><strong>1099 Note:</strong> Verify W-9, Certificate of Insurance (COI), and independent contractor compliance before onboarding.</div>' : ''}
+            <div class="pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-600"><span>INR: <strong>&#8377;${Math.round(moUsd*84.5).toLocaleString('en-IN')}/mo</strong></span><span>AED: <strong>AED ${Math.round(moUsd*3.67).toLocaleString()}/mo</strong></span></div>`;
+        }
       } else if (hqActiveMarket === 'UAE') {
         const model = document.getElementById('hqUaeModel').value;
         document.getElementById('hqUaePerm').classList.toggle('hidden', model !== 'PERM');
