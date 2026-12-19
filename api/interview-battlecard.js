@@ -1,4 +1,8 @@
-// Vercel Serverless Function: Hiring Manager 15-Minute Interview Battlecard (Fast Gemini + PDF Reader + Blind Shield)
+// Vercel Serverless Function: Hiring Manager 15-Minute Interview Battlecard
+// Powered by Shared Bulletproof Engine (Auto-Discovered Gemini + Groq Failover + PDF Reader + Blind Shield)
+
+const { runAi } = require('./_ai-engine');
+
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -22,7 +26,7 @@ async function fetchPdfBase64(resumeUrl) {
   if (!/\.pdf(\?|$)/i.test(cleanUrl)) return null;
 
   try {
-    const resp = await fetchWithTimeout(cleanUrl, { method: 'GET' }, 2000);
+    const resp = await fetchWithTimeout(cleanUrl, { method: 'GET' }, 2200);
     if (!resp.ok) return null;
     const contentLen = Number(resp.headers.get('content-length') || 0);
     if (contentLen > 2.5 * 1024 * 1024) return null;
@@ -60,27 +64,6 @@ function scrubDeep(val) {
     return out;
   }
   return val;
-}
-
-function parseJsonSafe(rawText) {
-  const cleaned = String(rawText || '')
-    .replace(/^```json\s*/i, '')
-    .replace(/^```\s*/i, '')
-    .replace(/```\s*$/i, '')
-    .trim();
-  if (!cleaned) return null;
-
-  try {
-    return JSON.parse(cleaned);
-  } catch {}
-
-  const match = cleaned.match(/\{[\s\S]*\}/);
-  if (match) {
-    try {
-      return JSON.parse(match[0]);
-    } catch {}
-  }
-  return null;
 }
 
 function buildLocalBattlecard(candidate, mandate, reason = '') {
@@ -156,28 +139,7 @@ function buildLocalBattlecard(candidate, mandate, reason = '') {
   };
 }
 
-async function callGemini(model, apiKey, parts, timeoutMs = 5200) {
-  const base = 'https:' + '//' + 'generativelanguage.googleapis.com' + '/v1beta/models/';
-  const endpoint = base + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
-  return await fetchWithTimeout(
-    endpoint,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts }],
-        generationConfig: {
-          temperature: 0.25,
-          maxOutputTokens: 2048,
-          responseMimeType: 'application/json'
-        }
-      })
-    },
-    timeoutMs
-  );
-}
-
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
 
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -192,19 +154,12 @@ module.exports = async function handler(req, res) {
     }
 
     const blindName = getBlindName(candidate);
-    const geminiKey = String(process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
-
-    if (!geminiKey) {
-      return res.status(200).json({
-        ok: true,
-        mode: 'local',
-        model: 'Local Battlecard Engine',
-        pdfUsed: false,
-        battlecard: scrubDeep(buildLocalBattlecard(candidate, mandate, 'NO_GEMINI_KEY'))
-      });
-    }
-
     const pdfBase64 = await fetchPdfBase64(candidate.resume_url);
+
+    const proofEval = candidate.skill_proof_data?.evaluation;
+    const proofLine = proofEval
+      ? `- 90-Sec Anti-Proxy Skill-Proof: Depth ${proofEval.depthScore ?? 'N/A'}/100 | Verdict: ${proofEval.verdict || 'Completed'} | Summary: ${String(proofEval.summary || '').slice(0, 240)}`
+      : '';
 
     const promptText = `You are a Principal Technical Hiring Advisor at SI IT Consulting & Staffing.
 Build a razor-sharp, 1-page "Hiring Manager 15-Minute Interview Battlecard" for candidate "${blindName}" against the target mandate below.
@@ -232,6 +187,7 @@ CANDIDATE VERIFIED PROFILE (BLIND):
 - Joining Certainty: ${candidate.joining_risk || 'Green'} (${candidate.risk_notes || 'Standard check'})
 - Core Skills: ${candidate.skills || 'N/A'}
 - Skill Ratings: ${candidate.skill_ratings || 'N/A'}
+${proofLine}
 - Recruiter Calibration Notes: ${String(candidate.notes || 'N/A').slice(0, 1800)}
 - Resume PDF Attached: ${pdfBase64 ? 'YES — mine the attached PDF for exact tools, project claims, career transitions, and potential gaps.' : 'NO — base strictly on the verified profile and calibration notes above.'}
 
@@ -276,65 +232,47 @@ Return STRICT JSON matching this exact schema:
 }
 Provide EXACTLY 4 items in "questions" and EXACTLY 2 items in "weakSpots".`;
 
-    const envModel = (process.env.GEMINI_MODEL || '').replace(/^models\//, '').trim();
-    const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash', envModel]
-      .filter((m, i, a) => m && a.indexOf(m) === i)
-      .slice(0, 3);
-
     const partsWithPdf = pdfBase64
       ? [{ text: promptText }, { inlineData: { mimeType: 'application/pdf', data: pdfBase64 } }]
       : [{ text: promptText }];
 
-    let parsed = null;
-    let activeModel = models[0];
-    let usedPdf = false;
-    let lastError = '';
+    const aiRes = await runAi({
+      prompt: promptText,
+      parts: partsWithPdf,
+      json: true,
+      temperature: 0.25,
+      maxTokens: 2048,
+      timeoutMs: 5500,
+      totalBudgetMs: 14500
+    });
 
-    for (let i = 0; i < models.length; i++) {
-      const model = models[i];
-      activeModel = model;
-      const parts = i === 0 ? partsWithPdf : [{ text: promptText }];
-      const timeout = i === 0 ? 5200 : 2800;
-
-      try {
-        const resp = await callGemini(model, geminiKey, parts, timeout);
-        if (resp.ok) {
-          const aiData = await resp.json();
-          const rawText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const obj = parseJsonSafe(rawText);
-          if (obj && Array.isArray(obj.questions) && obj.questions.length >= 2) {
-            parsed = obj;
-            usedPdf = !!pdfBase64 && i === 0;
-            break;
-          }
-          lastError = `${model}: incomplete JSON`;
-        } else {
-          const errTxt = await resp.text();
-          lastError = `${model}: HTTP ${resp.status} ${safeErr(errTxt)}`;
-        }
-      } catch (err) {
-        lastError = `${model}: ${err.name === 'AbortError' ? 'timeout' : safeErr(err.message)}`;
-      }
-    }
+    const parsed = aiRes.ok && aiRes.data && Array.isArray(aiRes.data.questions) && aiRes.data.questions.length >= 2
+      ? aiRes.data
+      : null;
 
     if (!parsed) {
+      const reason = aiRes.errors?.slice(0, 2).join(' | ') || 'AI_UNAVAILABLE';
       return res.status(200).json({
         ok: true,
         mode: 'local',
         model: 'Local Battlecard Engine',
         pdfUsed: false,
-        battlecard: scrubDeep(buildLocalBattlecard(candidate, mandate, lastError || 'AI_UNAVAILABLE'))
+        battlecard: scrubDeep(buildLocalBattlecard(candidate, mandate, reason))
       });
     }
+
+    const usedPdf = !!pdfBase64 && aiRes.provider === 'gemini';
 
     return res.status(200).json({
       ok: true,
       mode: 'gemini',
-      model: activeModel,
+      model: aiRes.model,
       pdfUsed: usedPdf,
       battlecard: scrubDeep({
         ...parsed,
-        sourceNote: usedPdf ? 'AI Tailored from Resume PDF + Calibration Notes' : 'AI Tailored from Verified Profile + Calibration Notes'
+        sourceNote: usedPdf
+          ? 'AI Tailored from Resume PDF + Calibration Notes'
+          : 'AI Tailored from Verified Profile + Calibration Notes'
       })
     });
   } catch (err) {
@@ -343,4 +281,7 @@ Provide EXACTLY 4 items in "questions" and EXACTLY 2 items in "weakSpots".`;
       message: safeErr(err.message) || 'Failed to build Interview Battlecard.'
     });
   }
-};
+}
+
+module.exports = handler;
+module.exports.config = { maxDuration: 30 };
