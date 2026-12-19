@@ -1,5 +1,5 @@
 // Vercel Serverless Function: 1-Click AI Auto-Sourcing Engine
-// 4-API Waterfall (Serper -> Tavily -> Exa.ai -> Firecrawl) + Strict Geo-Gate + Fast Gemini Ranker
+// 4-API Waterfall (Serper -> Tavily -> Exa.ai -> Firecrawl) + Strict Geo-Gate + Auto-Discovered Gemini Ranker
 
 const US_STATES = {
   AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California',
@@ -18,6 +18,8 @@ const US_STATES = {
 const STATE_NAME_TO_CODE = Object.fromEntries(
   Object.entries(US_STATES).map(([code, name]) => [name.toLowerCase(), code])
 );
+
+let cachedGeminiModel = null;
 
 const cleanEnv = v => String(v || '').trim().replace(/^["']|["']$/g, '');
 
@@ -96,7 +98,7 @@ function getGeoConfig(market, location) {
       stateTokens: stateNames,
       stateCodes,
       xraySitePrimary: 'site:in.linkedin.com/in',
-      xraySiteFallback: 'site:linkedin.com/in "India" -site:ae.linkedin.com -site:uk.linkedin.com -site:ca.linkedin.com',
+      xraySiteFallback: 'site:linkedin.com/in "India"',
       domains: ['in.linkedin.com', 'linkedin.com'],
       countryQueryHint: 'India'
     };
@@ -113,7 +115,7 @@ function getGeoConfig(market, location) {
       stateTokens: stateNames,
       stateCodes,
       xraySitePrimary: 'site:ae.linkedin.com/in',
-      xraySiteFallback: 'site:linkedin.com/in ("Dubai" OR "UAE") -site:in.linkedin.com -site:uk.linkedin.com',
+      xraySiteFallback: 'site:linkedin.com/in ("Dubai" OR "UAE")',
       domains: ['ae.linkedin.com', 'linkedin.com'],
       countryQueryHint: 'Dubai UAE'
     };
@@ -128,8 +130,8 @@ function getGeoConfig(market, location) {
     cityTokens,
     stateTokens: stateNames,
     stateCodes,
-    xraySitePrimary: 'site:linkedin.com/in -site:in.linkedin.com -site:ae.linkedin.com -site:uk.linkedin.com -site:ca.linkedin.com -site:au.linkedin.com',
-    xraySiteFallback: 'site:linkedin.com/in "United States" -site:in.linkedin.com -site:ae.linkedin.com -site:uk.linkedin.com',
+    xraySitePrimary: 'site:linkedin.com/in -site:in.linkedin.com -site:ae.linkedin.com',
+    xraySiteFallback: 'site:linkedin.com/in "United States"',
     domains: ['www.linkedin.com', 'linkedin.com'],
     countryQueryHint: 'USA'
   };
@@ -229,17 +231,28 @@ function buildQueries(roleTitle, jdText, extraKeywords, geo) {
 
 // --- 4 SEARCH API ADAPTERS ---
 
+async function readShortError(resp) {
+  try {
+    const txt = await resp.text();
+    const parsed = JSON.parse(txt);
+    const msg = parsed.message || parsed.error?.message || parsed.detail || '';
+    return msg ? `HTTP ${resp.status}: ${String(msg).slice(0, 60)}` : `HTTP ${resp.status}`;
+  } catch {
+    return `HTTP ${resp.status}`;
+  }
+}
+
 async function searchSerper(query, key, geo) {
   const resp = await fetchWithTimeout(
     'https://google.serper.dev/search',
     {
       method: 'POST',
       headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: query, num: 20, gl: geo.gl })
+      body: JSON.stringify({ q: query, num: 10, gl: geo.gl })
     },
-    3200
+    2800
   );
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  if (!resp.ok) throw new Error(await readShortError(resp));
   const data = await resp.json();
   return (data.organic || []).map(x => ({ title: x.title, url: x.link, snippet: x.snippet }));
 }
@@ -255,13 +268,13 @@ async function searchTavily(query, key, geo) {
         query,
         topic: 'general',
         search_depth: 'basic',
-        max_results: 20,
+        max_results: 15,
         include_domains: geo.domains
       })
     },
-    3400
+    3200
   );
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  if (!resp.ok) throw new Error(await readShortError(resp));
   const data = await resp.json();
   return (data.results || []).map(x => ({ title: x.title, url: x.url, snippet: x.content }));
 }
@@ -275,14 +288,14 @@ async function searchExa(query, key, geo) {
       body: JSON.stringify({
         query: `LinkedIn profile: ${query}`,
         type: 'auto',
-        numResults: 20,
+        numResults: 15,
         includeDomains: geo.domains,
         contents: { text: { maxCharacters: 260 } }
       })
     },
-    3600
+    3400
   );
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  if (!resp.ok) throw new Error(await readShortError(resp));
   const data = await resp.json();
   return (data.results || []).map(x => ({
     title: x.title,
@@ -299,9 +312,9 @@ async function searchFirecrawl(query, key, geo) {
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
       body: JSON.stringify({ query, limit: 15, country: geo.gl })
     },
-    4000
+    3800
   );
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  if (!resp.ok) throw new Error(await readShortError(resp));
   const data = await resp.json();
   return (data.data || []).map(x => ({
     title: x.title,
@@ -310,7 +323,35 @@ async function searchFirecrawl(query, key, geo) {
   }));
 }
 
-// --- FAST GEMINI RANKER + OUTREACH BUILDER ---
+// --- GEMINI AUTO-DISCOVERY + FAST RANKER ---
+
+async function discoverFlashModels(apiKey) {
+  try {
+    const resp = await fetchWithTimeout(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+      { method: 'GET' },
+      2200
+    );
+    if (!resp.ok) return [];
+    const data = await resp.json();
+    const list = (data.models || [])
+      .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+      .map(m => String(m.name || '').replace(/^models\//, ''))
+      .filter(name => /^gemini-.*flash/i.test(name) && !/(image|audio|tts|live|vision|embedding|aqa|robotics|computer|learnlm|thinking)/i.test(name));
+
+    const scoreModel = name => {
+      const verMatch = name.match(/gemini-(\d+(?:\.\d+)?)/i);
+      const ver = verMatch ? parseFloat(verMatch[1]) : 1;
+      const liteBonus = /flash-lite/i.test(name) ? 0.3 : 0;
+      const stableBonus = /(preview|exp)/i.test(name) ? -0.15 : 0.1;
+      return ver + liteBonus + stableBonus;
+    };
+
+    return list.sort((a, b) => scoreModel(b) - scoreModel(a)).slice(0, 3);
+  } catch {
+    return [];
+  }
+}
 
 async function callGemini(model, apiKey, prompt, timeoutMs = 4800) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -319,8 +360,7 @@ async function callGemini(model, apiKey, prompt, timeoutMs = 4800) {
     maxOutputTokens: 1800,
     responseMimeType: 'application/json'
   };
-  // Disable thinking tokens on Gemini 2.5 Flash models so JSON returns in ~1.5s
-  if (/^gemini-2\.5-flash/i.test(model)) {
+  if (/^gemini-2\.5-flash($|-preview)/i.test(model)) {
     generationConfig.thinkingConfig = { thinkingBudget: 0 };
   }
   return await fetchWithTimeout(
@@ -522,11 +562,12 @@ Return STRICT JSON only (max 10 eligible candidates, sorted by matchScore desc):
 }`;
 
       const envModel = cleanEnv(process.env.GEMINI_MODEL).replace(/^models\//, '');
-      const models = ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash', envModel]
-        .filter((m, i, a) => m && a.indexOf(m) === i)
-        .slice(0, 3);
+      let modelsToTry = [cachedGeminiModel, envModel, 'gemini-2.5-flash']
+        .filter((m, i, a) => m && a.indexOf(m) === i);
 
-      for (const model of models) {
+      let discovered = false;
+      for (let idx = 0; idx < modelsToTry.length && idx < 3; idx++) {
+        const model = modelsToTry[idx];
         try {
           const aiResp = await callGemini(model, geminiKey, rankPrompt, 4800);
           if (aiResp.ok) {
@@ -534,6 +575,7 @@ Return STRICT JSON only (max 10 eligible candidates, sorted by matchScore desc):
             const rawText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
             const parsed = safeParseJson(rawText);
             if (parsed && Array.isArray(parsed.candidates)) {
+              cachedGeminiModel = model;
               geminiApplied = true;
               activeModel = `${activeProvider} + ${model}`;
               rankingMode = 'gemini';
@@ -541,9 +583,9 @@ Return STRICT JSON only (max 10 eligible candidates, sorted by matchScore desc):
                 .filter(c => c && c.linkedinUrl)
                 .sort((a, b) => (Number(b.matchScore) || 0) - (Number(a.matchScore) || 0))
                 .slice(0, 10)
-                .map((c, idx) => ({
-                  rank: idx + 1,
-                  name: c.name || `Candidate ${idx + 1}`,
+                .map((c, i) => ({
+                  rank: i + 1,
+                  name: c.name || `Candidate ${i + 1}`,
                   currentTitle: c.currentTitle || roleTitle || 'Specialist',
                   currentCompany: c.currentCompany || 'See LinkedIn Profile',
                   location: c.location || location || 'Verify Location',
@@ -558,7 +600,14 @@ Return STRICT JSON only (max 10 eligible candidates, sorted by matchScore desc):
               break;
             }
           } else {
-            geminiErrors.push(`${model}:HTTP ${aiResp.status}`);
+            geminiErrors.push(`${model}:${await readShortError(aiResp)}`);
+            if (aiResp.status === 404 && !discovered) {
+              discovered = true;
+              const liveModels = await discoverFlashModels(geminiKey);
+              for (const lm of liveModels) {
+                if (!modelsToTry.includes(lm)) modelsToTry.push(lm);
+              }
+            }
           }
         } catch (err) {
           geminiErrors.push(`${model}:${err.name === 'AbortError' ? 'timeout' : 'parse'}`);
@@ -567,7 +616,7 @@ Return STRICT JSON only (max 10 eligible candidates, sorted by matchScore desc):
     }
 
     if (!geminiApplied) {
-      const diag = geminiErrors.length ? ` [${geminiErrors[0]}]` : '';
+      const diag = geminiErrors.length ? ` [${geminiErrors.slice(0, 2).join(' | ')}]` : '';
       activeModel = `${activeProvider} + Local Geo-Rank${diag}`;
       rankedCandidates = batch.slice(0, 10).map((item, idx) =>
         parseSnippetLocally(item, idx, roleTitle, location, recruiterName, activeProvider)
