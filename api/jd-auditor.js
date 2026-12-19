@@ -1,5 +1,6 @@
 // Vercel Serverless Function: Day-1 JD Feasibility & Salary Reality Auditor
 // Powered by Shared Bulletproof Engine (Auto-Discovered Gemini + Groq Failover)
+// Supports USA (W2/C2C/1099/C2H/FTE), Dubai/UAE, and India Engagement & Work Auth Benchmarking
 
 const { runAi } = require('./_ai-engine');
 
@@ -19,9 +20,10 @@ function buildLocalAudit(input, reason = '') {
   const role = input.roleTitle || 'Target Role';
   const loc = input.location || input.market || 'Target Market';
   const rate = input.rate || 'Not specified';
-  const workModel = input.workModel || 'Not specified';
-  const isOnsite = /on-?site/i.test(`${workModel} ${loc} ${input.jdText}`);
-  const isRemote = /remote/i.test(`${workModel} ${loc}`);
+  const eng = input.employmentType || input.workModel || 'Not specified';
+  const auth = input.workAuth || 'Open / Not specified';
+  const isOnsite = /on-?site/i.test(`${input.workModel} ${loc} ${input.jdText}`);
+  const isRemote = /remote/i.test(`${input.workModel} ${loc}`);
 
   const score = isOnsite ? 58 : (isRemote ? 78 : 68);
   const verdict = score >= 75
@@ -33,14 +35,14 @@ function buildLocalAudit(input, reason = '') {
     verdict,
     estimatedTimeToFill: isOnsite ? '25–40 Days' : '14–24 Days',
     talentPoolSize: isOnsite ? 'Moderate to Scarce' : 'Moderate',
-    executiveSummary: `${role} in ${loc} (${workModel}) is fillable, but sourcing velocity will depend on aligning the ${rate} budget with local availability and separating strict must-haves from nice-to-haves.`,
+    executiveSummary: `${role} in ${loc} (${eng} | Auth: ${auth}) is fillable, but sourcing velocity will depend on aligning the ${rate} budget with local availability and separating strict must-haves from nice-to-haves.`,
     salaryReality: {
       clientOffer: rate,
-      marketRange: 'Verify against live local W2/C2C or CTC comps',
+      marketRange: 'Verify against live local W2/C2C/1099 or CTC comps',
       status: rate === 'Not specified' ? 'Needs Verification' : 'Needs Calibration',
       gapNote: isOnsite
-        ? 'Onsite mandates in localized markets typically command a 10–15% commute/relocation premium over remote benchmarks.'
-        : 'Confirm whether budget covers agency markup, benefits (W2), or all-inclusive C2C/CTC.',
+        ? 'Onsite mandates typically command a 10–15% commute/relocation premium over remote benchmarks; confirm tax term (W2/C2C/1099/C2H) burden.'
+        : `Confirm whether ${rate} reflects ${eng} gross bill rate, W2 burden, or all-inclusive C2C/1099/CTC terms.`,
       suggestedTarget: rate === 'Not specified'
         ? 'Lock a clear top-of-band budget before launching full sourcing'
         : `Keep 10–15% flexibility above ${rate} for immediate-joiner senior talent`
@@ -54,9 +56,9 @@ function buildLocalAudit(input, reason = '') {
           : 'Long unprioritized skill lists cause strong 80%-match candidates to get rejected prematurely.'
       },
       {
-        issue: 'Budget & Work Authorization Clarity',
+        issue: 'Engagement Model & Work Auth Alignment',
         severity: 'Medium',
-        impact: 'Unconfirmed work-auth rules (USC/GC/H1B or notice buyout) slow down shortlist-to-interview conversion.'
+        impact: `Confirming exact ${eng} terms and work authorization (${auth}) upfront prevents offer-stage drop-offs.`
       }
     ],
     calibrationLevers: [
@@ -65,8 +67,8 @@ function buildLocalAudit(input, reason = '') {
         poolExpansionImpact: 'Expands qualified shortlist pool by ~2x–3x and cuts time-to-submit by 40%.'
       },
       {
-        lever: 'Confirm max budget ceiling + interview turnaround SLA (48 hrs)',
-        poolExpansionImpact: 'Prevents candidate drop-off to faster competing offers.'
+        lever: 'Allow flexible engagement terms (e.g., W2 + C2C/1099 or C2H) and confirm max budget ceiling',
+        poolExpansionImpact: 'Unlocks senior independent contractors and prevents candidate drop-off to faster offers.'
       },
       {
         lever: 'Accept strong adjacent-industry experience with 2-week tool ramp-up',
@@ -75,9 +77,9 @@ function buildLocalAudit(input, reason = '') {
     ],
     clientPushbackEmail: {
       subject: `Day-1 Market Calibration & Sourcing Plan — ${role} (${loc})`,
-      body: `Hi Team,\n\nWe have kicked off our intake calibration for the ${role} role (${loc}, target budget: ${rate}). Before we run full sourcing, two quick market realities will help us deliver a strong shortlist within 72 hours:\n\n1. Priority Skills: Let us lock the top 3 Day-1 non-negotiables and treat secondary tools as trainable ramp-up items.\n2. Rate & Flexibility: Confirming top-of-band flexibility${isOnsite ? ' or a hybrid option for nearby talent' : ''} will double our active pool of verified candidates.\n\nReply with a quick thumbs-up on these two points and our first blind shortlist will be live in your Client Hiring Room shortly.\n\nBest regards,\nSI IT Consulting & Staffing`
+      body: `Hi Team,\n\nWe have kicked off our intake calibration for the ${role} role (${loc} | ${eng} | Auth: ${auth} | Budget: ${rate}). Before we run full sourcing, two quick market realities will help us deliver a strong shortlist within 72 hours:\n\n1. Priority Skills: Let us lock the top 3 Day-1 non-negotiables and treat secondary tools as trainable ramp-up items.\n2. Rate & Engagement Flexibility: Confirming top-of-band flexibility${isOnsite ? ' or a hybrid option for nearby talent' : ''} will double our active pool of verified candidates.\n\nReply with a quick thumbs-up on these two points and our first blind shortlist will be live in your Client Hiring Room shortly.\n\nBest regards,\nSI IT Consulting & Staffing`
     },
-    clientRoomPulse: `Active market calibration for ${role} in ${loc} (${rate}). Local passive talent is selective; SI IT Consulting is prioritizing verified hands-on specialists with confirmed availability and rate alignment.`,
+    clientRoomPulse: `Active market calibration for ${role} in ${loc} (${eng}, ${rate}). Local passive talent is selective; SI IT Consulting is prioritizing verified hands-on specialists with confirmed work authorization (${auth}) and rate alignment.`,
     sourceNote: reason ? `Structured Local Audit (${safeErr(reason)})` : 'Structured Local Audit'
   };
 }
@@ -99,6 +101,7 @@ async function handler(req, res) {
       rate: String(body.rate || '').trim(),
       workModel: String(body.workModel || '').trim(),
       employmentType: String(body.employmentType || '').trim(),
+      workAuth: String(body.workAuth || '').trim(),
       skills: Array.isArray(body.skills) ? body.skills.join(', ') : String(body.skills || '').trim(),
       jdText: String(body.jdText || '').trim().slice(0, 3500)
     };
@@ -116,24 +119,25 @@ MANDATE / JD INPUT:
 - Role Title: ${input.roleTitle || 'Extract from JD'}
 - Target Market: ${input.market}
 - Location: ${input.location || 'Extract from JD'}
-- Work Model: ${input.workModel || 'Extract from JD (Onsite/Hybrid/Remote)'}
-- Engagement Type: ${input.employmentType || 'Extract from JD (Contract W2/C2C / Full-Time)'}
+- Engagement / Tax Terms: ${input.employmentType || 'Extract from JD (W2 / C2C / 1099 / C2H / FTE)'}
+- Allowed Work Authorization / Visa: ${input.workAuth || 'Extract from JD (or Open)'}
+- Work Model / Schedule: ${input.workModel || 'Extract from JD (Onsite/Hybrid/Remote)'}
 - Client Budget / Offered Rate / CTC: ${input.rate || 'Not specified'}
 - Listed Core Skills: ${input.skills || 'Extract from JD'}
 - Full JD / Notes:
 ${input.jdText || 'No additional JD text provided.'}
 
 STRICT BENCHMARKING RULES:
-1. CURRENCY & MARKET ACCURACY:
-   - USA: Use USD ($/hr W2 or C2C for contract; $K/yr for FTE). Factor in metro cost (e.g., Bay Area/NYC vs Greenville SC/Midwest) and Onsite vs Remote premium.
-   - India: Use INR (LPA for FTE or ₹/month for contract). Factor in notice period (60-90 days) and tier-1 city supply.
-   - Dubai / UAE: Use AED/month (tax-free). Factor in UAE local experience vs overseas relocation.
+1. CURRENCY, TAX-TERM & WORK-AUTH ACCURACY:
+   - USA: Use USD ($/hr for W2, C2C, 1099, C2H; $K/yr for FTE). Explicitly account for W2 payroll burden (~12-18%) vs all-inclusive C2C/1099 rates, C2H conversion expectations, and visa impact (e.g., USC-only or No-C2C restricts supply and commands higher W2 rates; opening C2C/1099/H1B/GC-EAD/H4-EAD expands pool).
+   - Dubai / UAE: Use AED/month (tax-free). Account for UAE Golden Visa / Residence Visa NOC / Freelance Visa vs Overseas relocation & sponsorship timelines.
+   - India: Use INR (LPA for FTE or ₹/month for Contract/C2H/Third-Party Payroll). Account for 60-90 day notice periods, buyouts, and OCI/work-auth rules.
 2. SPOT REAL RECRUITING TRAPS:
-   - Below-market rate for senior/niche skills
+   - Below-market rate for the specified tax term (W2 vs C2C vs 1099 vs C2H) and seniority
+   - Restrictive work authorization (e.g., USC-only at low rate, or UAE local-only for scarce skills)
    - Onsite 5 days in a small/tier-2 town without relocation
    - Combining 2-3 separate job families into 1 JD ("Purple Squirrel")
-   - Restrictive visa/work-auth (e.g., USC-only) at low bill rates
-   - Contradictory years of experience vs seniority/budget
+   - Hybrid vs Remote contradictions or unclear travel/conversion terms
 3. EXECUTIVE PUSHBACK TONE: The "clientPushbackEmail" must sound like a seasoned, high-trust staffing partner — zero complaining, pure market data + concrete trade-off options so the client says "yes" to better terms on Day 1.
 4. CONCISE & PUNCHY: Fit cleanly on a 1-page executive audit report.
 
@@ -145,10 +149,10 @@ Return STRICT JSON only matching this exact schema:
   "talentPoolSize": "Deep | Moderate | Scarce | Very Scarce",
   "executiveSummary": "2 crisp executive sentences summarizing real-world fillability and the #1 bottleneck.",
   "salaryReality": {
-    "clientOffer": "Restate client offer clearly or 'Not Specified'",
-    "marketRange": "Realistic current market band in local currency (e.g., $65–$78/hr W2 or $115K–$135K FTE)",
+    "clientOffer": "Restate client offer & tax term clearly or 'Not Specified'",
+    "marketRange": "Realistic current market band in local currency & tax term (e.g., $65–$78/hr W2 or $75–$88/hr C2C/1099)",
     "status": "Below Market | Tight / Lower Quartile | Market Aligned | Competitive | Needs Verification",
-    "gapNote": "1-2 sharp sentences explaining exact rate gap, markup pressure, or onsite premium.",
+    "gapNote": "1-2 sharp sentences explaining exact rate gap, W2/C2C/1099/C2H spread impact, or visa/onsite premium.",
     "suggestedTarget": "Concrete recommended rate/CTC target to unlock A-grade candidates fast"
   },
   "redFlags": [
@@ -160,7 +164,7 @@ Return STRICT JSON only matching this exact schema:
   ],
   "calibrationLevers": [
     {
-      "lever": "Specific requirement/rate/location adjustment to propose to the client",
+      "lever": "Specific requirement/rate/tax-term/work-auth/location adjustment to propose to the client",
       "poolExpansionImpact": "Concrete expected impact (e.g., expands local pool ~2.5x, cuts sourcing cycle by 10 days)"
     }
   ],
