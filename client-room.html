@@ -243,12 +243,17 @@
       return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-    function maskName(fullName, id) {
-      const parts = (fullName || 'Candidate').trim().split(/\s+/);
+        function maskName(fullName, id) {
+      const raw = String(fullName || '').trim();
+      if (!raw || /https?:\/\/|linkedin\.com|www\.|@/i.test(raw)) {
+        return `Verified Candidate (${id})`;
+      }
+      const parts = raw.split(/\s+/);
       const first = parts[0] || 'Candidate';
       const lastInit = parts[1] ? parts[1][0].toUpperCase() + '.' : '';
-      return `${first} ${lastInit} (${id})`;
+      return `${first} ${lastInit} (${id})`.replace(/\s+/g, ' ').trim();
     }
+
 
     // Automatic Client-Side Blind PII Shield (protects agency margin even if recruiter forgets to edit notes)
     function sanitizeForClient(text, candidate) {
