@@ -250,6 +250,34 @@
       return `${first} ${lastInit} (${id})`;
     }
 
+    // Automatic Client-Side Blind PII Shield (protects agency margin even if recruiter forgets to edit notes)
+    function sanitizeForClient(text, candidate) {
+      let s = String(text || '');
+      if (!s.trim()) return '';
+      // 1. Strip full internal metadata lines (LinkedIn/GitHub/Email/Phone/Contact)
+      s = s.replace(/^\s*(?:linkedin(?:\s+profile)?|github(?:\s+profile)?|portfolio|profile\s+url|email|e-mail|phone|mobile|whatsapp|contact(?:\s+details)?)\s*[:\-]\s*.*$/gim, '');
+      // 2. Strip any remaining LinkedIn, GitHub, or raw URLs
+      s = s.replace(/(?:https?:\/\/)?(?:[a-z]{2,3}\.)?(?:www\.)?(?:linkedin\.com|github\.com|gitlab\.com|twitter\.com|x\.com)\/[^\s,;)]+/gi, '[PROFILE PROTECTED]');
+      s = s.replace(/https?:\/\/[^\s,;)]+/gi, '[LINK PROTECTED]');
+      // 3. Strip emails (including .pending placeholders) and 10+ digit phone numbers
+      s = s.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[EMAIL PROTECTED]');
+      s = s.replace(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?)\d{3,4}[\s.-]?\d{3,4}/g, m => (m.replace(/\D/g, '').length >= 10 ? '[PHONE PROTECTED]' : m));
+      // 4. Clean auto-sourcer placeholder text
+      s = s.replace(/\s+at\s+See LinkedIn Profile/gi, '');
+      s = s.replace(/See LinkedIn Profile/gi, 'Verified Industry Employer');
+      // 5. Mask candidate's surname if accidentally mentioned in notes
+      const nameParts = String(candidate?.candidate_name || '').trim().split(/\s+/).filter(Boolean);
+      if (nameParts.length >= 2) {
+        const surname = nameParts[nameParts.length - 1];
+        if (surname.length >= 3) {
+          const safeSurname = surname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          s = s.replace(new RegExp(`\\b${safeSurname}\\b`, 'gi'), surname[0].toUpperCase() + '.');
+        }
+      }
+      // 6. Collapse extra blank lines
+      return s.replace(/\n{3,}/g, '\n\n').trim();
+    }
+
     function riskPill(risk) {
       if (risk === 'Red') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-rose-50 border border-rose-200 text-rose-700 font-semibold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>High Risk</span>`;
       if (risk === 'Amber') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Moderate Risk</span>`;
@@ -335,6 +363,8 @@
         const ratings = (c.skill_ratings || '').split(',').map(s => s.trim()).filter(Boolean);
         const isApproved = c.client_decision === 'Approved for Interview';
         const isRejected = c.client_decision === 'Rejected';
+        const safeNotes = sanitizeForClient(c.notes, c) || 'Vetted by SI IT Consulting technical desk. Use Ask AI or 15-Min Battlecard for detailed calibration.';
+        const safeRiskNotes = sanitizeForClient(c.risk_notes, c) || 'Notice period, buyout flexibility, and compensation expectations confirmed.';
 
         return `
           <article class="bg-white rounded-xl border ${isApproved ? 'border-emerald-400 ring-1 ring-emerald-200' : (isRejected ? 'border-rose-200 opacity-75' : 'border-slate-200')} shadow-sm p-6 flex flex-col justify-between space-y-5">
@@ -364,13 +394,13 @@
                 <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-2">
                   <div class="text-[10px] font-bold uppercase tracking-wider text-corp-navy">Joining Certainty</div>
                   <div>${riskPill(c.joining_risk)}</div>
-                  <p class="text-[11px] text-slate-600 leading-snug">${esc(c.risk_notes || 'Notice period, buyout flexibility, and compensation expectations confirmed.')}</p>
+                  <p class="text-[11px] text-slate-600 leading-snug">${esc(safeRiskNotes)}</p>
                 </div>
               </div>
 
               <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs">
                 <div class="text-[10px] font-bold uppercase tracking-wider text-corp-navy mb-1">Technical Calibration Summary</div>
-                <p class="text-slate-700 leading-relaxed whitespace-pre-line">${esc(c.notes)}</p>
+                <p class="text-slate-700 leading-relaxed whitespace-pre-line">${esc(safeNotes)}</p>
               </div>
 
               <!-- AI ACTION SUITE: ASK AI + 15-MIN BATTLECARD + VIDEO + RESUME -->
