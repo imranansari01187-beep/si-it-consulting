@@ -1,5 +1,6 @@
 // Vercel Serverless Function: 1-Click AI Auto-Sourcing Engine
-// 4-API Waterfall (Serper -> Tavily -> Exa.ai -> Firecrawl) + Strict Geo-Gate + Auto-Discovered Gemini Ranker
+// 4-API Search Waterfall (Serper -> Tavily -> Exa.ai -> Firecrawl)
+// + Strict Geo-Gate + Auto-Discovered Gemini Failover (503-proof) + Optional Groq Backup
 
 const US_STATES = {
   AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California',
@@ -19,13 +20,17 @@ const STATE_NAME_TO_CODE = Object.fromEntries(
   Object.entries(US_STATES).map(([code, name]) => [name.toLowerCase(), code])
 );
 
-let cachedGeminiModel = null;
+// Warm-instance caches to avoid repeated discovery or hitting dead 404 models
+let cachedModelList = null;
+let cachedWorkingModel = null;
+const deadModels = new Set();
 
 const cleanEnv = v => String(v || '').trim().replace(/^["']|["']$/g, '');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const timer = setTimeout(() => controller.abort(), Math.max(800, timeoutMs));
   try {
     return await fetch(url, { ...options, signal: controller.signal });
   } finally {
@@ -236,7 +241,7 @@ async function readShortError(resp) {
     const txt = await resp.text();
     const parsed = JSON.parse(txt);
     const msg = parsed.message || parsed.error?.message || parsed.detail || '';
-    return msg ? `HTTP ${resp.status}: ${String(msg).slice(0, 60)}` : `HTTP ${resp.status}`;
+    return msg ? `HTTP ${resp.status}: ${String(msg).slice(0, 55)}` : `HTTP ${resp.status}`;
   } catch {
     return `HTTP ${resp.status}`;
   }
@@ -250,7 +255,7 @@ async function searchSerper(query, key, geo) {
       headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ q: query, num: 10, gl: geo.gl })
     },
-    2800
+    2600
   );
   if (!resp.ok) throw new Error(await readShortError(resp));
   const data = await resp.json();
@@ -272,7 +277,7 @@ async function searchTavily(query, key, geo) {
         include_domains: geo.domains
       })
     },
-    3200
+    2800
   );
   if (!resp.ok) throw new Error(await readShortError(resp));
   const data = await resp.json();
@@ -290,10 +295,10 @@ async function searchExa(query, key, geo) {
         type: 'auto',
         numResults: 15,
         includeDomains: geo.domains,
-        contents: { text: { maxCharacters: 260 } }
+        contents: { text: { maxCharacters: 240 } }
       })
     },
-    3400
+    3000
   );
   if (!resp.ok) throw new Error(await readShortError(resp));
   const data = await resp.json();
@@ -312,7 +317,7 @@ async function searchFirecrawl(query, key, geo) {
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
       body: JSON.stringify({ query, limit: 15, country: geo.gl })
     },
-    3800
+    3400
   );
   if (!resp.ok) throw new Error(await readShortError(resp));
   const data = await resp.json();
@@ -323,46 +328,52 @@ async function searchFirecrawl(query, key, geo) {
   }));
 }
 
-// --- GEMINI AUTO-DISCOVERY + FAST RANKER ---
+// --- GEMINI AUTO-DISCOVERY + 503-PROOF RANKER ---
 
-async function discoverFlashModels(apiKey) {
+async function discoverGeminiModels(apiKey) {
+  if (Array.isArray(cachedModelList) && cachedModelList.length) {
+    return cachedModelList.filter(m => !deadModels.has(m));
+  }
   try {
     const resp = await fetchWithTimeout(
       `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
       { method: 'GET' },
-      2200
+      2000
     );
     if (!resp.ok) return [];
     const data = await resp.json();
     const list = (data.models || [])
       .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
       .map(m => String(m.name || '').replace(/^models\//, ''))
-      .filter(name => /^gemini-.*flash/i.test(name) && !/(image|audio|tts|live|vision|embedding|aqa|robotics|computer|learnlm|thinking)/i.test(name));
+      .filter(name =>
+        /^gemini-/i.test(name) &&
+        !deadModels.has(name) &&
+        !/(image|audio|tts|live|vision|embedding|aqa|robotics|computer|learnlm|deep-research|nano|veo|imagen)/i.test(name)
+      );
 
+    // Prioritize: flash-lite (fastest, fewest 503s) -> flash -> pro (backup if all flash models spike)
     const scoreModel = name => {
       const verMatch = name.match(/gemini-(\d+(?:\.\d+)?)/i);
-      const ver = verMatch ? parseFloat(verMatch[1]) : 1;
-      const liteBonus = /flash-lite/i.test(name) ? 0.3 : 0;
-      const stableBonus = /(preview|exp)/i.test(name) ? -0.15 : 0.1;
-      return ver + liteBonus + stableBonus;
+      const ver = verMatch ? parseFloat(verMatch[1]) : 2.0;
+      let tier = 0;
+      if (/flash-lite/i.test(name)) tier = 30;
+      else if (/flash/i.test(name)) tier = 20;
+      else if (/pro/i.test(name)) tier = 10;
+      const previewPenalty = /(preview|exp)/i.test(name) ? -0.4 : 0.2;
+      const latestBonus = /latest/i.test(name) ? 0.5 : 0;
+      return tier + ver + previewPenalty + latestBonus;
     };
 
-    return list.sort((a, b) => scoreModel(b) - scoreModel(a)).slice(0, 3);
+    const sorted = [...new Set(list)].sort((a, b) => scoreModel(b) - scoreModel(a)).slice(0, 8);
+    if (sorted.length) cachedModelList = sorted;
+    return sorted;
   } catch {
     return [];
   }
 }
 
-async function callGemini(model, apiKey, prompt, timeoutMs = 4800) {
+async function callGemini(model, apiKey, prompt, timeoutMs = 4200) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const generationConfig = {
-    temperature: 0.1,
-    maxOutputTokens: 1800,
-    responseMimeType: 'application/json'
-  };
-  if (/^gemini-2\.5-flash($|-preview)/i.test(model)) {
-    generationConfig.thinkingConfig = { thinkingBudget: 0 };
-  }
   return await fetchWithTimeout(
     endpoint,
     {
@@ -370,11 +381,39 @@ async function callGemini(model, apiKey, prompt, timeoutMs = 4800) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig
+        generationConfig: {
+          temperature: 0.1,
+          maxOutputTokens: 2048,
+          responseMimeType: 'application/json'
+        }
       })
     },
     timeoutMs
   );
+}
+
+async function callGroq(apiKey, prompt, timeoutMs = 3500) {
+  return await fetchWithTimeout(
+    'https://api.groq.com/openai/v1/chat/completions',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        temperature: 0.1,
+        max_tokens: 1800,
+        response_format: { type: 'json_object' },
+        messages: [{ role: 'user', content: prompt }]
+      })
+    },
+    timeoutMs
+  );
+}
+
+function extractGeminiText(aiData) {
+  const parts = aiData?.candidates?.[0]?.content?.parts || [];
+  const nonThought = parts.filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('\n').trim();
+  return nonThought || parts.map(p => p.text || '').join('\n').trim();
 }
 
 function safeParseJson(rawText) {
@@ -398,6 +437,27 @@ function buildOutreach(name, currentTitle, currentCompany, hook, roleTitle, loca
     ? hook.trim()
     : `I saw your background as ${currentTitle || 'a specialist'}${currentCompany && currentCompany !== 'See LinkedIn Profile' ? ' at ' + currentCompany : ''}.`;
   return `Hi ${first},\n\n${opener} We have an urgent ${roleTitle || 'specialist'} opening (${location || 'target market'}) that aligns well with your background.\n\nOpen to a quick 10-min call this week?\n\nBest,\n${recruiterName || 'SI IT Talent Desk'} | SI IT Consulting & Staffing`;
+}
+
+function normalizeAiCandidates(list, roleTitle, location, recruiterName) {
+  return list
+    .filter(c => c && c.linkedinUrl)
+    .sort((a, b) => (Number(b.matchScore) || 0) - (Number(a.matchScore) || 0))
+    .slice(0, 10)
+    .map((c, i) => ({
+      rank: i + 1,
+      name: c.name || `Candidate ${i + 1}`,
+      currentTitle: c.currentTitle || roleTitle || 'Specialist',
+      currentCompany: c.currentCompany || 'See LinkedIn Profile',
+      location: c.location || location || 'Verify Location',
+      linkedinUrl: c.linkedinUrl,
+      matchScore: Number(c.matchScore) || 75,
+      skillsMatched: Array.isArray(c.skillsMatched) ? c.skillsMatched : [],
+      matchReasons: Array.isArray(c.matchReasons) ? c.matchReasons : [],
+      personalizedOutreach: buildOutreach(
+        c.name, c.currentTitle, c.currentCompany, c.outreachHook, roleTitle, location, recruiterName
+      )
+    }));
 }
 
 function parseSnippetLocally(item, idx, roleTitle, location, recruiterName, providerLabel) {
@@ -426,10 +486,13 @@ function parseSnippetLocally(item, idx, roleTitle, location, recruiterName, prov
 
 // --- MAIN HANDLER ---
 
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+
+  const startedAt = Date.now();
+  const msLeft = () => Math.max(0, 9200 - (Date.now() - startedAt));
 
   const providers = [
     { id: 'serper', label: 'Serper', key: cleanEnv(process.env.SERPER_API_KEY), type: 'xray', fn: searchSerper },
@@ -461,18 +524,20 @@ module.exports = async function handler(req, res) {
     const rawProfiles = [];
     const seenSlugs = new Set();
     const providerErrors = [];
-    let activeProvider = '';
+    const providersHit = [];
 
-    // 4-API Auto-Fallback Waterfall
+    // 4-API Waterfall with Top-Up if primary returns < 6 profiles (stays under 3.8s total)
     for (const provider of providers) {
+      if (rawProfiles.length >= 6 || Date.now() - startedAt > 3600) break;
+
       const queries = querySets[provider.type];
-      let providerWorked = false;
+      let addedByThisProvider = 0;
 
       try {
         for (const q of queries) {
+          if (rawProfiles.length >= 10 || Date.now() - startedAt > 3800) break;
           usedQueries.push(`[${provider.label}] ${q}`);
           const results = await provider.fn(q, provider.key, geo);
-          providerWorked = true;
 
           for (const item of results) {
             const url = String(item.url || '').split('?')[0].replace(/\/+$/, '');
@@ -487,16 +552,15 @@ module.exports = async function handler(req, res) {
             seenSlugs.add(slugKey);
 
             rawProfiles.push({ title, link: url, snippet });
+            addedByThisProvider++;
           }
 
           if (rawProfiles.length >= 8) break;
         }
 
-        if (rawProfiles.length > 0) {
-          activeProvider = provider.label;
-          break;
-        }
-        if (providerWorked) {
+        if (addedByThisProvider > 0) {
+          providersHit.push(provider.label);
+        } else {
           providerErrors.push(`${provider.label}: 0 matches`);
         }
       } catch (err) {
@@ -505,6 +569,8 @@ module.exports = async function handler(req, res) {
         usedQueries[usedQueries.length - 1] += ` (${msg})`;
       }
     }
+
+    const activeProvider = providersHit.join(' + ') || providers[0].label;
 
     if (!rawProfiles.length) {
       return res.status(200).json({
@@ -520,16 +586,14 @@ module.exports = async function handler(req, res) {
 
     const batch = rawProfiles.slice(0, 12);
     const geminiKey = cleanEnv(process.env.GEMINI_API_KEY);
+    const groqKey = cleanEnv(process.env.GROQ_API_KEY);
     let rankedCandidates = null;
-    let geminiApplied = false;
+    let aiApplied = false;
     let rankingMode = 'local';
-    let activeModel = `${activeProvider} + Local Geo-Rank`;
-    const geminiErrors = [];
+    let activeModel = `Local Geo-Rank`;
+    const aiErrors = [];
 
-    if (!geminiKey) {
-      geminiErrors.push('No GEMINI_API_KEY');
-    } else {
-      const rankPrompt = `You are a Principal Technical Recruiter. Evaluate these ${batch.length} LinkedIn profiles for the role below.
+    const rankPrompt = `You are a Principal Technical Recruiter. Evaluate these ${batch.length} LinkedIn profiles for the role below.
 
 RULES:
 1. GEO-GATE: Market="${geo.marketLabel}", Location="${location || geo.marketLabel}".
@@ -561,63 +625,97 @@ Return STRICT JSON only (max 10 eligible candidates, sorted by matchScore desc):
   ]
 }`;
 
+    // --- 1. GEMINI AUTO-DISCOVERED FAILOVER ---
+    if (geminiKey && msLeft() > 1500) {
+      const discovered = await discoverGeminiModels(geminiKey);
       const envModel = cleanEnv(process.env.GEMINI_MODEL).replace(/^models\//, '');
-      let modelsToTry = [cachedGeminiModel, envModel, 'gemini-2.5-flash']
-        .filter((m, i, a) => m && a.indexOf(m) === i);
+      const candidatesModels = [
+        cachedWorkingModel,
+        ...discovered,
+        envModel
+      ].filter((m, i, a) => m && !deadModels.has(m) && a.indexOf(m) === i);
 
-      let discovered = false;
-      for (let idx = 0; idx < modelsToTry.length && idx < 3; idx++) {
-        const model = modelsToTry[idx];
+      const busyModels = [];
+
+      for (const model of candidatesModels.slice(0, 5)) {
+        if (msLeft() < 1200) break;
         try {
-          const aiResp = await callGemini(model, geminiKey, rankPrompt, 4800);
+          const aiResp = await callGemini(model, geminiKey, rankPrompt, Math.min(3600, msLeft()));
           if (aiResp.ok) {
             const aiData = await aiResp.json();
-            const rawText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            const parsed = safeParseJson(rawText);
+            const parsed = safeParseJson(extractGeminiText(aiData));
             if (parsed && Array.isArray(parsed.candidates)) {
-              cachedGeminiModel = model;
-              geminiApplied = true;
-              activeModel = `${activeProvider} + ${model}`;
+              cachedWorkingModel = model;
+              aiApplied = true;
               rankingMode = 'gemini';
-              rankedCandidates = parsed.candidates
-                .filter(c => c && c.linkedinUrl)
-                .sort((a, b) => (Number(b.matchScore) || 0) - (Number(a.matchScore) || 0))
-                .slice(0, 10)
-                .map((c, i) => ({
-                  rank: i + 1,
-                  name: c.name || `Candidate ${i + 1}`,
-                  currentTitle: c.currentTitle || roleTitle || 'Specialist',
-                  currentCompany: c.currentCompany || 'See LinkedIn Profile',
-                  location: c.location || location || 'Verify Location',
-                  linkedinUrl: c.linkedinUrl,
-                  matchScore: Number(c.matchScore) || 75,
-                  skillsMatched: Array.isArray(c.skillsMatched) ? c.skillsMatched : [],
-                  matchReasons: Array.isArray(c.matchReasons) ? c.matchReasons : [],
-                  personalizedOutreach: buildOutreach(
-                    c.name, c.currentTitle, c.currentCompany, c.outreachHook, roleTitle, location, recruiterName
-                  )
-                }));
+              activeModel = `${model} (${activeProvider})`;
+              rankedCandidates = normalizeAiCandidates(parsed.candidates, roleTitle, location, recruiterName);
               break;
             }
           } else {
-            geminiErrors.push(`${model}:${await readShortError(aiResp)}`);
-            if (aiResp.status === 404 && !discovered) {
-              discovered = true;
-              const liveModels = await discoverFlashModels(geminiKey);
-              for (const lm of liveModels) {
-                if (!modelsToTry.includes(lm)) modelsToTry.push(lm);
-              }
+            const errTxt = await readShortError(aiResp);
+            aiErrors.push(`${model}:${errTxt}`);
+            if (aiResp.status === 404) {
+              deadModels.add(model);
+              if (cachedWorkingModel === model) cachedWorkingModel = null;
+            } else if (aiResp.status === 503 || aiResp.status === 429) {
+              busyModels.push(model);
             }
           }
         } catch (err) {
-          geminiErrors.push(`${model}:${err.name === 'AbortError' ? 'timeout' : 'parse'}`);
+          aiErrors.push(`${model}:${err.name === 'AbortError' ? 'timeout' : 'parse'}`);
+        }
+      }
+
+      // Single fast retry on temporary 503 spike if budget allows
+      if (!aiApplied && busyModels.length && msLeft() > 2200) {
+        await sleep(550);
+        const retryModel = busyModels[0];
+        try {
+          const aiResp = await callGemini(retryModel, geminiKey, rankPrompt, Math.min(3200, msLeft()));
+          if (aiResp.ok) {
+            const aiData = await aiResp.json();
+            const parsed = safeParseJson(extractGeminiText(aiData));
+            if (parsed && Array.isArray(parsed.candidates)) {
+              cachedWorkingModel = retryModel;
+              aiApplied = true;
+              rankingMode = 'gemini';
+              activeModel = `${retryModel} (${activeProvider})`;
+              rankedCandidates = normalizeAiCandidates(parsed.candidates, roleTitle, location, recruiterName);
+            }
+          }
+        } catch {
+          // Proceed to Groq or local fallback
         }
       }
     }
 
-    if (!geminiApplied) {
-      const diag = geminiErrors.length ? ` [${geminiErrors.slice(0, 2).join(' | ')}]` : '';
-      activeModel = `${activeProvider} + Local Geo-Rank${diag}`;
+    // --- 2. OPTIONAL GROQ FREE LLM BACKUP (Triggers only if all Gemini models are 503/down) ---
+    if (!aiApplied && groqKey && msLeft() > 1400) {
+      try {
+        const gResp = await callGroq(groqKey, rankPrompt, Math.min(3200, msLeft()));
+        if (gResp.ok) {
+          const gData = await gResp.json();
+          const rawText = gData?.choices?.[0]?.message?.content || '';
+          const parsed = safeParseJson(rawText);
+          if (parsed && Array.isArray(parsed.candidates)) {
+            aiApplied = true;
+            rankingMode = 'gemini';
+            activeModel = `Groq Llama-3.3 (${activeProvider})`;
+            rankedCandidates = normalizeAiCandidates(parsed.candidates, roleTitle, location, recruiterName);
+          }
+        } else {
+          aiErrors.push(`Groq:${await readShortError(gResp)}`);
+        }
+      } catch (err) {
+        aiErrors.push(`Groq:${err.name === 'AbortError' ? 'timeout' : 'parse'}`);
+      }
+    }
+
+    // --- 3. SAFE LOCAL FALLBACK ---
+    if (!aiApplied) {
+      const diag = aiErrors.length ? ` [${aiErrors.slice(0, 2).join(' | ')}]` : '';
+      activeModel = `Local Geo-Rank (${activeProvider})${diag}`;
       rankedCandidates = batch.slice(0, 10).map((item, idx) =>
         parseSnippetLocally(item, idx, roleTitle, location, recruiterName, activeProvider)
       );
@@ -628,7 +726,7 @@ Return STRICT JSON only (max 10 eligible candidates, sorted by matchScore desc):
       mode: rankingMode,
       model: activeModel,
       searchProvider: activeProvider,
-      fallbackLog: [...providerErrors, ...geminiErrors],
+      fallbackLog: [...providerErrors, ...aiErrors],
       queriesUsed: usedQueries,
       totalScanned: batch.length,
       candidates: rankedCandidates || [],
@@ -645,4 +743,7 @@ Return STRICT JSON only (max 10 eligible candidates, sorted by matchScore desc):
         : (err.message || 'Auto-sourcing request failed.')
     });
   }
-};
+}
+
+module.exports = handler;
+module.exports.config = { maxDuration: 30 };
