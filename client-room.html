@@ -74,7 +74,7 @@
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Interactive AI Client Room</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">No Email Clutter. Interrogate Verified Shortlists Instantly.</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Skip scanning long PDF resumes. Ask our AI Advisor direct questions about any shortlisted candidate, open a tailored 15-Minute Interview Battlecard, and approve interviews in one click.
+            Skip scanning long PDF resumes. Ask our AI Advisor direct questions about any shortlisted candidate, approve interviews in one click, and unlock a tailored 15-Minute Interview Guide for your hiring panel.
           </p>
         </div>
 
@@ -85,7 +85,7 @@
           </div>
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-            <span><strong>15-Min Interview Battlecard:</strong> 2 weak spots + 4 Strong vs. Red-Flag probe questions</span>
+            <span><strong>15-Min Interview Guide:</strong> Key areas to validate + 4 tailored technical probe questions (unlocks on approval)</span>
           </div>
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
@@ -198,7 +198,7 @@
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 class="font-display text-lg font-bold text-corp-navy">Vetted Candidate Shortlist (Blind Profiles)</h2>
-          <span class="text-xs text-slate-500">Use <strong>Ask AI</strong> or open a <strong>15-Min Interview Battlecard</strong> before approving.</span>
+          <span class="text-xs text-slate-500">Use <strong>Ask AI</strong> to evaluate fit, then <strong>Approve for Interview</strong> to unlock the 15-Min Interview Guide.</span>
         </div>
         <div id="candidatesContainer" class="grid lg:grid-cols-2 gap-6"></div>
       </div>
@@ -243,7 +243,7 @@
       return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-        function maskName(fullName, id) {
+    function maskName(fullName, id) {
       const raw = String(fullName || '').trim();
       if (!raw || /https?:\/\/|linkedin\.com|www\.|@/i.test(raw)) {
         return `Verified Candidate (${id})`;
@@ -254,23 +254,17 @@
       return `${first} ${lastInit} (${id})`.replace(/\s+/g, ' ').trim();
     }
 
-
     // Automatic Client-Side Blind PII Shield (protects agency margin even if recruiter forgets to edit notes)
     function sanitizeForClient(text, candidate) {
       let s = String(text || '');
       if (!s.trim()) return '';
-      // 1. Strip full internal metadata lines (LinkedIn/GitHub/Email/Phone/Contact)
       s = s.replace(/^\s*(?:linkedin(?:\s+profile)?|github(?:\s+profile)?|portfolio|profile\s+url|email|e-mail|phone|mobile|whatsapp|contact(?:\s+details)?)\s*[:\-]\s*.*$/gim, '');
-      // 2. Strip any remaining LinkedIn, GitHub, or raw URLs
       s = s.replace(/(?:https?:\/\/)?(?:[a-z]{2,3}\.)?(?:www\.)?(?:linkedin\.com|github\.com|gitlab\.com|twitter\.com|x\.com)\/[^\s,;)]+/gi, '[PROFILE PROTECTED]');
       s = s.replace(/https?:\/\/[^\s,;)]+/gi, '[LINK PROTECTED]');
-      // 3. Strip emails (including .pending placeholders) and 10+ digit phone numbers
       s = s.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[EMAIL PROTECTED]');
       s = s.replace(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?)\d{3,4}[\s.-]?\d{3,4}/g, m => (m.replace(/\D/g, '').length >= 10 ? '[PHONE PROTECTED]' : m));
-      // 4. Clean auto-sourcer placeholder text
       s = s.replace(/\s+at\s+See LinkedIn Profile/gi, '');
       s = s.replace(/See LinkedIn Profile/gi, 'Verified Industry Employer');
-      // 5. Mask candidate's surname if accidentally mentioned in notes
       const nameParts = String(candidate?.candidate_name || '').trim().split(/\s+/).filter(Boolean);
       if (nameParts.length >= 2) {
         const surname = nameParts[nameParts.length - 1];
@@ -279,7 +273,6 @@
           s = s.replace(new RegExp(`\\b${safeSurname}\\b`, 'gi'), surname[0].toUpperCase() + '.');
         }
       }
-      // 6. Collapse extra blank lines
       return s.replace(/\n{3,}/g, '\n\n').trim();
     }
 
@@ -368,8 +361,21 @@
         const ratings = (c.skill_ratings || '').split(',').map(s => s.trim()).filter(Boolean);
         const isApproved = c.client_decision === 'Approved for Interview';
         const isRejected = c.client_decision === 'Rejected';
-        const safeNotes = sanitizeForClient(c.notes, c) || 'Vetted by SI IT Consulting technical desk. Use Ask AI or 15-Min Battlecard for detailed calibration.';
+        const blindLabel = maskName(c.candidate_name, c.id);
+        const safeNotes = sanitizeForClient(c.notes, c) || 'Vetted by SI IT Consulting technical desk. Use Ask AI for detailed calibration.';
         const safeRiskNotes = sanitizeForClient(c.risk_notes, c) || 'Notice period, buyout flexibility, and compensation expectations confirmed.';
+
+        const interviewGuideBtn = isApproved
+          ? `<button type="button" onclick="openInterviewBattlecard('${esc(c.id)}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold shadow-sm transition">
+              <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+              <span>15-Min Interview Guide</span>
+            </button>`
+          : (!isRejected
+              ? `<button type="button" onclick="openLockedGuidePrompt('${esc(c.id)}', '${esc(blindLabel)}')" title="Approve candidate for interview to unlock their tailored 15-Min Interview Guide" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-amber-50 border border-slate-300 hover:border-amber-300 text-slate-600 hover:text-amber-950 text-xs font-semibold transition">
+                  <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  <span>15-Min Guide (Unlocks on Approval)</span>
+                </button>`
+              : '');
 
         return `
           <article class="bg-white rounded-xl border ${isApproved ? 'border-emerald-400 ring-1 ring-emerald-200' : (isRejected ? 'border-rose-200 opacity-75' : 'border-slate-200')} shadow-sm p-6 flex flex-col justify-between space-y-5">
@@ -377,7 +383,7 @@
               <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
-                    <h3 class="font-display text-lg font-bold text-corp-navy">${esc(maskName(c.candidate_name, c.id))}</h3>
+                    <h3 class="font-display text-lg font-bold text-corp-navy">${esc(blindLabel)}</h3>
                     ${c.si_verified ? '<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[10px] font-semibold border border-emerald-200">SI Verified</span>' : '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Screened</span>'}
                   </div>
                   <div class="text-xs text-slate-500 mt-0.5">${esc(c.location)} &bull; ${esc(c.work_auth)}</div>
@@ -408,16 +414,13 @@
                 <p class="text-slate-700 leading-relaxed whitespace-pre-line">${esc(safeNotes)}</p>
               </div>
 
-              <!-- AI ACTION SUITE: ASK AI + 15-MIN BATTLECARD + VIDEO + RESUME -->
+              <!-- AI ACTION SUITE: ASK AI + APPROVAL-UNLOCKED INTERVIEW GUIDE + VIDEO + RESUME -->
               <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="openAskCandidate('${esc(c.id)}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-corp-teal hover:bg-corp-navy text-white text-xs font-semibold shadow-sm transition">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                   <span>Ask AI</span>
                 </button>
-                <button type="button" onclick="openInterviewBattlecard('${esc(c.id)}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold shadow-sm transition">
-                  <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
-                  <span>15-Min Battlecard</span>
-                </button>
+                ${interviewGuideBtn}
                 ${c.video_intro_url ? `<a href="${esc(c.video_intro_url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span>60s Video</span>
@@ -432,7 +435,7 @@
             <div class="pt-4 border-t border-slate-100">
               ${isApproved ? `
                 <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                  <strong>Approved for Interview</strong>
+                  <strong>Approved for Interview &bull; 15-Min Interview Guide Unlocked</strong>
                   ${c.client_feedback ? `<div class="text-[11px] mt-0.5 text-emerald-800">Note: ${esc(c.client_feedback)}</div>` : ''}
                 </div>
               ` : isRejected ? `
@@ -442,10 +445,10 @@
                 </div>
               ` : `
                 <div class="flex flex-wrap gap-2.5">
-                  <button onclick="openDecisionModal('${esc(c.id)}', 'Approved for Interview', '${esc(maskName(c.candidate_name, c.id))}')" class="flex-1 py-2.5 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm transition">
+                  <button onclick="openDecisionModal('${esc(c.id)}', 'Approved for Interview', '${esc(blindLabel)}')" class="flex-1 py-2.5 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm transition">
                     Approve for Interview
                   </button>
-                  <button onclick="openDecisionModal('${esc(c.id)}', 'Rejected', '${esc(maskName(c.candidate_name, c.id))}')" class="py-2.5 px-4 rounded-lg bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 text-xs font-semibold transition">
+                  <button onclick="openDecisionModal('${esc(c.id)}', 'Rejected', '${esc(blindLabel)}')" class="py-2.5 px-4 rounded-lg bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 text-xs font-semibold transition">
                     Pass with Reason
                   </button>
                 </div>
@@ -456,6 +459,13 @@
       }).join('');
     }
 
+    function openLockedGuidePrompt(candId, label) {
+      openDecisionModal(candId, 'Approved for Interview', label);
+      document.getElementById('decModalTitle').textContent = `Unlock 15-Min Interview Guide for ${label}`;
+      document.getElementById('decModalSub').textContent =
+        'Approve this candidate for an interview to instantly unlock their tailored 15-Min Interview Guide (Key Areas to Validate + 4 technical probe questions). Share preferred time slots below.';
+    }
+
     function openDecisionModal(candId, decisionType, label) {
       document.getElementById('decCandidateId').value = candId;
       document.getElementById('decType').value = decisionType;
@@ -463,7 +473,7 @@
       const isApp = decisionType === 'Approved for Interview';
       document.getElementById('decModalTitle').textContent = isApp ? `Approve ${label} for Interview` : `Pass on ${label}`;
       document.getElementById('decModalSub').textContent = isApp
-        ? 'Share preferred interview time slots or panel details. Our desk will lock the invite immediately.'
+        ? 'Share preferred interview time slots or panel details. Approving also unlocks their tailored 15-Min Interview Guide.'
         : 'A 1-line reason helps our recruiting desk calibrate the very next batch accurately.';
       document.getElementById('decNoteLabel').textContent = isApp ? 'Preferred Interview Slots / Notes *' : 'Feedback / Reason *';
       document.getElementById('decSubmitBtn').className = isApp
