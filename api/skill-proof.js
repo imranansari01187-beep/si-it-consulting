@@ -1,4 +1,8 @@
-// Vercel Serverless Function: AI Anti-Proxy 90-Second Skill-Proof Engine (Question Generator + Live Answer Grader)
+// Vercel Serverless Function: AI Anti-Proxy 90-Second Skill-Proof Engine
+// Powered by Shared Bulletproof Engine (Auto-Discovered Gemini + Groq Failover)
+
+const { runAi } = require('./_ai-engine');
+
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -22,7 +26,7 @@ async function fetchPdfBase64(resumeUrl) {
   if (!/\.pdf(\?|$)/i.test(cleanUrl)) return null;
 
   try {
-    const resp = await fetchWithTimeout(cleanUrl, { method: 'GET' }, 1800);
+    const resp = await fetchWithTimeout(cleanUrl, { method: 'GET' }, 2000);
     if (!resp.ok) return null;
     const contentLen = Number(resp.headers.get('content-length') || 0);
     if (contentLen > 2.5 * 1024 * 1024) return null;
@@ -33,48 +37,6 @@ async function fetchPdfBase64(resumeUrl) {
   } catch {
     return null;
   }
-}
-
-function parseJsonSafe(rawText) {
-  const cleaned = String(rawText || '')
-    .replace(/^```json\s*/i, '')
-    .replace(/^```\s*/i, '')
-    .replace(/```\s*$/i, '')
-    .trim();
-  if (!cleaned) return null;
-
-  try {
-    return JSON.parse(cleaned);
-  } catch {}
-
-  const match = cleaned.match(/\{[\s\S]*\}/);
-  if (match) {
-    try {
-      return JSON.parse(match[0]);
-    } catch {}
-  }
-  return null;
-}
-
-async function callGemini(model, apiKey, parts, timeoutMs = 4800) {
-  const base = 'https:' + '//' + 'generativelanguage.googleapis.com' + '/v1beta/models/';
-  const endpoint = base + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
-  return await fetchWithTimeout(
-    endpoint,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts }],
-        generationConfig: {
-          temperature: 0.35,
-          maxOutputTokens: 1024,
-          responseMimeType: 'application/json'
-        }
-      })
-    },
-    timeoutMs
-  );
 }
 
 function localGenerateQuestions(candidate, mandate) {
@@ -145,41 +107,7 @@ function localEvaluateAnswer(transcript, durationSec, tabSwitches) {
   };
 }
 
-async function runGeminiChain(geminiKey, promptText, pdfBase64 = null) {
-  const envModel = (process.env.GEMINI_MODEL || '').replace(/^models\//, '').trim();
-  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash', envModel]
-    .filter((m, i, a) => m && a.indexOf(m) === i)
-    .slice(0, 3);
-
-  const partsWithPdf = pdfBase64
-    ? [{ text: promptText }, { inlineData: { mimeType: 'application/pdf', data: pdfBase64 } }]
-    : [{ text: promptText }];
-
-  let lastError = '';
-  for (let i = 0; i < models.length; i++) {
-    const model = models[i];
-    const parts = i === 0 ? partsWithPdf : [{ text: promptText }];
-    const timeout = i === 0 ? 4800 : 2400;
-    try {
-      const resp = await callGemini(model, geminiKey, parts, timeout);
-      if (resp.ok) {
-        const aiData = await resp.json();
-        const rawText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        const obj = parseJsonSafe(rawText);
-        if (obj) return { ok: true, model, data: obj };
-        lastError = `${model}: bad JSON`;
-      } else {
-        const txt = await resp.text();
-        lastError = `${model}: HTTP ${resp.status} ${safeErr(txt)}`;
-      }
-    } catch (err) {
-      lastError = `${model}: ${err.name === 'AbortError' ? 'timeout' : safeErr(err.message)}`;
-    }
-  }
-  return { ok: false, error: lastError };
-}
-
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
 
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -188,14 +116,9 @@ module.exports = async function handler(req, res) {
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const { action, candidate, mandate, questions, transcript, durationSec, tabSwitches } = body;
-    const geminiKey = String(process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
 
     if (action === 'generate') {
       if (!candidate) return res.status(400).json({ ok: false, message: 'Candidate details required.' });
-
-      if (!geminiKey) {
-        return res.status(200).json({ ok: true, mode: 'local', ...localGenerateQuestions(candidate, mandate) });
-      }
 
       const pdfBase64 = await fetchPdfBase64(candidate.resume_url);
       const promptText = `You are an Anti-Proxy Technical Verifier for SI IT Consulting & Staffing.
@@ -219,14 +142,28 @@ Return STRICT JSON only:
   "expectedSignals": ["Concrete tool/term 1", "Concrete term 2", "Concrete term 3"]
 }`;
 
-      const result = await runGeminiChain(geminiKey, promptText, pdfBase64);
-      if (result.ok && Array.isArray(result.data.questions) && result.data.questions.length >= 2) {
+      const parts = pdfBase64
+        ? [{ text: promptText }, { inlineData: { mimeType: 'application/pdf', data: pdfBase64 } }]
+        : [{ text: promptText }];
+
+      const aiRes = await runAi({
+        prompt: promptText,
+        parts,
+        json: true,
+        temperature: 0.35,
+        maxTokens: 1024,
+        timeoutMs: 5200,
+        totalBudgetMs: 14000
+      });
+
+      if (aiRes.ok && aiRes.data && Array.isArray(aiRes.data.questions) && aiRes.data.questions.length >= 2) {
         return res.status(200).json({
           ok: true,
           mode: 'gemini',
-          model: result.model,
-          questions: result.data.questions.slice(0, 2),
-          expectedSignals: Array.isArray(result.data.expectedSignals) ? result.data.expectedSignals.slice(0, 6) : []
+          model: aiRes.model,
+          pdfUsed: !!pdfBase64 && aiRes.provider === 'gemini',
+          questions: aiRes.data.questions.slice(0, 2),
+          expectedSignals: Array.isArray(aiRes.data.expectedSignals) ? aiRes.data.expectedSignals.slice(0, 6) : []
         });
       }
 
@@ -238,7 +175,7 @@ Return STRICT JSON only:
       const dur = Math.max(0, Number(durationSec) || 0);
       const switches = Math.max(0, Number(tabSwitches) || 0);
 
-      if (!geminiKey || cleanTranscript.split(/\s+/).filter(Boolean).length < 12) {
+      if (cleanTranscript.split(/\s+/).filter(Boolean).length < 12) {
         return res.status(200).json({
           ok: true,
           mode: 'local',
@@ -275,10 +212,19 @@ Return STRICT JSON only:
   "flags": ["Short risk/gap flag if any, or empty array"]
 }`;
 
-      const result = await runGeminiChain(geminiKey, evalPrompt, null);
-      if (result.ok && typeof result.data.depthScore === 'number') {
-        const d = result.data;
-        let finalScore = Math.max(0, Math.min(100, Math.round(d.depthScore)));
+      const aiRes = await runAi({
+        prompt: evalPrompt,
+        json: true,
+        temperature: 0.2,
+        maxTokens: 1024,
+        timeoutMs: 5000,
+        totalBudgetMs: 14000
+      });
+
+      const rawScore = aiRes.ok && aiRes.data ? Number(aiRes.data.depthScore) : NaN;
+      if (aiRes.ok && aiRes.data && !Number.isNaN(rawScore)) {
+        const d = aiRes.data;
+        let finalScore = Math.max(0, Math.min(100, Math.round(rawScore)));
         const flags = Array.isArray(d.flags) ? [...d.flags] : [];
         let verdict = d.authenticityVerdict || (finalScore >= 65 ? 'Verified Authentic' : 'Needs Manual Review');
 
@@ -294,7 +240,7 @@ Return STRICT JSON only:
         return res.status(200).json({
           ok: true,
           mode: 'gemini',
-          model: result.model,
+          model: aiRes.model,
           evaluation: {
             depthScore: finalScore,
             authenticityVerdict: verdict,
@@ -319,4 +265,7 @@ Return STRICT JSON only:
       message: safeErr(err.message) || 'Skill-Proof engine error.'
     });
   }
-};
+}
+
+module.exports = handler;
+module.exports.config = { maxDuration: 30 };
