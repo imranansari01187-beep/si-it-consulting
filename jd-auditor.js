@@ -1,5 +1,5 @@
 // SI IT Consulting — Day-1 JD Feasibility & Salary Reality Auditor Modal
-// Supports both Existing Mandate Audits & Standalone Fresh JD Intake Checks + 1-Page PDF Export + Market Pulse Sync
+// Supports USA (W2/C2C/1099/C2H/FTE), Dubai/UAE & India Engagement + Full Work Authorization
 (function () {
   let cfg = null;
   let activeMandateId = '';
@@ -92,25 +92,33 @@
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Client Budget / Rate / CTC</label>
-                <input id="jdInRate" type="text" placeholder="e.g., $60/hr W2 or 18 LPA" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none" />
+                <input id="jdInRate" type="text" placeholder="e.g., $65/hr W2 or $75/hr C2C" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none" />
               </div>
             </div>
             <div class="grid sm:grid-cols-3 gap-3">
               <div>
-                <label class="block font-semibold text-slate-700 mb-1">Work Model &amp; Engagement</label>
-                <input id="jdInWorkModel" type="text" placeholder="e.g., Onsite 5 days, 12-Month Contract" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none" />
+                <label class="block font-semibold text-slate-700 mb-1">Engagement / Tax Terms</label>
+                <input id="jdInEngagement" type="text" placeholder="e.g., W2, C2C, 1099, C2H, FTE" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none" />
               </div>
-              <div class="sm:col-span-2">
-                <label class="block font-semibold text-slate-700 mb-1">Core Skills (comma-separated)</label>
-                <input id="jdInSkills" type="text" placeholder="e.g., PPAP, APQP, CNC Machining, Forging, GD&T" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none" />
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Allowed Work Authorization</label>
+                <input id="jdInWorkAuth" type="text" placeholder="e.g., USC, GC, H1B, Golden Visa, Any" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Work Model / Schedule</label>
+                <input id="jdInWorkModel" type="text" placeholder="e.g., Hybrid 3 days / Onsite / Remote" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none" />
               </div>
             </div>
             <div>
+              <label class="block font-semibold text-slate-700 mb-1">Core Skills (comma-separated)</label>
+              <input id="jdInSkills" type="text" placeholder="e.g., PPAP, APQP, CNC Machining, Forging, GD&T" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none" />
+            </div>
+            <div>
               <label class="block font-semibold text-slate-700 mb-1">Full Job Description / Client Intake Notes (optional — improves audit precision)</label>
-              <textarea id="jdInText" rows="3" placeholder="Paste full client JD, visa constraints (USC/GC/H1B), years of experience, or client remarks..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none"></textarea>
+              <textarea id="jdInText" rows="3" placeholder="Paste full client JD, years of experience, conversion rules, notice expectations, or client remarks..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490] focus:outline-none"></textarea>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <span class="text-[11px] text-slate-500">Checks salary reality, purple-squirrel traps, and drafts a Day-1 client calibration email.</span>
+              <span class="text-[11px] text-slate-500">Checks W2/C2C/1099/C2H rate reality, work-auth supply, purple-squirrel traps, and drafts a Day-1 client email.</span>
               <button id="jdRunBtn" type="submit" class="px-5 py-2.5 rounded-lg bg-[#0F2156] hover:bg-[#0E7490] text-white font-semibold shadow-sm transition">
                 Run Day-1 Reality Audit
               </button>
@@ -152,7 +160,7 @@
         <div class="w-10 h-10 border-4 border-[#0E7490] border-t-transparent rounded-full animate-spin mx-auto"></div>
         <div class="text-sm font-bold text-[#0F2156]">Running Day-1 Feasibility &amp; Salary Reality Audit...</div>
         <p class="text-xs text-slate-500 max-w-md mx-auto">
-          Benchmarking <strong>${esc(roleTitle || 'this mandate')}</strong> against local compensation bands, work-model supply, and purple-squirrel traps.
+          Benchmarking <strong>${esc(roleTitle || 'this mandate')}</strong> against local compensation bands, tax terms, work-auth supply, and purple-squirrel traps.
         </p>
       </div>
     `;
@@ -171,6 +179,8 @@
     document.getElementById('jdAuditHeaderTitle').textContent = `${input.roleTitle || 'Mandate'} • ${input.location || input.market}`;
     document.getElementById('jdPrintBtn').classList.remove('hidden');
 
+    const metaParts = [input.market, input.location, input.employmentType, input.workAuth ? `Auth: ${input.workAuth}` : ''].filter(Boolean);
+
     const area = document.getElementById('siJdAuditPrintArea');
     area.innerHTML = `
       <!-- PRINTABLE HEADER -->
@@ -180,9 +190,9 @@
             <div class="text-base font-extrabold text-[#0F2156] tracking-tight">SI IT <span class="text-[#0E7490]">CONSULTING &amp; STAFFING</span></div>
             <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-0.5">Day-1 JD Feasibility &amp; Salary Reality Report</div>
           </div>
-          <div class="text-right">
+          <div class="text-right max-w-md">
             <div class="font-bold text-[#0F2156] text-sm">${esc(input.roleTitle)}${input.mandateId ? ` (${esc(input.mandateId)})` : ''}</div>
-            <div class="text-[11px] text-slate-500">${esc(input.market)} &bull; ${esc(input.location || 'Location TBD')} &bull; ${esc(input.workModel || 'Standard')}</div>
+            <div class="text-[11px] text-slate-500">${esc(metaParts.join(' • '))}</div>
             <div class="text-[10px] text-[#0E7490] font-semibold mt-0.5">${esc(a.sourceNote || 'SI Market Intelligence')}</div>
           </div>
         </div>
@@ -290,7 +300,7 @@
 
   async function executeAudit(input, forceRefresh = false) {
     const cacheKey = activeMandateId && !forceRefresh
-      ? `${activeMandateId}:${input.roleTitle}:${input.rate}:${input.location}:${input.jdText.slice(0, 80)}`
+      ? `${activeMandateId}:${input.roleTitle}:${input.rate}:${input.employmentType}:${input.workAuth}:${input.location}:${input.jdText.slice(0, 60)}`
       : '';
 
     if (cacheKey && auditCache[cacheKey]) {
@@ -314,7 +324,6 @@
       }
       if (cacheKey) auditCache[cacheKey] = data;
       renderAudit(data, input);
-      // Collapse form after successful audit so 1-page report stands out
       const form = document.getElementById('jdAuditForm');
       if (form) form.classList.add('hidden');
     } catch (err) {
@@ -347,7 +356,9 @@
 
     document.getElementById('jdInLocation').value = m?.location || '';
     document.getElementById('jdInRate').value = m?.rate || '';
-    document.getElementById('jdInWorkModel').value = [m?.work_model, m?.employment_type].filter(Boolean).join(', ') || '';
+    document.getElementById('jdInEngagement').value = m?.engagement_type || m?.employment_type || '';
+    document.getElementById('jdInWorkAuth').value = m?.work_auth || '';
+    document.getElementById('jdInWorkModel').value = m?.work_model || '';
     document.getElementById('jdInSkills').value = Array.isArray(m?.skills) ? m.skills.join(', ') : (m?.skills || '');
     document.getElementById('jdInText').value = m?.description || m?.jd_text || m?.market_pulse || '';
 
@@ -360,7 +371,6 @@
 
     document.getElementById('siJdAuditModal').classList.remove('hidden');
 
-    // Auto-run immediately when opened from an existing mandate card
     if (m && m.title) {
       const input = {
         mandateId: m.id,
@@ -369,6 +379,8 @@
         market: mktSel.value,
         location: m.location || '',
         rate: m.rate || '',
+        employmentType: document.getElementById('jdInEngagement').value.trim(),
+        workAuth: document.getElementById('jdInWorkAuth').value.trim(),
         workModel: document.getElementById('jdInWorkModel').value.trim(),
         skills: document.getElementById('jdInSkills').value.trim(),
         jdText: document.getElementById('jdInText').value.trim()
@@ -387,6 +399,8 @@
       market: document.getElementById('jdInMarket').value,
       location: document.getElementById('jdInLocation').value.trim(),
       rate: document.getElementById('jdInRate').value.trim(),
+      employmentType: document.getElementById('jdInEngagement').value.trim(),
+      workAuth: document.getElementById('jdInWorkAuth').value.trim(),
       workModel: document.getElementById('jdInWorkModel').value.trim(),
       skills: document.getElementById('jdInSkills').value.trim(),
       jdText: document.getElementById('jdInText').value.trim()
