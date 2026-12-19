@@ -1,4 +1,8 @@
-// Vercel Serverless Function: Interactive "Ask the Candidate" AI Client Room (Link-Safe URL + Redacted Errors)
+// Vercel Serverless Function: Interactive "Ask the Candidate" AI Client Room
+// Powered by Shared Bulletproof Engine (Auto-Discovered Gemini + Groq Failover)
+
+const { runAi } = require('./_ai-engine');
+
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -22,7 +26,7 @@ async function fetchPdfBase64(resumeUrl) {
   if (!/\.pdf(\?|$)/i.test(cleanUrl)) return null;
 
   try {
-    const resp = await fetchWithTimeout(cleanUrl, { method: 'GET' }, 2000);
+    const resp = await fetchWithTimeout(cleanUrl, { method: 'GET' }, 2200);
     if (!resp.ok) return null;
     const contentLen = Number(resp.headers.get('content-length') || 0);
     if (contentLen > 2.5 * 1024 * 1024) return null;
@@ -53,39 +57,6 @@ function scrubPii(text) {
     .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[EMAIL REDACTED]')
     .replace(/(https?:\/\/)?(www\.)?linkedin\.com\/in\/[^\s,)]+/gi, '[LINKEDIN REDACTED]')
     .replace(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}/g, '[PHONE REDACTED]');
-}
-
-function parseGeminiResponse(rawText, pdfUsed) {
-  const cleaned = String(rawText || '')
-    .replace(/^```json\s*/i, '')
-    .replace(/^```\s*/i, '')
-    .replace(/```\s*$/i, '')
-    .trim();
-
-  if (!cleaned) return null;
-
-  try {
-    const obj = JSON.parse(cleaned);
-    if (obj && obj.answer) return obj;
-  } catch {}
-
-  const match = cleaned.match(/\{[\s\S]*\}/);
-  if (match) {
-    try {
-      const obj = JSON.parse(match[0]);
-      if (obj && obj.answer) return obj;
-    } catch {}
-  }
-
-  return {
-    answer: cleaned,
-    evidenceSource: pdfUsed ? 'Verified Resume PDF + Screening Notes' : 'Recruiter Screening & Profile Data',
-    confidence: 'High',
-    followUpSuggestions: [
-      'Confirm rate, work auth, and joining timeline',
-      'What skill gaps should we probe in interview?'
-    ]
-  };
 }
 
 function buildLocalFallback(question, candidate, mandate, debugReason = '') {
@@ -123,28 +94,7 @@ function buildLocalFallback(question, candidate, mandate, debugReason = '') {
   };
 }
 
-async function callGemini(model, apiKey, parts, timeoutMs = 4800) {
-  const base = 'https:' + '//' + 'generativelanguage.googleapis.com' + '/v1beta/models/';
-  const endpoint = base + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
-  return await fetchWithTimeout(
-    endpoint,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts }],
-        generationConfig: {
-          temperature: 0.2,
-          maxOutputTokens: 1024,
-          responseMimeType: 'application/json'
-        }
-      })
-    },
-    timeoutMs
-  );
-}
-
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
 
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -174,20 +124,15 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    const geminiKey = String(process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
-    if (!geminiKey) {
-      return res.status(200).json({
-        ok: true,
-        mode: 'local',
-        model: 'Local Profile Reader',
-        ...buildLocalFallback(cleanQuestion, candidate, mandate, 'NO_GEMINI_KEY')
-      });
-    }
-
     const pdfBase64 = await fetchPdfBase64(candidate.resume_url);
 
     const recentTurns = Array.isArray(history)
       ? history.slice(-4).map(h => `${h.role === 'client' ? 'Hiring Manager' : 'SI AI'}: ${String(h.text || '').slice(0, 240)}`).join('\n')
+      : '';
+
+    const proofEval = candidate.skill_proof_data?.evaluation;
+    const proofLine = proofEval
+      ? `- 90-Sec Anti-Proxy Skill-Proof: Depth ${proofEval.depthScore ?? 'N/A'}/100 | Verdict: ${proofEval.verdict || 'Completed'} | Summary: ${String(proofEval.summary || '').slice(0, 220)}`
       : '';
 
     const promptText = `You are the "Ask the Candidate" AI Advisor inside SI IT Consulting & Staffing's Blind Client Hiring Room.
@@ -195,7 +140,7 @@ A Hiring Manager is evaluating candidate "${blindName}" for the role below. Answ
 
 STRICT RULES:
 1. BLIND PRIVACY SHIELD: NEVER reveal the candidate's email address, phone number, street address, LinkedIn/GitHub URL, or full surname — EVEN IF present inside the attached resume PDF. Always refer to them ONLY as "${blindName}".
-2. ZERO HALLUCINATION: Use ONLY the Candidate Data, Recruiter Calibration Notes, and Attached Resume PDF (if provided). If a specific skill, tool, or experience asked by the Hiring Manager (e.g., Python, SAP, etc.) is NOT present in the profile or PDF, clearly say "No — not mentioned/confirmed in the current profile or resume" and set confidence to "Needs Recruiter Check".
+2. ZERO HALLUCINATION: Use ONLY the Candidate Data, Recruiter Calibration Notes, and Attached Resume PDF (if provided). If a specific skill, tool, or experience asked by the Hiring Manager is NOT present in the profile or PDF, clearly say "No — not mentioned/confirmed in the current profile or resume" and set confidence to "Needs Recruiter Check".
 3. LANGUAGE & TONE: Answer directly in crisp executive English (if asked in Hinglish, keep it super clear and natural). Keep answers 2-4 concise sentences or short bullet points.
 
 TARGET MANDATE:
@@ -214,6 +159,7 @@ CANDIDATE VERIFIED DATA (BLIND):
 - Joining Certainty: ${candidate.joining_risk || 'Green'} (${candidate.risk_notes || 'No major risk flags'})
 - Core Skills: ${candidate.skills || 'N/A'}
 - Skill Ratings: ${candidate.skill_ratings || 'N/A'}
+${proofLine}
 - Recruiter Calibration Notes: ${String(candidate.notes || 'N/A').slice(0, 1800)}
 - Resume PDF Attached: ${pdfBase64 ? 'YES — inspect the attached PDF for employers, education, tools, and projects.' : 'NO — rely on the verified profile and recruiter notes above.'}
 
@@ -229,63 +175,50 @@ Return STRICT JSON only:
   "followUpSuggestions": ["Short follow-up question 1", "Short follow-up question 2"]
 }`;
 
-    const envModel = (process.env.GEMINI_MODEL || '').replace(/^models\//, '').trim();
-    const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash', envModel]
-      .filter((m, i, a) => m && a.indexOf(m) === i)
-      .slice(0, 3);
-
     const partsWithPdf = pdfBase64
       ? [{ text: promptText }, { inlineData: { mimeType: 'application/pdf', data: pdfBase64 } }]
       : [{ text: promptText }];
 
-    let parsed = null;
-    let activeModel = models[0];
-    let lastError = '';
+    const aiRes = await runAi({
+      prompt: promptText,
+      parts: partsWithPdf,
+      json: true,
+      temperature: 0.2,
+      maxTokens: 1024,
+      timeoutMs: 5200,
+      totalBudgetMs: 14000
+    });
 
-    for (let i = 0; i < models.length; i++) {
-      const model = models[i];
-      activeModel = model;
-      const parts = i === 0 ? partsWithPdf : [{ text: promptText }];
-      const timeout = i === 0 ? 4800 : 2500;
-
-      try {
-        const resp = await callGemini(model, geminiKey, parts, timeout);
-        if (resp.ok) {
-          const aiData = await resp.json();
-          const rawText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const obj = parseGeminiResponse(rawText, !!pdfBase64 && i === 0);
-          if (obj && obj.answer) {
-            parsed = obj;
-            break;
-          }
-          lastError = `${model}: empty response`;
-        } else {
-          const errTxt = await resp.text();
-          lastError = `${model}: HTTP ${resp.status} ${safeErr(errTxt)}`;
-        }
-      } catch (err) {
-        lastError = `${model}: ${err.name === 'AbortError' ? 'timeout' : safeErr(err.message)}`;
-      }
-    }
+    const parsed = aiRes.ok && aiRes.data && aiRes.data.answer ? aiRes.data : null;
 
     if (!parsed) {
+      const reason = aiRes.errors?.slice(0, 2).join(' | ') || 'AI_UNAVAILABLE';
       return res.status(200).json({
         ok: true,
         mode: 'local',
         model: 'Local Fallback',
-        ...buildLocalFallback(cleanQuestion, candidate, mandate, lastError || 'AI_UNAVAILABLE')
+        ...buildLocalFallback(cleanQuestion, candidate, mandate, reason)
       });
     }
+
+    const pdfActuallyUsed = !!pdfBase64 && aiRes.provider === 'gemini';
+    const defaultEvidence = pdfActuallyUsed
+      ? 'Verified Resume PDF + Screening Notes'
+      : 'Recruiter Screening & Profile Data';
 
     return res.status(200).json({
       ok: true,
       mode: 'gemini',
-      model: activeModel,
-      pdfUsed: !!pdfBase64,
+      model: aiRes.model,
+      pdfUsed: pdfActuallyUsed,
       answer: scrubPii(parsed.answer),
-      evidenceSource: parsed.evidenceSource || (pdfBase64 ? 'Verified Resume PDF + Screening Notes' : 'Screening & Profile Data'),
+      evidenceSource: pdfActuallyUsed
+        ? (parsed.evidenceSource || defaultEvidence)
+        : defaultEvidence,
       confidence: parsed.confidence || 'High',
-      followUpSuggestions: Array.isArray(parsed.followUpSuggestions) ? parsed.followUpSuggestions.slice(0, 3) : []
+      followUpSuggestions: Array.isArray(parsed.followUpSuggestions)
+        ? parsed.followUpSuggestions.slice(0, 3)
+        : []
     });
   } catch (err) {
     return res.status(200).json({
@@ -293,4 +226,7 @@ Return STRICT JSON only:
       message: safeErr(err.message) || 'Unable to process question right now.'
     });
   }
-};
+}
+
+module.exports = handler;
+module.exports.config = { maxDuration: 30 };
