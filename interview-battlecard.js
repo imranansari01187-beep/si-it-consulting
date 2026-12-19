@@ -1,4 +1,4 @@
-// SI IT Consulting — Hiring Manager 15-Minute Interview Battlecard Modal (Live Scoring + 1-Page PDF Export)
+// SI IT Consulting — Hiring Manager 15-Minute Interview Guide Modal (Live Scoring + 1-Page PDF Export)
 (function () {
   let cfg = null;
   let activeCandidateId = null;
@@ -12,7 +12,11 @@
   }
 
   function getBlindName(c) {
-    const parts = String(c?.candidate_name || 'Candidate').trim().split(/\s+/).filter(Boolean);
+    const raw = String(c?.candidate_name || '').trim();
+    if (!raw || /https?:\/\/|linkedin\.com|www\.|@/i.test(raw)) {
+      return `Verified Candidate (${c?.id || 'SI'})`;
+    }
+    const parts = raw.split(/\s+/).filter(Boolean);
     const first = parts[0] || 'Candidate';
     const lastInit = parts[1] ? `${parts[1][0].toUpperCase()}.` : '';
     return `${first} ${lastInit} (${c?.id || 'SI'})`.replace(/\s+/g, ' ').trim();
@@ -35,7 +39,7 @@
         <div class="no-print px-5 py-3.5 bg-[#0B1638] text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">15-Min Interview Battlecard</span>
+              <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">15-Min Interview Guide</span>
               <span id="bcSourceBadge" class="px-2 py-0.5 rounded bg-white/10 text-sky-300 text-[10px] font-semibold">Ready</span>
             </div>
             <div id="bcHeaderTitle" class="text-sm sm:text-base font-bold text-white truncate mt-0.5">Interview Runbook</div>
@@ -64,15 +68,15 @@
   function renderLoading(c) {
     const body = document.getElementById('siBattlecardPrintArea');
     const blindName = getBlindName(c);
-    document.getElementById('bcHeaderTitle').textContent = `${blindName} — Generating Runbook...`;
-    document.getElementById('bcSourceBadge').textContent = 'Analyzing Profile & Gaps...';
+    document.getElementById('bcHeaderTitle').textContent = `${blindName} — Building Interview Guide...`;
+    document.getElementById('bcSourceBadge').textContent = 'Analyzing Profile & Fit...';
 
     body.innerHTML = `
       <div class="py-16 text-center space-y-4">
         <div class="w-10 h-10 border-4 border-[#0E7490] border-t-transparent rounded-full animate-spin mx-auto"></div>
-        <div class="text-sm font-bold text-[#0F2156]">Building Tailored 15-Minute Interview Battlecard...</div>
+        <div class="text-sm font-bold text-[#0F2156]">Building Tailored 15-Minute Interview Guide...</div>
         <p class="text-xs text-slate-500 max-w-md mx-auto">
-          Cross-checking ${esc(blindName)}'s skills, calibration notes${c.resume_url ? ', and resume PDF' : ''} against your mandate to pinpoint 2 weak spots and 4 anti-proxy probe questions.
+          Cross-checking ${esc(blindName)}'s skills, calibration notes${c.resume_url ? ', and resume PDF' : ''} against your mandate to highlight 2 key areas to validate and 4 targeted technical questions.
         </p>
       </div>
     `;
@@ -84,7 +88,7 @@
     const blindName = getBlindName(c);
     const scores = liveScores[c.id] || {};
 
-    document.getElementById('bcHeaderTitle').textContent = `${blindName} • ${mandate?.title || c.mandate_id || 'Interview Runbook'}`;
+    document.getElementById('bcHeaderTitle').textContent = `${blindName} • ${mandate?.title || c.mandate_id || 'Interview Guide'}`;
     document.getElementById('bcSourceBadge').textContent = payload.pdfUsed
       ? 'Resume PDF + Calibration Indexed'
       : (payload.mode === 'gemini' ? 'AI Tailored Guide' : 'Structured Guide');
@@ -99,7 +103,7 @@
       <div class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-[#0F2156] pb-4">
         <div>
           <div class="text-lg font-extrabold text-[#0F2156] tracking-tight">SI IT <span class="text-[#0E7490]">CONSULTING &amp; STAFFING</span></div>
-          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-0.5">Hiring Manager 15-Minute Interview Battlecard &bull; Blind Profile</div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-0.5">Hiring Manager 15-Minute Interview Guide &bull; Blind Profile</div>
         </div>
         <div class="text-right">
           <div class="font-bold text-[#0F2156] text-sm">${esc(blindName)}</div>
@@ -130,24 +134,24 @@
         </div>
       </div>
 
-      <!-- 2 HONEST WEAK SPOTS / GAPS TO PROBE -->
+      <!-- 2 KEY AREAS TO VALIDATE ON THIS CALL -->
       <div class="space-y-2.5">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">2 Honest Weak Spots / Risks to Stress-Test</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#0E7490]">2 Key Areas to Validate on This Call</div>
         <div class="grid md:grid-cols-2 gap-3.5">
           ${(bc.weakSpots || []).map((w, idx) => `
-            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
-              <div class="font-bold text-amber-950 text-xs">${idx + 1}. ${esc(w.area)}</div>
-              <p class="text-[11px] text-amber-900 leading-snug"><strong>Why it matters:</strong> ${esc(w.whyItMatters)}</p>
-              <p class="text-[11px] text-slate-700 leading-snug"><strong>60-Sec Check:</strong> ${esc(w.quickCheck)}</p>
+            <div class="p-4 rounded-xl bg-sky-50/50 border border-sky-200/90 space-y-1.5">
+              <div class="font-bold text-[#0F2156] text-xs">${idx + 1}. ${esc(w.area)}</div>
+              <p class="text-[11px] text-slate-700 leading-snug"><strong>Why it matters:</strong> ${esc(w.whyItMatters)}</p>
+              <p class="text-[11px] text-slate-700 leading-snug"><strong>60-Sec Validation:</strong> ${esc(w.quickCheck)}</p>
             </div>
           `).join('')}
         </div>
       </div>
 
-      <!-- 4 TAILORED PROBE QUESTIONS WITH STRONG VS RED-FLAG CHEAT SHEET -->
+      <!-- 4 TAILORED TECHNICAL VALIDATION QUESTIONS -->
       <div class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-[#0F2156]">4 Targeted Technical &amp; Anti-Proxy Probe Questions</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#0F2156]">4 Targeted Technical &amp; Depth Validation Questions</div>
           <div class="no-print text-[11px] font-semibold text-slate-600 flex items-center gap-2">
             <span>Live Call Score:</span>
             <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Strong: ${strongCnt}</span>
@@ -180,7 +184,7 @@
                     ${esc(q.strongSignal)}
                   </div>
                   <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-200 text-[11px] text-rose-950 leading-snug">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-rose-800 mb-0.5">Red-Flag / Proxy Signal</div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-rose-800 mb-0.5">Watch-Out / Proxy Signal</div>
                     ${esc(q.redFlag)}
                   </div>
                 </div>
@@ -199,7 +203,7 @@
           </ul>
         </div>
         <div class="md:col-span-6 p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-[#0E7490]">Final 2-Minute Commitment Question</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[#0E7490]">Final 2-Minute Alignment Question</div>
           <p class="text-xs font-semibold text-[#0F2156] leading-relaxed">"${esc(bc.closingQuestion)}"</p>
         </div>
       </div>
@@ -230,7 +234,8 @@
       joining_risk: c.joining_risk,
       risk_notes: c.risk_notes,
       notes: c.notes,
-      resume_url: c.resume_url
+      resume_url: c.resume_url,
+      skill_proof_data: c.skill_proof_data || null
     };
 
     try {
@@ -253,14 +258,14 @@
 
       const data = await resp.json();
       if (!data || !data.ok || !data.battlecard) {
-        throw new Error(data?.message || 'Unable to generate Battlecard.');
+        throw new Error(data?.message || 'Unable to generate Interview Guide.');
       }
       battlecardCache[c.id] = data;
       renderBattlecard(c, mandate, data);
     } catch (err) {
       document.getElementById('siBattlecardPrintArea').innerHTML = `
         <div class="p-6 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-2">
-          <div class="font-bold">Could not load Battlecard</div>
+          <div class="font-bold">Could not load Interview Guide</div>
           <p>${esc(err.message || 'Network error.')}</p>
           <button type="button" onclick="window.regenerateBattlecard()" class="px-3.5 py-1.5 rounded-lg bg-rose-700 text-white font-semibold">Retry</button>
         </div>
@@ -277,12 +282,16 @@
     if (!c) return;
 
     const approveBtn = document.getElementById('bcApproveBtn');
-    if (approveBtn && cfg && typeof cfg.onApprove === 'function') {
-      approveBtn.classList.remove('hidden');
-      approveBtn.onclick = () => {
-        window.closeInterviewBattlecard();
-        cfg.onApprove(c.id);
-      };
+    if (approveBtn) {
+      if (cfg && typeof cfg.onApprove === 'function' && c.client_decision !== 'Approved for Interview') {
+        approveBtn.classList.remove('hidden');
+        approveBtn.onclick = () => {
+          window.closeInterviewBattlecard();
+          cfg.onApprove(c.id);
+        };
+      } else {
+        approveBtn.classList.add('hidden');
+      }
     }
 
     document.getElementById('siBattlecardModal').classList.remove('hidden');
@@ -312,18 +321,18 @@
     const scores = liveScores[c.id] || {};
 
     const lines = [
-      `SI IT CONSULTING — 15-MIN INTERVIEW BATTLECARD`,
+      `SI IT CONSULTING — 15-MIN INTERVIEW GUIDE`,
       `Candidate: ${getBlindName(c)} | Mandate: ${mandate?.title || c.mandate_id} | Rate: ${c.expected_rate || ''}`,
       ``,
-      `VERDICT: ${bc.verdictHeadline}`,
+      `SNAPSHOT: ${bc.verdictHeadline}`,
       `MUST-VERIFY: ${bc.mustVerifyOneThing}`,
       ``,
-      `2 WEAK SPOTS TO PROBE:`,
+      `2 KEY AREAS TO VALIDATE:`,
       ...(bc.weakSpots || []).map((w, i) => `${i + 1}. ${w.area} — ${w.whyItMatters} (Check: ${w.quickCheck})`),
       ``,
-      `4 PROBE QUESTIONS:`,
+      `4 TARGETED VALIDATION QUESTIONS:`,
       ...(bc.questions || []).map((q, i) =>
-        `Q${i + 1} [${q.topic} | ${q.timebox}]${scores[i] ? ` [CALL SCORE: ${scores[i]}]` : ''}\nAsk: ${q.question}\n+ Strong: ${q.strongSignal}\n- Red Flag: ${q.redFlag}\n`
+        `Q${i + 1} [${q.topic} | ${q.timebox}]${scores[i] ? ` [CALL SCORE: ${scores[i]}]` : ''}\nAsk: ${q.question}\n+ Strong Signal: ${q.strongSignal}\n- Watch-Out: ${q.redFlag}\n`
       ),
       `CLOSING QUESTION: ${bc.closingQuestion}`
     ].join('\n');
