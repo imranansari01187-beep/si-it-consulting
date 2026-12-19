@@ -61,7 +61,7 @@
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Candidate Portal</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Track Every Stage. Transparent Hiring.</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Apply directly to vetted US IT, Dubai BIM/EPC Engineering, and Pan-India mandates. Upload your resume once, follow your 5-stage application progress in real time, and schedule your screening call directly.
+            Apply directly to vetted US IT (W2/C2C/1099/C2H), Dubai BIM/EPC Engineering, and Pan-India mandates. Upload your resume once, complete your 90-sec AI Skill-Proof, and follow your 5-stage application progress in real time.
           </p>
         </div>
 
@@ -72,7 +72,7 @@
           </div>
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-            <span><strong>Direct Screening Slots:</strong> Book a 10-minute calibration call without back-and-forth</span>
+            <span><strong>90-Sec AI Skill-Proof:</strong> Verify hands-on depth &amp; book your 10-minute screening slot</span>
           </div>
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
@@ -181,12 +181,12 @@
 
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-8 py-7 space-y-8 flex-1">
 
-      <!-- SECTION A: MY LIVE APPLICATIONS (5-STAGE TRACKER) -->
+      <!-- SECTION A: MY LIVE APPLICATIONS (5-STAGE TRACKER + SKILL-PROOF) -->
       <section class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-display text-xl font-bold text-corp-navy">My Applications</h2>
-            <p class="text-xs text-slate-500">Live status updates directly from the SI IT Consulting recruiting desk.</p>
+            <p class="text-xs text-slate-500">Live status updates, 90-sec AI Skill-Proof verification, and mandate engagement terms.</p>
           </div>
           <button onclick="loadCandidateData()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">Refresh Status</button>
         </div>
@@ -198,14 +198,17 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="font-display text-xl font-bold text-corp-navy">Open Global Mandates</h2>
-            <p class="text-xs text-slate-500">US IT, Dubai BIM/EPC Engineering, and Pan-India roles currently hiring.</p>
+            <p class="text-xs text-slate-500">US IT (W2/C2C/1099/C2H), Dubai BIM/EPC Engineering, and Pan-India roles currently hiring.</p>
           </div>
-          <select id="candMarketFilter" onchange="renderOpenMandates()" class="px-3.5 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal">
-            <option value="ALL">All Markets (USA / Dubai / India)</option>
-            <option value="USA">USA</option>
-            <option value="Dubai">Dubai / UAE</option>
-            <option value="India">India</option>
-          </select>
+          <div class="flex flex-wrap gap-2">
+            <input id="candSearchInput" type="text" oninput="renderOpenMandates()" placeholder="Search role, skill, W2/C2C, visa..." class="px-3.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal w-56" />
+            <select id="candMarketFilter" onchange="renderOpenMandates()" class="px-3.5 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal">
+              <option value="ALL">All Markets (USA / Dubai / India)</option>
+              <option value="USA">USA</option>
+              <option value="Dubai">Dubai / UAE</option>
+              <option value="India">India</option>
+            </select>
+          </div>
         </div>
         <div id="openMandatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
@@ -217,7 +220,7 @@
     </footer>
   </div>
 
-  <!-- APPLY MODAL WITH PDF RESUME UPLOAD -->
+  <!-- APPLY MODAL WITH PDF RESUME UPLOAD + MARKET WORK-AUTH PRESETS -->
   <div id="applyModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border border-slate-200">
       <button onclick="closeApplyModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">&times;</button>
@@ -232,8 +235,12 @@
           <div><label class="block font-semibold text-slate-700 mb-1">Current City &amp; Country *</label><input type="text" name="location" required placeholder="e.g., Dallas TX / Dubai / Bengaluru" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" /></div>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="block font-semibold text-slate-700 mb-1">Work Auth / Notice Period *</label><input type="text" name="work_auth" required placeholder="e.g., H1B / USC / 30 Days Notice" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" /></div>
-          <div><label class="block font-semibold text-slate-700 mb-1">Expected Rate / CTC *</label><input type="text" name="expected_rate" required placeholder="e.g., $75/hr C2C / 18 LPA" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" /></div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Work Auth / Tax Term / Notice *</label>
+            <select id="candAuthPreset" onchange="applyCandAuthPreset(this)" class="w-full mb-1.5 px-2.5 py-1.5 text-[11px] border border-slate-300 rounded-lg bg-slate-50 text-corp-navy font-medium"></select>
+            <input id="candAuthInput" type="text" name="work_auth" required placeholder="e.g., H1B / C2C / Golden Visa / 30d Notice" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" />
+          </div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Expected Rate / CTC *</label><input type="text" name="expected_rate" required placeholder="e.g., $75/hr C2C / $65/hr W2 / 18 LPA" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal" /></div>
         </div>
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Key Technical Skills *</label>
@@ -261,8 +268,60 @@
   <script>
     const SUPABASE_URL = 'https://gncbszbmuuzgrxgcxvmn.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
-    const CAL_BOOKING_URL = 'https://cal.com/'; // <-- Replace with your real Cal.com / Calendly link when ready
+    const CAL_BOOKING_URL = 'https://cal.com/';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const CAND_AUTH_PRESETS = {
+      USA: [
+        'USC • W2 / 1099 • Immediate',
+        'Green Card (GC) • W2 / C2C / 1099 • 2 Weeks',
+        'GC-EAD • W2 / C2C • Immediate',
+        'H1B • C2C / Transfer • 2 Weeks',
+        'H4-EAD • W2 / C2C • Immediate',
+        'L2-EAD • W2 / C2C • Immediate',
+        'OPT / STEM-OPT • W2 / C2C • Immediate',
+        'TN Visa • W2 / C2C • 2 Weeks'
+      ],
+      Dubai: [
+        'UAE Golden Visa • Immediate',
+        'UAE Residence Visa • NOC Ready • 30 Days',
+        'UAE Freelance / Own Visa • Immediate',
+        'Visit / Cancelled Visa (In UAE) • Immediate',
+        'Overseas Candidate • Needs UAE Sponsorship'
+      ],
+      India: [
+        'Indian Citizen • Immediate Joiner',
+        'Indian Citizen • 15 Days Notice',
+        'Indian Citizen • 30 Days Notice',
+        'Indian Citizen • 60 Days Notice',
+        'Indian Citizen • 90 Days Notice',
+        'OCI Cardholder • Immediate',
+        'Indian Employment Visa'
+      ]
+    };
+
+    function normalizeCandMarket(m) {
+      const s = String(m || '').toLowerCase();
+      if (s.includes('dubai') || s.includes('uae')) return 'Dubai';
+      if (s.includes('india')) return 'India';
+      return 'USA';
+    }
+
+    function syncCandAuthPresets(marketStr) {
+      const key = normalizeCandMarket(marketStr);
+      const list = CAND_AUTH_PRESETS[key] || CAND_AUTH_PRESETS.USA;
+      const sel = document.getElementById('candAuthPreset');
+      if (!sel) return;
+      sel.innerHTML = `<option value="">Quick-pick ${key} Work Auth / Notice...</option>` +
+        list.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    }
+
+    function applyCandAuthPreset(sel) {
+      if (sel.value) {
+        document.getElementById('candAuthInput').value = sel.value;
+        sel.value = '';
+      }
+    }
 
     let activeUser = null;
     let activeProfile = null;
@@ -393,6 +452,8 @@
         const m = mandates.find(x => x.id === a.mandate_id);
         const isRej = a.stage === 'Rejected';
         const idx = STAGES.indexOf(a.stage);
+        const proofScore = a.skill_proof_data?.evaluation?.depthScore;
+        const proofUrl = `skill-proof.html?id=${encodeURIComponent(a.id)}`;
 
         return `
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
@@ -402,8 +463,17 @@
                   <span class="px-2.5 py-0.5 rounded bg-slate-100 text-corp-navy text-[10px] font-semibold">${esc(a.mandate_id)}</span>
                   <h3 class="font-display text-base font-bold text-corp-navy">${esc(m ? m.title : a.mandate_id)}</h3>
                   ${a.si_verified ? '<span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-semibold">SI Verified</span>' : ''}
+                  ${typeof proofScore === 'number'
+                    ? `<span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-corp-teal text-[10px] font-semibold">Skill-Proof Verified (${proofScore}/100)</span>`
+                    : `<a href="${esc(proofUrl)}" class="px-2 py-0.5 rounded bg-amber-50 border border-amber-300 text-amber-950 hover:bg-amber-100 text-[10px] font-semibold transition">Complete 90-Sec Skill-Proof &rarr;</a>`}
                 </div>
                 <div class="text-xs text-slate-500 mt-0.5">${esc(m ? m.location + ' • ' + m.rate : a.location)} &bull; Submitted Rate: <strong class="text-slate-700">${esc(a.expected_rate)}</strong></div>
+                ${(m && (m.engagement_type || m.work_auth)) ? `
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    ${m.engagement_type ? `<span class="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-800 text-[10px] font-semibold">${esc(m.engagement_type)}</span>` : ''}
+                    ${m.work_auth ? `<span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-corp-navy text-[10px] font-semibold">Auth: ${esc(m.work_auth)}</span>` : ''}
+                  </div>
+                ` : ''}
               </div>
               <div class="flex items-center gap-2">
                 ${a.resume_url ? `<a href="${esc(a.resume_url)}" target="_blank" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold transition">Resume PDF</a>` : ''}
@@ -444,7 +514,19 @@
 
     function renderOpenMandates() {
       const mkt = document.getElementById('candMarketFilter').value;
-      const list = mandates.filter(m => mkt === 'ALL' || m.market === mkt);
+      const q = (document.getElementById('candSearchInput')?.value || '').trim().toLowerCase();
+      const list = mandates.filter(m => {
+        const matchMkt = mkt === 'ALL' || m.market === mkt;
+        const skillsTxt = Array.isArray(m.skills) ? m.skills.join(' ') : (m.skills || '');
+        const matchQ = !q
+          || (m.title || '').toLowerCase().includes(q)
+          || (m.id || '').toLowerCase().includes(q)
+          || (m.location || '').toLowerCase().includes(q)
+          || (m.engagement_type || '').toLowerCase().includes(q)
+          || (m.work_auth || '').toLowerCase().includes(q)
+          || skillsTxt.toLowerCase().includes(q);
+        return matchMkt && matchQ;
+      });
 
       document.getElementById('openMandatesGrid').innerHTML = list.map(m => {
         const already = myApps.some(a => a.mandate_id === m.id);
@@ -457,7 +539,13 @@
               </div>
               <h3 class="font-display font-bold text-corp-navy text-sm mb-1">${esc(m.title)}</h3>
               <div class="text-[11px] text-slate-500 mb-1.5">${esc(m.location)}</div>
-              <div class="text-xs font-semibold text-corp-teal mb-3">${esc(m.rate)}</div>
+              <div class="text-xs font-semibold text-corp-teal mb-2.5">${esc(m.rate)}</div>
+              ${(m.engagement_type || m.work_auth) ? `
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  ${m.engagement_type ? `<span class="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-800 text-[10px] font-semibold">${esc(m.engagement_type)}</span>` : ''}
+                  ${m.work_auth ? `<span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 text-corp-navy text-[10px] font-semibold">Auth: ${esc(m.work_auth)}</span>` : ''}
+                </div>
+              ` : ''}
               <div class="flex flex-wrap gap-1.5">
                 ${(m.skills || []).map(s => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-medium">${esc(s)}</span>`).join('')}
               </div>
@@ -469,7 +557,7 @@
             </div>
           </div>
         `;
-      }).join('') || '<div class="col-span-full py-10 text-center text-xs text-slate-400">No open mandates in this market right now.</div>';
+      }).join('') || '<div class="col-span-full py-10 text-center text-xs text-slate-400">No open mandates match your filter right now.</div>';
     }
 
     function openApplyModal(mandateId) {
@@ -477,7 +565,9 @@
       if (!m) return;
       document.getElementById('applyMandateId').value = m.id;
       document.getElementById('applyModalTitle').textContent = `Apply: ${m.title}`;
-      document.getElementById('applyModalSub').textContent = `${m.id} • ${m.location} • ${m.rate}`;
+      const termBits = [m.id, m.location, m.rate, m.engagement_type].filter(Boolean);
+      document.getElementById('applyModalSub').textContent = termBits.join(' • ');
+      syncCandAuthPresets(m.market);
       document.getElementById('applyModal').classList.remove('hidden');
     }
 
@@ -528,7 +618,7 @@
       e.target.reset();
       closeApplyModal();
       await loadCandidateData();
-      alert('Application submitted! You can now track live progress above or book your 10-minute screening slot.');
+      alert('Application submitted! You can now track live progress above, complete your 90-sec AI Skill-Proof, or book your 10-minute screening slot.');
     }
 
     (async function boot() {
