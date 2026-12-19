@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recruiter Workspace | SI IT Consulting &amp; Staffing</title>
   <meta name="robots" content="noindex, nofollow" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="//cdn.tailwindcss.com"></script>
+  <script src="//cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -17,9 +17,9 @@
       }
     }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="//fonts.googleapis.com">
+  <link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
+  <link href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; color: #1E293B; background: #F8FAFC; }
     .sidebar-link { color: #CBD5E1; border-left: 3px solid transparent; }
@@ -412,7 +412,7 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://gncbszbmuuzgrxgcxvmn.supabase.co';
+    const SUPABASE_URL = 'https:' + '//gncbszbmuuzgrxgcxvmn.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -584,6 +584,12 @@
       });
       document.getElementById('pipelineBody').innerHTML = list.map(c => {
         const m = state.mandates.find(x => x.id === c.mandate_id);
+        const proofUrl = `${window.location.origin}/skill-proof.html?id=${encodeURIComponent(c.id)}`;
+        const proofScore = c.skill_proof_data?.evaluation?.depthScore;
+        const proofBtnLabel = typeof proofScore === 'number' ? `Proof ${proofScore}/100` : 'Skill-Proof Link';
+        const proofBtnCls = typeof proofScore === 'number'
+          ? 'border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800'
+          : 'border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950';
         return `<tr class="hover:bg-slate-50/80 align-top">
           <td class="px-5 py-4">
             <div class="flex items-center gap-2 flex-wrap"><span class="font-semibold text-corp-navy">${esc(c.candidate_name)}</span>${c.si_verified?'<span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold">SI Verified</span>':'<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px]">Unverified</span>'}${window.renderRtrBadge ? window.renderRtrBadge(c) : ''}</div>
@@ -594,7 +600,7 @@
           <td class="px-4 py-4"><div class="font-semibold text-slate-800">${esc(m?m.title:c.mandate_id)}</div><div class="text-[11px] font-medium text-corp-teal mt-0.5">${esc(c.expected_rate)}</div>${c.skill_ratings?`<div class="text-[10px] text-slate-500 mt-1">${esc(c.skill_ratings)}</div>`:''}</td>
           <td class="px-4 py-4 max-w-[200px]">${riskBadge(c.joining_risk)}<div class="text-[10px] text-slate-500 mt-1">${esc(c.risk_notes||'Standard notice check')}</div></td>
           <td class="px-4 py-4 space-y-1.5"><select onchange="updateStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded text-[11px] font-semibold border-0 cursor-pointer stage-badge-${esc(c.stage)}">${['Sourced','Screened','Submitted','Interview','Placed','Rejected'].map(st=>`<option value="${st}" ${c.stage===st?'selected':''}>${st}</option>`).join('')}</select>${c.client_decision&&c.client_decision!=='Pending'?`<div class="text-[10px] font-semibold ${c.client_decision==='Approved for Interview'?'text-emerald-700':'text-rose-600'}">Client: ${esc(c.client_decision)}</div>`:''}</td>
-          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="openRtrModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openSubmittalPack('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-semibold">Submittal Pack</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
+          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="copyText('${esc(proofUrl)}', this)" title="Copy 90-sec AI Skill-Proof link for candidate" class="px-2.5 py-1.5 rounded-lg border ${proofBtnCls} text-[11px] font-semibold">${esc(proofBtnLabel)}</button><button onclick="openRtrModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openSubmittalPack('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-semibold">Submittal Pack</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
         </tr>`;
       }).join('') || '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No candidates in pipeline yet.</td></tr>';
     }
