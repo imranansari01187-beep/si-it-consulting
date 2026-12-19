@@ -1,5 +1,5 @@
 // Vercel Serverless Function: 1-Click AI Auto-Sourcing Engine
-// 4-API Waterfall (Serper -> Tavily -> Exa.ai -> Firecrawl) + Strict Geo-Gate + Gemini Ranker
+// 4-API Waterfall (Serper -> Tavily -> Exa.ai -> Firecrawl) + Strict Geo-Gate + Fast Gemini Ranker
 
 const US_STATES = {
   AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California',
@@ -33,12 +33,18 @@ async function fetchWithTimeout(url, options, timeoutMs) {
 
 function splitRoleTitle(roleTitle) {
   const raw = String(roleTitle || 'Specialist').replace(/["']/g, ' ').replace(/\s+/g, ' ').trim();
-  // Split on spaced hyphen ("Engineer- Machining" / "Engineer - Machining"), en/em dash, pipe, colon, or parenthesis
-  // Preserves compound words like "Full-Stack" or "Front-End"
   const parts = raw.split(/(?:\s+-\s*|\s*-\s+|\s*[–—|:]\s*|\s*\()/);
   const coreTitle = (parts[0] || raw).replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
   const specialty = parts.slice(1).join(' ').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
   return { coreTitle: coreTitle || raw, specialty };
+}
+
+function cleanKeyword(term) {
+  return String(term || '')
+    .replace(/["'()]/g, '')
+    .replace(/\b(processes|process|operations|activities|services|solutions|experience|skills)\b/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function getGeoConfig(market, location) {
@@ -122,18 +128,16 @@ function getGeoConfig(market, location) {
     cityTokens,
     stateTokens: stateNames,
     stateCodes,
-    // Keep exclusion list compact so Google never truncates the 32-word limit; JS hard geo-gate blocks all other country subdomains
     xraySitePrimary: 'site:linkedin.com/in -site:in.linkedin.com -site:ae.linkedin.com -site:uk.linkedin.com -site:ca.linkedin.com -site:au.linkedin.com',
     xraySiteFallback: 'site:linkedin.com/in "United States" -site:in.linkedin.com -site:ae.linkedin.com -site:uk.linkedin.com',
     domains: ['www.linkedin.com', 'linkedin.com'],
-    countryQueryHint: stateNames[0] || 'United States'
+    countryQueryHint: 'USA'
   };
 }
 
 function passesHardGeoFilter(url, title, snippet, geo) {
   if (!/linkedin\.com\/in\/[^/?#]+/i.test(url)) return false;
 
-  // 1. Subdomain Country Lock (blocks de, fr, pk, ph, sg, br, uk, in, ae, etc. cleanly)
   const sub = url.match(/^https?:\/\/([a-z]{2})\.linkedin\.com\//i);
   const subCode = sub ? sub[1].toLowerCase() : '';
 
@@ -141,7 +145,6 @@ function passesHardGeoFilter(url, title, snippet, geo) {
   if (geo.marketKey === 'India' && subCode && subCode !== 'in') return false;
   if (geo.marketKey === 'Dubai' && subCode && subCode !== 'ae') return false;
 
-  // 2. Hard Foreign-Location Rejection from Title/Snippet
   const hay = `${title || ''} ${snippet || ''}`.toLowerCase();
   const targetTokens = [...geo.cityTokens, ...geo.stateTokens].map(t => t.toLowerCase()).filter(Boolean);
   const hitsTargetToken = targetTokens.some(t => hay.includes(t));
@@ -178,9 +181,9 @@ function buildQueries(roleTitle, jdText, extraKeywords, geo) {
 
   const uniqueSkills = [];
   for (const t of terms) {
-    const cleaned = t.replace(/["'()]/g, '').trim();
+    const cleaned = cleanKeyword(t);
     const low = cleaned.toLowerCase();
-    if (cleaned.length >= 2 && cleaned.length <= 26 && !coreLower.includes(low) && !uniqueSkills.some(u => u.toLowerCase() === low)) {
+    if (cleaned.length >= 2 && cleaned.length <= 24 && !coreLower.includes(low) && !uniqueSkills.some(u => u.toLowerCase() === low)) {
       uniqueSkills.push(cleaned);
     }
     if (uniqueSkills.length >= 2) break;
@@ -191,7 +194,6 @@ function buildQueries(roleTitle, jdText, extraKeywords, geo) {
   const stateCode = geo.stateCodes[0] || '';
   const shortTitle = coreTitle.split(/\s+/).slice(0, 3).join(' ');
 
-  // Flexible X-Ray location clause: separates city & state so LinkedIn commas/abbreviations still match
   let xrayLoc1 = `"${geo.countryQueryHint}"`;
   if (city && stateName) {
     xrayLoc1 = stateCode ? `"${city}" ("${stateName}" OR "${stateCode}")` : `"${city}" "${stateName}"`;
@@ -212,13 +214,12 @@ function buildQueries(roleTitle, jdText, extraKeywords, geo) {
   const xray1 = `${geo.xraySitePrimary} "${coreTitle}" ${skillXray} ${xrayLoc1}`.replace(/\s+/g, ' ').trim();
   const xray2 = `${geo.xraySiteFallback} "${shortTitle}" ${xrayLoc2}`.replace(/\s+/g, ' ').trim();
 
-  // Semantic queries for Tavily & Exa.ai
   const skillStr = uniqueSkills.join(' ');
   const primaryLoc = [city, stateName || geo.cityTokens[1]].filter(Boolean).join(' ') || geo.countryQueryHint;
   const broadLoc = stateName || city || geo.countryQueryHint;
 
-  const sem1 = `${coreTitle} ${skillStr} ${primaryLoc} ${geo.marketKey === 'USA' && !primaryLoc.toLowerCase().includes('united states') ? 'USA' : ''}`.replace(/\s+/g, ' ').trim();
-  const sem2 = `${shortTitle} ${broadLoc} ${geo.countryQueryHint}`.replace(/\s+/g, ' ').trim();
+  const sem1 = `${coreTitle} ${skillStr} ${primaryLoc} ${primaryLoc.toLowerCase().includes(geo.countryQueryHint.toLowerCase()) ? '' : geo.countryQueryHint}`.replace(/\s+/g, ' ').trim();
+  const sem2 = `${shortTitle} ${broadLoc} ${broadLoc.toLowerCase().includes(geo.countryQueryHint.toLowerCase()) ? '' : geo.countryQueryHint}`.replace(/\s+/g, ' ').trim();
 
   return {
     semantic: sem1 === sem2 ? [sem1] : [sem1, sem2],
@@ -236,9 +237,9 @@ async function searchSerper(query, key, geo) {
       headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ q: query, num: 20, gl: geo.gl })
     },
-    3400
+    3200
   );
-  if (!resp.ok) throw new Error(`Serper ${resp.status}: ${(await resp.text()).slice(0, 120)}`);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   return (data.organic || []).map(x => ({ title: x.title, url: x.link, snippet: x.snippet }));
 }
@@ -258,9 +259,9 @@ async function searchTavily(query, key, geo) {
         include_domains: geo.domains
       })
     },
-    3600
+    3400
   );
-  if (!resp.ok) throw new Error(`Tavily ${resp.status}: ${(await resp.text()).slice(0, 120)}`);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   return (data.results || []).map(x => ({ title: x.title, url: x.url, snippet: x.content }));
 }
@@ -276,12 +277,12 @@ async function searchExa(query, key, geo) {
         type: 'auto',
         numResults: 20,
         includeDomains: geo.domains,
-        contents: { text: { maxCharacters: 300 } }
+        contents: { text: { maxCharacters: 260 } }
       })
     },
-    3800
+    3600
   );
-  if (!resp.ok) throw new Error(`Exa ${resp.status}: ${(await resp.text()).slice(0, 120)}`);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   return (data.results || []).map(x => ({
     title: x.title,
@@ -298,9 +299,9 @@ async function searchFirecrawl(query, key, geo) {
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
       body: JSON.stringify({ query, limit: 15, country: geo.gl })
     },
-    4200
+    4000
   );
-  if (!resp.ok) throw new Error(`Firecrawl ${resp.status}: ${(await resp.text()).slice(0, 120)}`);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   return (data.data || []).map(x => ({
     title: x.title,
@@ -309,10 +310,19 @@ async function searchFirecrawl(query, key, geo) {
   }));
 }
 
-// --- GEMINI RANKER + SAFE JSON PARSER ---
+// --- FAST GEMINI RANKER + OUTREACH BUILDER ---
 
-async function callGemini(model, apiKey, prompt, timeoutMs = 7500) {
+async function callGemini(model, apiKey, prompt, timeoutMs = 4800) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const generationConfig = {
+    temperature: 0.1,
+    maxOutputTokens: 1800,
+    responseMimeType: 'application/json'
+  };
+  // Disable thinking tokens on Gemini 2.5 Flash models so JSON returns in ~1.5s
+  if (/^gemini-2\.5-flash/i.test(model)) {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
   return await fetchWithTimeout(
     endpoint,
     {
@@ -320,11 +330,7 @@ async function callGemini(model, apiKey, prompt, timeoutMs = 7500) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.15,
-          maxOutputTokens: 2800,
-          responseMimeType: 'application/json'
-        }
+        generationConfig
       })
     },
     timeoutMs
@@ -342,8 +348,16 @@ function safeParseJson(rawText) {
   } catch {
     const match = cleaned.match(/\{[\s\S]*\}/);
     if (match) return JSON.parse(match[0]);
-    throw new Error('Malformed JSON from Gemini');
+    throw new Error('Malformed JSON');
   }
+}
+
+function buildOutreach(name, currentTitle, currentCompany, hook, roleTitle, location, recruiterName) {
+  const first = String(name || 'there').trim().split(/\s+/)[0];
+  const opener = hook
+    ? hook.trim()
+    : `I saw your background as ${currentTitle || 'a specialist'}${currentCompany && currentCompany !== 'See LinkedIn Profile' ? ' at ' + currentCompany : ''}.`;
+  return `Hi ${first},\n\n${opener} We have an urgent ${roleTitle || 'specialist'} opening (${location || 'target market'}) that aligns well with your background.\n\nOpen to a quick 10-min call this week?\n\nBest,\n${recruiterName || 'SI IT Talent Desk'} | SI IT Consulting & Staffing`;
 }
 
 function parseSnippetLocally(item, idx, roleTitle, location, recruiterName, providerLabel) {
@@ -366,7 +380,7 @@ function parseSnippetLocally(item, idx, roleTitle, location, recruiterName, prov
     matchReasons: [
       snippet ? snippet.slice(0, 165) : `Matched live LinkedIn profile via ${providerLabel}.`
     ],
-    personalizedOutreach: `Hi ${name.split(' ')[0]},\n\nI saw your background as ${currentTitle}${currentCompany !== 'See LinkedIn Profile' ? ' at ' + currentCompany : ''}. We have an urgent ${roleTitle || 'specialist'} opening (${location || 'target market'}) that aligns closely with your experience.\n\nOpen to a quick 10-min call this week?\n\nBest,\n${recruiterName || 'SI IT Talent Desk'} | SI IT Consulting & Staffing`
+    personalizedOutreach: buildOutreach(name, currentTitle, currentCompany, '', roleTitle, location, recruiterName)
   };
 }
 
@@ -423,7 +437,7 @@ module.exports = async function handler(req, res) {
           for (const item of results) {
             const url = String(item.url || '').split('?')[0].replace(/\/+$/, '');
             const title = String(item.title || '').slice(0, 140);
-            const snippet = String(item.snippet || '').slice(0, 260);
+            const snippet = String(item.snippet || '').slice(0, 220);
 
             if (!passesHardGeoFilter(url, title, snippet, geo)) continue;
 
@@ -443,10 +457,12 @@ module.exports = async function handler(req, res) {
           break;
         }
         if (providerWorked) {
-          providerErrors.push(`${provider.label}: 0 geo-matched profiles`);
+          providerErrors.push(`${provider.label}: 0 matches`);
         }
       } catch (err) {
-        providerErrors.push(`${provider.label}: ${err.name === 'AbortError' ? 'timeout' : err.message}`);
+        const msg = err.name === 'AbortError' ? 'timeout' : err.message;
+        providerErrors.push(`${provider.label}: ${msg}`);
+        usedQueries[usedQueries.length - 1] += ` (${msg})`;
       }
     }
 
@@ -462,57 +478,57 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    const batch = rawProfiles.slice(0, 15);
+    const batch = rawProfiles.slice(0, 12);
     const geminiKey = cleanEnv(process.env.GEMINI_API_KEY);
     let rankedCandidates = null;
     let geminiApplied = false;
     let rankingMode = 'local';
     let activeModel = `${activeProvider} + Local Geo-Rank`;
+    const geminiErrors = [];
 
-    if (geminiKey) {
-      const rankPrompt = `You are a Principal Technical Recruiter at SI IT Consulting & Staffing.
-Evaluate these ${batch.length} live LinkedIn profiles for the mandate below.
+    if (!geminiKey) {
+      geminiErrors.push('No GEMINI_API_KEY');
+    } else {
+      const rankPrompt = `You are a Principal Technical Recruiter. Evaluate these ${batch.length} LinkedIn profiles for the role below.
 
-STRICT RULES:
-1. HARD GEO-GATE: Target Market is "${geo.marketLabel}", Location is "${location || geo.marketLabel}".
-   - DISCARD any candidate whose current location is in a DIFFERENT country than ${geo.marketLabel}.
-   - ${geo.isRemote ? `Remote role inside ${geo.marketLabel}: keep candidates anywhere inside ${geo.marketLabel}, drop foreign countries.` : `Onsite/Hybrid role: DISCARD candidates clearly based in a faraway state/region from "${location || geo.marketLabel}". Keep local, same-state, or nearby metro profiles.`}
-2. DISCARD staffing agency recruiters (unless the mandate is recruiting).
-3. Put the candidate's ACTUAL detected city/state/country in "location" (or "Verify Location" if unclear).
+RULES:
+1. GEO-GATE: Market="${geo.marketLabel}", Location="${location || geo.marketLabel}".
+   - DROP candidates in a DIFFERENT country than ${geo.marketLabel}.
+   - ${geo.isRemote ? `Remote in ${geo.marketLabel}: allow anywhere inside ${geo.marketLabel}.` : `Onsite/Hybrid: DROP candidates clearly in a faraway state/region from "${location || geo.marketLabel}". Keep local, same-state, or nearby metro.`}
+2. DROP staffing recruiters (unless role is recruiting).
+3. Keep fields concise.
 
-MANDATE: ${roleTitle || 'Not specified'} | LOCATION: ${location || 'Not specified'} | MARKET: ${geo.marketLabel}
-REQUIREMENTS: ${String(jdText || extraKeywords || '').slice(0, 1000)}
+ROLE: ${roleTitle || 'N/A'} | LOC: ${location || 'N/A'} | MARKET: ${geo.marketLabel}
+REQ: ${String(jdText || extraKeywords || '').slice(0, 750)}
 
 PROFILES:
 ${batch.map((p, i) => `[${i + 1}] ${p.link} | ${p.title} | ${p.snippet}`).join('\n')}
 
-Return STRICT JSON only (up to ${Math.min(10, batch.length)} eligible candidates sorted by matchScore descending):
+Return STRICT JSON only (max 10 eligible candidates, sorted by matchScore desc):
 {
   "candidates": [
     {
-      "rank": 1,
       "name": "Full Name",
       "currentTitle": "Role",
       "currentCompany": "Company",
       "location": "Detected City, State/Country",
-      "linkedinUrl": "exact URL from input",
+      "linkedinUrl": "exact URL",
       "matchScore": 88,
       "skillsMatched": ["Skill1", "Skill2"],
-      "matchReasons": ["1 crisp skill/role match reason", "1 location/verification note"],
-      "personalizedOutreach": "Short 3-line outreach signed by ${recruiterName || 'SI IT Talent Desk'} | SI IT Consulting & Staffing"
+      "matchReasons": ["crisp skill match", "location note"],
+      "outreachHook": "1 short personalized sentence referencing their exact title/company"
     }
   ]
 }`;
 
       const envModel = cleanEnv(process.env.GEMINI_MODEL).replace(/^models\//, '');
-      const models = [envModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']
+      const models = ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash', envModel]
         .filter((m, i, a) => m && a.indexOf(m) === i)
         .slice(0, 3);
 
-      for (let i = 0; i < models.length; i++) {
-        const model = models[i];
+      for (const model of models) {
         try {
-          const aiResp = await callGemini(model, geminiKey, rankPrompt, i === 0 ? 7500 : 5500);
+          const aiResp = await callGemini(model, geminiKey, rankPrompt, 4800);
           if (aiResp.ok) {
             const aiData = await aiResp.json();
             const rawText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
@@ -525,19 +541,34 @@ Return STRICT JSON only (up to ${Math.min(10, batch.length)} eligible candidates
                 .filter(c => c && c.linkedinUrl)
                 .sort((a, b) => (Number(b.matchScore) || 0) - (Number(a.matchScore) || 0))
                 .slice(0, 10)
-                .map((c, idx) => ({ ...c, rank: idx + 1 }));
+                .map((c, idx) => ({
+                  rank: idx + 1,
+                  name: c.name || `Candidate ${idx + 1}`,
+                  currentTitle: c.currentTitle || roleTitle || 'Specialist',
+                  currentCompany: c.currentCompany || 'See LinkedIn Profile',
+                  location: c.location || location || 'Verify Location',
+                  linkedinUrl: c.linkedinUrl,
+                  matchScore: Number(c.matchScore) || 75,
+                  skillsMatched: Array.isArray(c.skillsMatched) ? c.skillsMatched : [],
+                  matchReasons: Array.isArray(c.matchReasons) ? c.matchReasons : [],
+                  personalizedOutreach: buildOutreach(
+                    c.name, c.currentTitle, c.currentCompany, c.outreachHook, roleTitle, location, recruiterName
+                  )
+                }));
               break;
             }
           } else {
-            providerErrors.push(`Gemini(${model}): HTTP ${aiResp.status}`);
+            geminiErrors.push(`${model}:HTTP ${aiResp.status}`);
           }
         } catch (err) {
-          providerErrors.push(`Gemini(${model}): ${err.name === 'AbortError' ? 'timeout' : err.message}`);
+          geminiErrors.push(`${model}:${err.name === 'AbortError' ? 'timeout' : 'parse'}`);
         }
       }
     }
 
     if (!geminiApplied) {
+      const diag = geminiErrors.length ? ` [${geminiErrors[0]}]` : '';
+      activeModel = `${activeProvider} + Local Geo-Rank${diag}`;
       rankedCandidates = batch.slice(0, 10).map((item, idx) =>
         parseSnippetLocally(item, idx, roleTitle, location, recruiterName, activeProvider)
       );
@@ -548,7 +579,7 @@ Return STRICT JSON only (up to ${Math.min(10, batch.length)} eligible candidates
       mode: rankingMode,
       model: activeModel,
       searchProvider: activeProvider,
-      fallbackLog: providerErrors,
+      fallbackLog: [...providerErrors, ...geminiErrors],
       queriesUsed: usedQueries,
       totalScanned: batch.length,
       candidates: rankedCandidates || [],
