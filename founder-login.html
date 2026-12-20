@@ -206,7 +206,7 @@
           </div>
         </section>
 
-               <!-- TAB 2: MANDATES -->
+        <!-- TAB 2: MANDATES -->
         <section id="tab-mandates" class="hidden space-y-5">
           <div class="flex flex-wrap justify-between items-center gap-3">
             <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
@@ -231,7 +231,6 @@
           </div>
           <div id="hqMandatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
-
 
         <!-- TAB 3: GLOBAL PIPELINE -->
         <section id="tab-pipeline" class="hidden space-y-5">
@@ -757,8 +756,33 @@
       document.getElementById('clientDecisionsPreview').innerHTML = decs.map(c => `<div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1"><div class="flex justify-between items-center"><strong class="text-corp-navy">${esc(c.candidate_name)} (${esc(c.mandate_id)})</strong><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${c.client_decision==='Approved for Interview'?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-700'}">${esc(c.client_decision)}</span></div><div class="text-[11px] text-slate-600">${esc(c.client_feedback||'No client note')}</div></div>`).join('') || '<div class="text-xs text-slate-400 py-8 text-center">No Client Room decisions yet.</div>';
     }
 
+    function resetHqMandateFilters() {
+      const s = document.getElementById('hqMandateSearch');
+      const m = document.getElementById('hqMandateMarket');
+      const v = document.getElementById('hqMandateVis');
+      if (s) s.value = '';
+      if (m) m.value = 'ALL';
+      if (v) v.value = 'ALL';
+      renderMandates();
+    }
+
     function renderMandates() {
-      document.getElementById('hqMandatesGrid').innerHTML = db.mandates.map(m => {
+      const q = (document.getElementById('hqMandateSearch')?.value || '').trim().toLowerCase();
+      const mkt = document.getElementById('hqMandateMarket')?.value || 'ALL';
+      const vis = document.getElementById('hqMandateVis')?.value || 'ALL';
+
+      const list = db.mandates.filter(m => {
+        const matchMkt = mkt === 'ALL' || String(m.market || '').toLowerCase().includes(mkt.toLowerCase());
+        const matchVis = vis === 'ALL' || (vis === 'PUBLIC' ? !!m.is_public : !m.is_public);
+        const skillsTxt = Array.isArray(m.skills) ? m.skills.join(' ') : String(m.skills || '');
+        const hay = `${m.id || ''} ${m.title || ''} ${m.client || ''} ${m.location || ''} ${m.rate || ''} ${m.division || ''} ${m.engagement_type || ''} ${m.work_auth || ''} ${skillsTxt}`.toLowerCase();
+        return matchMkt && matchVis && (!q || hay.includes(q));
+      });
+
+      const cntEl = document.getElementById('hqMandateCount');
+      if (cntEl) cntEl.textContent = `Showing ${list.length} of ${db.mandates.length}`;
+
+      document.getElementById('hqMandatesGrid').innerHTML = list.map(m => {
         const code = m.client_passcode || 'SI2026';
         const roomUrl = `${window.location.origin}/client-room.html?mandate=${encodeURIComponent(m.id)}&code=${encodeURIComponent(code)}`;
         const jobUrl = `${window.location.origin}/index.html?job=${encodeURIComponent(m.id)}`;
@@ -792,7 +816,9 @@
             </div>
           </div>
         </div>`;
-      }).join('') || '<div class="col-span-full py-10 text-center text-xs text-slate-400">No mandates created yet.</div>';
+      }).join('') || (db.mandates.length
+        ? `<div class="col-span-full py-10 text-center text-xs text-slate-500 bg-white rounded-xl border border-slate-200 space-y-2"><div>No mandates match your search or filter.</div><button onclick="resetHqMandateFilters()" class="px-3.5 py-1.5 rounded-lg bg-corp-navy text-white font-semibold">Reset Filters</button></div>`
+        : '<div class="col-span-full py-10 text-center text-xs text-slate-400">No mandates created yet.</div>');
     }
 
     function renderPipeline() {
