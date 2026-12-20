@@ -208,9 +208,11 @@
         <!-- SECTION 2: MANDATES -->
         <section id="sec-mandates" class="hidden space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2.5">
-              <select id="mandateScope" onchange="renderMandates()" class="px-3.5 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg"><option value="MINE">Assigned to Me + Open Desk</option><option value="ALL">All Agency Mandates</option></select>
-              <select id="mandateMarket" onchange="renderMandates()" class="px-3.5 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg"><option value="ALL">All Markets</option><option value="USA">USA</option><option value="Dubai">Dubai</option><option value="India">India</option></select>
+            <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
+              <input id="empMandateSearch" type="text" oninput="renderMandates()" placeholder="Search ID, role, client, city, skill, W2/C2C, visa..." class="px-3.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal w-full sm:w-64" />
+              <select id="mandateScope" onchange="renderMandates()" class="px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg"><option value="MINE">Assigned to Me + Open Desk</option><option value="ALL">All Agency Mandates</option></select>
+              <select id="mandateMarket" onchange="renderMandates()" class="px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg"><option value="ALL">All Markets</option><option value="USA">USA</option><option value="Dubai">Dubai / UAE</option><option value="India">India</option></select>
+              <span id="empMandateCount" class="text-[11px] font-semibold text-slate-500"></span>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="openJdAuditor()" class="px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold transition">Audit Fresh JD</button>
@@ -629,9 +631,32 @@
       renderMandates(); renderPipeline(); renderEodHistory();
     }
 
+    function resetEmpMandateFilters() {
+      const s = document.getElementById('empMandateSearch');
+      const sc = document.getElementById('mandateScope');
+      const m = document.getElementById('mandateMarket');
+      if (s) s.value = '';
+      if (sc) sc.value = 'MINE';
+      if (m) m.value = 'ALL';
+      renderMandates();
+    }
+
     function renderMandates() {
-      const scope = document.getElementById('mandateScope').value, mkt = document.getElementById('mandateMarket').value;
-      const list = state.mandates.filter(m => (scope==='ALL'||!m.assigned_to_email||m.assigned_to_email===currentUser.email) && (mkt==='ALL'||m.market===mkt));
+      const q = (document.getElementById('empMandateSearch')?.value || '').trim().toLowerCase();
+      const scope = document.getElementById('mandateScope')?.value || 'MINE';
+      const mkt = document.getElementById('mandateMarket')?.value || 'ALL';
+
+      const list = state.mandates.filter(m => {
+        const matchScope = scope === 'ALL' || !m.assigned_to_email || m.assigned_to_email === currentUser.email;
+        const matchMkt = mkt === 'ALL' || String(m.market || '').toLowerCase().includes(mkt.toLowerCase());
+        const skillsTxt = Array.isArray(m.skills) ? m.skills.join(' ') : String(m.skills || '');
+        const hay = `${m.id || ''} ${m.title || ''} ${m.client || ''} ${m.location || ''} ${m.rate || ''} ${m.division || ''} ${m.engagement_type || ''} ${m.work_auth || ''} ${skillsTxt}`.toLowerCase();
+        return matchScope && matchMkt && (!q || hay.includes(q));
+      });
+
+      const cntEl = document.getElementById('empMandateCount');
+      if (cntEl) cntEl.textContent = `Showing ${list.length} of ${state.mandates.length}`;
+
       document.getElementById('mandatesGrid').innerHTML = list.map(m => {
         const shareUrl = `${window.location.origin}/index.html?job=${encodeURIComponent(m.id)}`;
         return `<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
@@ -657,7 +682,9 @@
             </div>
           </div>
         </div>`;
-      }).join('') || '<div class="col-span-full py-10 text-center text-xs text-slate-400">No mandates match your filter.</div>';
+      }).join('') || (state.mandates.length
+        ? `<div class="col-span-full py-10 text-center text-xs text-slate-500 bg-white rounded-xl border border-slate-200 space-y-2"><div>No mandates match your search or filter.</div><button onclick="resetEmpMandateFilters()" class="px-3.5 py-1.5 rounded-lg bg-corp-navy text-white font-semibold">Reset Filters</button></div>`
+        : '<div class="col-span-full py-10 text-center text-xs text-slate-400">No mandates match your filter.</div>');
     }
 
     function renderPipeline() {
