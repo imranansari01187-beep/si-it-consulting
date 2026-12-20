@@ -53,12 +53,12 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Executive Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Centralized Operations for Global Delivery</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and Pan-India mandates, audit Day-1 JD &amp; salary feasibility, auto-source eligible live candidates, generate AI Boolean strings, screen bulk resume batches, and issue Client Hiring Rooms from one workspace.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and Pan-India mandates, audit Day-1 JD &amp; salary feasibility, auto-source eligible live candidates, run team HRMS &amp; payroll, and issue Client Hiring Rooms from one workspace.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Day-1 JD Feasibility &amp; Salary Reality Auditor + 1-Click Auto-Sourcing</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Full W2 / C2C / 1099 / C2H &amp; Global Work-Auth Compliance</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Role-based access restricted to authorized Co-Founders</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Integrated Shift Attendance, Leave Approvals &amp; Commission Payroll</span></div>
         </div>
       </div>
       <div class="text-[11px] text-slate-400">&copy; 2026 SI IT Consulting &amp; Staffing &bull; Internal Operations</div>
@@ -146,6 +146,13 @@
           <button onclick="switchTab('team')" data-tab="team" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
             <span>Team &amp; Access</span>
+          </button>
+          <button onclick="switchTab('hrms')" data-tab="hrms" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>HRMS &amp; Payroll</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase">New</span>
           </button>
           <button onclick="switchTab('eods')" data-tab="eods" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -285,10 +292,13 @@
           </div>
         </section>
 
-        <!-- TAB 8: EOD LOGS -->
+        <!-- TAB 8: HRMS & PAYROLL -->
+        <section id="tab-hrms" class="hidden space-y-6"><div id="hqHrmsMount"></div></section>
+
+        <!-- TAB 9: EOD LOGS -->
         <section id="tab-eods" class="hidden space-y-4"><div id="hqEodsList" class="space-y-3"></div></section>
 
-        <!-- TAB 9: 3-MARKET MARGIN CALCULATOR (USA W2/C2C/1099/C2H + UAE + INDIA) -->
+        <!-- TAB 10: 3-MARKET MARGIN CALCULATOR (USA W2/C2C/1099/C2H + UAE + INDIA) -->
         <section id="tab-margin" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div><h2 class="font-display text-lg font-bold text-corp-navy">Global Margin &amp; Placement Fee Calculator</h2><p class="text-xs text-slate-500">Calculate spreads &amp; buyouts across USA (W2 / C2C / 1099 / C2H), Dubai/UAE (AED), and India (INR).</p></div>
@@ -358,10 +368,10 @@
           </div>
         </section>
 
-        <!-- TAB 10: BULK RESUME MATCHER -->
+        <!-- TAB 11: BULK RESUME MATCHER -->
         <section id="tab-matcher" class="hidden space-y-6"><div id="hqBulkMatcherMount"></div></section>
 
-        <!-- TAB 11: TEAM CHAT -->
+        <!-- TAB 12: TEAM CHAT -->
         <section id="tab-chat" class="hidden space-y-6"><div id="hqChatMount"></div></section>
       </div>
     </main>
@@ -625,6 +635,7 @@
       if (fAv) fAv.innerHTML = prof.avatar_url ? `<img src="${esc(prof.avatar_url)}" class="w-full h-full object-cover" />` : esc((prof.full_name || 'SI').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase());
       await loadAll(); calcHqMargin(); setupRealtime();
       if (window.refreshWorkspaceChat) window.refreshWorkspaceChat();
+      if (window.refreshHrmsDesk) window.refreshHrmsDesk();
     }
 
     async function handleFounderLogout() {
@@ -668,6 +679,7 @@
       boolean: ['AI Boolean & Sourcing Kit', 'Generate Native LinkedIn Boolean, 1-Click Google X-Ray, and domain screening questions.'],
       inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—audit feasibility or convert into active mandates.'],
       team: ['Team Roster & Access Control', 'Monitor recruiter availability and manage Recruiter Desk logins.'],
+      hrms: ['HRMS — Attendance, Leaves & Payroll', 'Track team shift hours, approve/reject leaves, and issue monthly salary + placement commission payslips.'],
       eods: ['Recruiter Daily EOD Logs', 'Review daily calls, screenings, submittals, and interview bookings.'],
       margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and fees across USA (W2/C2C/1099/C2H), Dubai (AED), and India (INR).'],
       matcher: ['Bulk Resume Matcher', 'Screen 5 to 100 PDF/DOCX resumes with AI Authenticity Audit and rank Top 10 candidates.'],
@@ -675,13 +687,14 @@
     };
 
     function switchTab(t) {
-      ['overview','mandates','pipeline','sourcer','boolean','inquiries','team','eods','margin','matcher','chat'].forEach(x => {
+      ['overview','mandates','pipeline','sourcer','boolean','inquiries','team','hrms','eods','margin','matcher','chat'].forEach(x => {
         const el = document.getElementById('tab-' + x);
         if (el) el.classList.toggle('hidden', x !== t);
       });
       document.querySelectorAll('.sidebar-link').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
       if (TAB_META[t]) { document.getElementById('hqTitle').textContent = TAB_META[t][0]; document.getElementById('hqSub').textContent = TAB_META[t][1]; }
       if (t === 'margin') calcHqMargin();
+      if (t === 'hrms' && window.refreshHrmsDesk) window.refreshHrmsDesk();
       if (t === 'sourcer' && window.refreshAutoSourcerMandates) window.refreshAutoSourcerMandates();
       if (t === 'boolean' && window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
       if (t === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
@@ -1262,6 +1275,19 @@
           if (error) throw new Error(error.message);
           await loadAll();
         }
+      });
+    }
+  </script>
+  <script src="hrms-desk.js"></script>
+  <script>
+    if (window.initHrmsDesk) {
+      window.initHrmsDesk({
+        containerId: 'hqHrmsMount',
+        sb: sb,
+        mode: 'founder',
+        getUser: () => founder,
+        getProfiles: () => db.profiles,
+        getPipeline: () => db.pipeline
       });
     }
   </script>
