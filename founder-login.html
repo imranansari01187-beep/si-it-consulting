@@ -53,11 +53,11 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Executive Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Centralized Operations for Global Delivery</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and Pan-India mandates, audit Day-1 JD &amp; salary feasibility, auto-source eligible live candidates, run team HRMS &amp; payroll, and issue Client Hiring Rooms from one workspace.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Manage US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and Pan-India mandates, audit Day-1 JD &amp; salary feasibility, auto-source eligible live candidates, run AI outreach &amp; voice auto-fill, manage team HRMS &amp; payroll, and issue Client Hiring Rooms from one workspace.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Day-1 JD Feasibility &amp; Salary Reality Auditor + 1-Click Auto-Sourcing</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Full W2 / C2C / 1099 / C2H &amp; Global Work-Auth Compliance</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI Voice/Notes Auto-Fill + Multi-Channel Outreach &amp; Rebuttal Copilot</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Integrated Shift Attendance, Leave Approvals &amp; Commission Payroll</span></div>
         </div>
       </div>
@@ -182,6 +182,7 @@
           <p id="hqSub" class="text-xs text-slate-500">Live operational view across US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India delivery.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openOutreachCopilot()" class="px-4 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-300 text-corp-navy text-xs font-semibold shadow-sm transition">Outreach Copilot</button>
           <button onclick="openJdAuditor()" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold shadow-sm transition">JD Reality Audit</button>
           <button onclick="switchTab('sourcer')" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">Auto-Source</button>
           <button onclick="switchTab('boolean')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-xs font-semibold transition">AI Boolean</button>
@@ -232,6 +233,7 @@
               <span id="hqMandateCount" class="text-[11px] font-semibold text-slate-500"></span>
             </div>
             <div class="flex flex-wrap gap-2">
+              <button onclick="openOutreachCopilot()" class="px-4 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-300 text-corp-navy text-xs font-semibold transition">Outreach Copilot</button>
               <button onclick="openJdAuditor()" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold transition">Audit Fresh JD</button>
               <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Create Mandate</button>
             </div>
@@ -444,7 +446,7 @@
     <div class="bg-white rounded-xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto border border-slate-200">
       <button onclick="closeHqCandidateModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">&times;</button>
       <h3 id="hqCandModalTitle" class="font-display text-lg font-bold text-corp-navy mb-1">Add Candidate to Pipeline</h3>
-      <p class="text-xs text-slate-500 mb-4">Add or update candidate profile, market work authorization, tax term, verification status, video intro, or notes.</p>
+      <p class="text-xs text-slate-500 mb-4">Speak or paste rough call notes to auto-fill, or update candidate profile, work auth, verification status, and notes.</p>
       <form id="hqCandidateForm" onsubmit="handleSaveHqCandidate(event)" class="space-y-3.5 text-xs">
         <div class="grid sm:grid-cols-2 gap-3">
           <div><label class="block font-semibold text-slate-700 mb-1">Candidate Full Name *</label><input type="text" name="candidate_name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
@@ -673,8 +675,8 @@
 
     const TAB_META = {
       overview: ['Executive Overview & Agency KPIs', 'Live operational view across US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India delivery.'],
-      mandates: ['Mandates & Client Hiring Rooms', 'Publish, audit Day-1 feasibility, configure W2/C2C/1099/C2H & work auth, and copy Client Room links.'],
-      pipeline: ['Global Candidate Pipeline', 'Add, edit, or remove candidates, generate AI Submittal Packs, and lock Digital RTRs.'],
+      mandates: ['Mandates & Client Hiring Rooms', 'Publish, audit Day-1 feasibility, generate outreach kits, configure W2/C2C/1099/C2H & work auth, and copy Client Room links.'],
+      pipeline: ['Global Candidate Pipeline', 'Add candidates with AI Voice/Notes Auto-Fill, generate AI Submittal Packs, and lock Digital RTRs.'],
       sourcer: ['AI Auto-Sourcing Engine', 'Fetch, filter, and rank eligible live LinkedIn profiles directly inside your workspace.'],
       boolean: ['AI Boolean & Sourcing Kit', 'Generate Native LinkedIn Boolean, 1-Click Google X-Ray, and domain screening questions.'],
       inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—audit feasibility or convert into active mandates.'],
@@ -814,7 +816,10 @@
           </div>
           <div class="pt-3 border-t border-slate-100 space-y-2">
             <button onclick="openAutoSourcerForMandate('${esc(m.id)}')" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] transition">1-Click Auto-Source Candidates</button>
-            <button onclick="openJdAuditor('${esc(m.id)}')" class="w-full py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-semibold text-[11px] transition">Day-1 JD &amp; Salary Audit</button>
+            <div class="flex gap-2">
+              <button onclick="openJdAuditor('${esc(m.id)}')" class="flex-1 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-semibold text-[11px] transition">JD &amp; Salary Audit</button>
+              <button onclick="openOutreachCopilot('${esc(m.id)}')" class="flex-1 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-300 text-corp-navy font-semibold text-[11px] transition">Outreach Copilot</button>
+            </div>
             <div class="flex gap-2">
               <button onclick="openBooleanForMandate('${esc(m.id)}')" class="flex-1 py-2 rounded-lg bg-corp-teal hover:bg-corp-navy text-white font-semibold text-[11px] transition">AI Boolean Kit</button>
               <button onclick="copyUrl('${esc(roomUrl)}', this)" class="flex-1 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white font-semibold text-[11px] transition">Copy Room Link</button>
@@ -992,10 +997,11 @@
       await loadAll();
     }
 
-    function closeHqCandidateModal() { editingCandId = null; document.getElementById('hqCandidateForm').reset(); document.getElementById('hqCandidateModal').classList.add('hidden'); }
+    function closeHqCandidateModal() { editingCandId = null; document.getElementById('hqCandidateForm').reset(); if (window.siClearSmartNotes) window.siClearSmartNotes(); document.getElementById('hqCandidateModal').classList.add('hidden'); }
     function openHqCandidateModal() {
       editingCandId = null;
       document.getElementById('hqCandidateForm').reset();
+      if (window.siClearSmartNotes) window.siClearSmartNotes();
       document.getElementById('hqCandMandateSelect').innerHTML = db.mandates.map(m=>`<option value="${esc(m.id)}">${esc(m.id)} (${esc(m.market)}) — ${esc(m.title)}</option>`).join('');
       syncCandAuthPresets();
       document.getElementById('hqCandModalTitle').textContent = 'Add Candidate to Pipeline';
@@ -1006,6 +1012,7 @@
       const c = db.pipeline.find(x => x.id === id); if (!c) return;
       editingCandId = c.id;
       const f = document.getElementById('hqCandidateForm'); f.reset();
+      if (window.siClearSmartNotes) window.siClearSmartNotes();
       document.getElementById('hqCandMandateSelect').innerHTML = db.mandates.map(m=>`<option value="${esc(m.id)}">${esc(m.id)} (${esc(m.market)}) — ${esc(m.title)}</option>`).join('');
       f.candidate_name.value = c.candidate_name||''; f.mandate_id.value = c.mandate_id||''; f.candidate_email.value = c.candidate_email||'';
       f.candidate_phone.value = c.candidate_phone||''; f.location.value = c.location||''; f.work_auth.value = c.work_auth||'';
@@ -1288,6 +1295,16 @@
         getUser: () => founder,
         getProfiles: () => db.profiles,
         getPipeline: () => db.pipeline
+      });
+    }
+  </script>
+  <script src="recruiter-copilot.js"></script>
+  <script>
+    if (window.initRecruiterCopilot) {
+      window.initRecruiterCopilot({
+        formId: 'hqCandidateForm',
+        getMandates: () => db.mandates,
+        getUser: () => founder
       });
     }
   </script>
