@@ -206,10 +206,24 @@
           </div>
         </section>
 
-        <!-- TAB 2: MANDATES -->
+               <!-- TAB 2: MANDATES -->
         <section id="tab-mandates" class="hidden space-y-5">
           <div class="flex flex-wrap justify-between items-center gap-3">
-            <div class="text-xs text-slate-600">Every mandate supports <strong>Day-1 JD &amp; Salary Audit</strong>, <strong>W2/C2C/1099/C2H &amp; Work Auth</strong>, <strong>1-Click Auto-Source</strong>, and <strong>Zero-Login Client Room</strong>.</div>
+            <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
+              <input id="hqMandateSearch" type="text" oninput="renderMandates()" placeholder="Search ID, role, client, city, skill, W2/C2C, visa..." class="px-3.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal w-full sm:w-72" />
+              <select id="hqMandateMarket" onchange="renderMandates()" class="px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg">
+                <option value="ALL">All Markets</option>
+                <option value="USA">USA</option>
+                <option value="Dubai">Dubai / UAE</option>
+                <option value="India">India</option>
+              </select>
+              <select id="hqMandateVis" onchange="renderMandates()" class="px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg">
+                <option value="ALL">Public &amp; Private</option>
+                <option value="PUBLIC">Public Only</option>
+                <option value="PRIVATE">Private Only</option>
+              </select>
+              <span id="hqMandateCount" class="text-[11px] font-semibold text-slate-500"></span>
+            </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="openJdAuditor()" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold transition">Audit Fresh JD</button>
               <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Create Mandate</button>
@@ -217,6 +231,7 @@
           </div>
           <div id="hqMandatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
+
 
         <!-- TAB 3: GLOBAL PIPELINE -->
         <section id="tab-pipeline" class="hidden space-y-5">
