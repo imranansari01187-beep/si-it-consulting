@@ -56,12 +56,12 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Recruiter Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Focused Desk for Technical Recruiting</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Full AI delivery desk for US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India mandates: auto-fill forms via voice/notes, format VMS/Blind branded resumes, run multi-channel outreach &amp; rebuttals, prep candidates &amp; shield offers from counter-offers, and manage shift attendance &amp; payslips.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Full AI delivery &amp; Employee Self-Service desk for US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India mandates: auto-fill forms via voice/notes, format VMS/Blind branded resumes, run multi-channel outreach &amp; rebuttals, track monthly quotas, holidays, docs, expenses, IT tickets, and payslips.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Day-1 JD Feasibility &amp; Salary Reality Auditor + 1-Click Auto-Sourcing</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI VMS / Blind Resume Formatter + Voice Auto-Fill &amp; Outreach Copilot</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Candidate Interview Prep &amp; Counter-Offer Shield + Attendance &amp; Payslips</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Attendance, Payslips, Monthly Quotas, Docs Vault, Expenses &amp; IT Desk</span></div>
         </div>
       </div>
       <div class="text-[11px] text-slate-400">&copy; 2026 SI IT Consulting &amp; Staffing &bull; Internal Delivery Desk</div>
@@ -161,7 +161,14 @@
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Attendance &amp; Payslips</span>
             </span>
-            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase">New</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase">HRMS</span>
+          </button>
+          <button onclick="switchSection('ess')" data-sec="ess" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Targets, Docs &amp; IT</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold uppercase">New</span>
           </button>
           <button onclick="switchSection('eod')" data-sec="eod" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -358,7 +365,10 @@
         <!-- SECTION 7: RECRUITER HRMS (ATTENDANCE, LEAVES & PAYSLIPS) -->
         <section id="sec-hrms" class="hidden space-y-6"><div id="empHrmsMount"></div></section>
 
-        <!-- SECTION 8: DAILY EOD REPORT -->
+        <!-- SECTION 8: EMPLOYEE SELF-SERVICE (TARGETS, HOLIDAYS & DOCS, EXPENSES, ASSETS & IT) -->
+        <section id="sec-ess" class="hidden space-y-6"><div id="empEssMount"></div></section>
+
+        <!-- SECTION 9: DAILY EOD REPORT -->
         <section id="sec-eod" class="hidden space-y-6">
           <div class="grid lg:grid-cols-12 gap-6">
             <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-sm p-6">
@@ -383,10 +393,10 @@
           </div>
         </section>
 
-        <!-- SECTION 9: BULK RESUME MATCHER -->
+        <!-- SECTION 10: BULK RESUME MATCHER -->
         <section id="sec-matcher" class="hidden space-y-6"><div id="empBulkMatcherMount"></div></section>
 
-        <!-- SECTION 10: TEAM CHAT -->
+        <!-- SECTION 11: TEAM CHAT -->
         <section id="sec-chat" class="hidden space-y-6"><div id="empChatMount"></div></section>
       </div>
     </main>
@@ -544,6 +554,7 @@
       await loadData(); subscribeRealtime(); calcMargin(); switchSection('desk');
       if (window.refreshWorkspaceChat) window.refreshWorkspaceChat();
       if (window.refreshHrmsDesk) window.refreshHrmsDesk();
+      if (window.refreshEmployeeEss) window.refreshEmployeeEss();
     }
 
     function showLoginErr(msg) { const err = document.getElementById('empError'); err.textContent = msg; err.classList.remove('hidden'); }
@@ -576,6 +587,8 @@
       if (window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
       if (window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
       if (window.refreshAutoSourcerMandates) window.refreshAutoSourcerMandates();
+      const essEl = document.getElementById('sec-ess');
+      if (essEl && !essEl.classList.contains('hidden') && window.refreshEmployeeEss) window.refreshEmployeeEss();
     }
 
     function subscribeRealtime() {
@@ -594,13 +607,14 @@
       toolkit: ['AI Boolean & Screening Tools', 'Gemini AI Boolean strings, Native LinkedIn & Google X-Ray search, PII stripping, and DB search.'],
       margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and fees across USA (W2/C2C/1099/C2H), Dubai (AED), and India (INR).'],
       hrms: ['My Attendance, Leaves & Payslips', 'Clock in/out for your shift, apply for leaves, and download your monthly salary & commission payslips.'],
+      ess: ['Targets, Holidays, Expenses & IT Helpdesk', 'Track monthly quota & commission slabs, access holidays & offer docs, submit expense claims, and raise IT tickets.'],
       eod: ['Daily EOD Activity Report', 'Log daily calls, screenings, submittals, and interview bookings.'],
       matcher: ['Bulk Resume Matcher', 'Upload 5 to 100 resumes with AI Authenticity Audit to rank the Top 10 client-ready candidates.'],
       chat: ['Team Chat & Channels', 'Real-time internal messaging, group channels, and archived discussions.']
     };
 
     function switchSection(sec) {
-      ['desk','mandates','pipeline','sourcer','toolkit','margin','hrms','eod','matcher','chat'].forEach(s => {
+      ['desk','mandates','pipeline','sourcer','toolkit','margin','hrms','ess','eod','matcher','chat'].forEach(s => {
         const el = document.getElementById('sec-' + s);
         if (el) el.classList.toggle('hidden', s !== sec);
       });
@@ -608,6 +622,7 @@
       if (META[sec]) { document.getElementById('pageHeading').textContent = META[sec][0]; document.getElementById('pageSubheading').textContent = META[sec][1]; }
       if (sec === 'margin') calcMargin();
       if (sec === 'hrms' && window.refreshHrmsDesk) window.refreshHrmsDesk();
+      if (sec === 'ess' && window.refreshEmployeeEss) window.refreshEmployeeEss();
       if (sec === 'sourcer' && window.refreshAutoSourcerMandates) window.refreshAutoSourcerMandates();
       if (sec === 'toolkit' && window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
       if (sec === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
@@ -1090,6 +1105,20 @@
         getUser: () => currentUser,
         getProfiles: () => currentUser ? [currentUser] : [],
         getPipeline: () => state.pipeline
+      });
+    }
+  </script>
+  <script src="employee-ess.js"></script>
+  <script>
+    if (window.initEmployeeEss) {
+      window.initEmployeeEss({
+        containerId: 'empEssMount',
+        sb: sb,
+        mode: 'employee',
+        getUser: () => currentUser,
+        getProfiles: () => currentUser ? [currentUser] : [],
+        getPipeline: () => state.pipeline,
+        getLogs: () => state.logs
       });
     }
   </script>
