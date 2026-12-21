@@ -53,11 +53,11 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Executive Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Centralized Operations for Global Delivery</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Track live weighted pipeline revenue and 48h SLA leaks, generate Cold BD &amp; Split-Desk pitches, manage US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and Pan-India mandates, run team HRMS &amp; payroll, and issue Client Hiring Rooms from one workspace.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Track live weighted pipeline revenue and 48h SLA leaks, generate Cold BD &amp; Split-Desk pitches, format VMS/Blind branded resumes in 1 click, manage US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and Pan-India mandates, run team HRMS &amp; payroll, and issue Client Hiring Rooms from one workspace.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Live Revenue &amp; SLA Leak Radar + AI Cold BD &amp; Split-Desk Pitch Engine</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI Voice/Notes Auto-Fill + Multi-Channel Outreach &amp; Rebuttal Copilot</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI VMS / Blind Branded Resume Formatter + Voice Auto-Fill &amp; Outreach Copilot</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Integrated Shift Attendance, Leave Approvals &amp; Commission Payroll</span></div>
         </div>
       </div>
@@ -188,12 +188,13 @@
           <h1 id="hqTitle" class="font-display text-xl sm:text-2xl font-bold text-corp-navy">Executive Overview &amp; Agency KPIs</h1>
           <p id="hqSub" class="text-xs text-slate-500">Live operational view across US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India delivery.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="switchTab('bd')" class="px-4 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-900 text-xs font-semibold shadow-sm transition">BD &amp; Revenue</button>
-          <button onclick="openOutreachCopilot()" class="px-4 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-300 text-corp-navy text-xs font-semibold shadow-sm transition">Outreach Copilot</button>
-          <button onclick="openJdAuditor()" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold shadow-sm transition">JD Reality Audit</button>
-          <button onclick="switchTab('sourcer')" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">Auto-Source</button>
-          <button onclick="openMandateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold shadow-sm transition">+ New Mandate</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchTab('bd')" class="px-3.5 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-900 text-xs font-semibold shadow-sm transition">BD &amp; Revenue</button>
+          <button onclick="openResumeFormatter()" class="px-3.5 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-300 text-teal-950 text-xs font-semibold shadow-sm transition">Blind Resume</button>
+          <button onclick="openOutreachCopilot()" class="px-3.5 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-300 text-corp-navy text-xs font-semibold shadow-sm transition">Outreach Copilot</button>
+          <button onclick="openJdAuditor()" class="px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold shadow-sm transition">JD Audit</button>
+          <button onclick="switchTab('sourcer')" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">Auto-Source</button>
+          <button onclick="openMandateModal()" class="px-3.5 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold shadow-sm transition">+ New Mandate</button>
         </div>
       </header>
 
@@ -260,7 +261,10 @@
               <input id="hqPipeSearch" type="text" oninput="renderPipeline()" placeholder="Search candidate, skill, work auth, recruiter..." class="px-3.5 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-corp-teal w-64" />
               <select id="hqPipeStage" onchange="renderPipeline()" class="px-3.5 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg"><option value="ALL">All Stages</option><option value="Sourced">Sourced</option><option value="Screened">Screened</option><option value="Submitted">Submitted</option><option value="Interview">Interview</option><option value="Placed">Placed</option><option value="Rejected">Rejected</option></select>
             </div>
-            <button onclick="openHqCandidateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Add Candidate</button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openResumeFormatter()" class="px-4 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-300 text-teal-950 text-xs font-semibold transition">Blind Resume Formatter</button>
+              <button onclick="openHqCandidateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Add Candidate</button>
+            </div>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
@@ -691,7 +695,7 @@
       overview: ['Executive Overview & Agency KPIs', 'Live operational view across US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India delivery.'],
       bd: ['BD & Live Revenue Radar', 'Weighted pipeline revenue forecast, 48h SLA leak alerts, recruiter leaderboard, and AI Cold BD Pitch Engine.'],
       mandates: ['Mandates & Client Hiring Rooms', 'Publish, audit Day-1 feasibility, generate outreach kits, configure W2/C2C/1099/C2H & work auth, and copy Client Room links.'],
-      pipeline: ['Global Candidate Pipeline', 'Add candidates with AI Voice/Notes Auto-Fill, generate AI Submittal Packs, and lock Digital RTRs.'],
+      pipeline: ['Global Candidate Pipeline', 'Add candidates with AI Voice/Notes Auto-Fill, format Blind Branded Resumes, generate Submittal Packs, and lock Digital RTRs.'],
       sourcer: ['AI Auto-Sourcing Engine', 'Fetch, filter, and rank eligible live LinkedIn profiles directly inside your workspace.'],
       boolean: ['AI Boolean & Sourcing Kit', 'Generate Native LinkedIn Boolean, 1-Click Google X-Ray, and domain screening questions.'],
       inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—audit feasibility or convert into active mandates.'],
@@ -880,7 +884,7 @@
           </td>
           <td class="px-4 py-4"><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${c.joining_risk==='Red'?'bg-rose-100 text-rose-700':(c.joining_risk==='Amber'?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800')}">${esc(c.joining_risk||'Green')}</span><div class="text-[10px] text-slate-500 mt-1 max-w-[160px]">${esc(c.risk_notes||'')}</div></td>
           <td class="px-4 py-4 space-y-1.5"><select onchange="updateCandStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded text-[11px] font-semibold stage-badge-${esc(c.stage)}">${['Sourced','Screened','Submitted','Interview','Placed','Rejected'].map(x=>`<option value="${x}" ${c.stage===x?'selected':''}>${x}</option>`).join('')}</select>${c.client_decision&&c.client_decision!=='Pending'?`<div class="text-[10px] font-semibold ${c.client_decision==='Approved for Interview'?'text-emerald-700':'text-rose-600'}">Client: ${esc(c.client_decision)}</div>`:''}</td>
-          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="copyUrl('${esc(proofUrl)}', this)" title="Copy 90-sec AI Skill-Proof link for candidate" class="px-2.5 py-1.5 rounded-lg border ${proofBtnCls} text-[11px] font-semibold">${esc(proofBtnLabel)}</button><button onclick="openRtrModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openSubmittalPack('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-semibold">Submittal Pack</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditHqCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
+          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="copyUrl('${esc(proofUrl)}', this)" title="Copy 90-sec AI Skill-Proof link for candidate" class="px-2.5 py-1.5 rounded-lg border ${proofBtnCls} text-[11px] font-semibold">${esc(proofBtnLabel)}</button><button onclick="openRtrModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openResumeFormatter('${esc(c.id)}')" title="Reformat Resume into SI Branded Blind / VMS PDF" class="px-2.5 py-1.5 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-950 text-[11px] font-semibold">Blind Resume</button><button onclick="openSubmittalPack('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-semibold">Submittal Pack</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditHqCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
         </tr>`;
       }).join('') || '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No candidates in pipeline yet.</td></tr>';
     }
@@ -1331,6 +1335,15 @@
         containerId: 'hqBdRadarMount',
         getDb: () => db,
         getUser: () => founder
+      });
+    }
+  </script>
+  <script src="resume-formatter.js"></script>
+  <script>
+    if (window.initResumeFormatter) {
+      window.initResumeFormatter({
+        getPipeline: () => db.pipeline,
+        getMandates: () => db.mandates
       });
     }
   </script>
