@@ -56,11 +56,11 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Recruiter Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Focused Desk for Technical Recruiting</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Manage assigned US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India mandates, auto-fill candidate forms via voice or rough call notes, generate multi-channel outreach &amp; rebuttals, log shift attendance, and download monthly payslips in one place.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Manage assigned US IT (W2/C2C/1099/C2H), Dubai BIM/EPC, and India mandates, auto-fill candidate forms via voice or rough call notes, format VMS/Blind branded resumes in 1 click, generate multi-channel outreach &amp; rebuttals, log shift attendance, and download monthly payslips in one place.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Day-1 JD Feasibility &amp; Salary Reality Auditor + 1-Click Auto-Sourcing</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI Voice/Notes Auto-Fill + Multi-Channel Outreach &amp; Rebuttal Copilot</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI VMS / Blind Branded Resume Formatter + Voice Auto-Fill &amp; Outreach Copilot</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Shift Clock-In/Out, Leave Requests &amp; Monthly Commission Payslips</span></div>
         </div>
       </div>
@@ -184,15 +184,15 @@
       <header class="bg-white border-b border-slate-200 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
         <div>
           <h1 id="pageHeading" class="font-display text-xl sm:text-2xl font-bold text-corp-navy">Recruiting Desk</h1>
-          <p id="pageSubheading" class="text-xs text-slate-500">Assigned mandates, AI outreach &amp; rebuttals, Day-1 JD audits, and candidate pipeline.</p>
+          <p id="pageSubheading" class="text-xs text-slate-500">Assigned mandates, AI outreach &amp; rebuttals, Blind Resume formatter, Day-1 JD audits, and candidate pipeline.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="openOutreachCopilot()" class="px-4 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-300 text-corp-navy text-xs font-semibold shadow-sm transition">Outreach Copilot</button>
-          <button onclick="openJdAuditor()" class="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold shadow-sm transition">JD Reality Audit</button>
-          <button onclick="switchSection('sourcer')" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">Auto-Source</button>
-          <button onclick="switchSection('toolkit'); switchAiTab('boolean');" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-xs font-semibold transition">AI Boolean</button>
-          <button onclick="switchSection('matcher')" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Bulk Matcher</button>
-          <button onclick="openAddCandidateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold shadow-sm transition">+ Submit Candidate</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openResumeFormatter()" class="px-3.5 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-300 text-teal-950 text-xs font-semibold shadow-sm transition">Blind Resume</button>
+          <button onclick="openOutreachCopilot()" class="px-3.5 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-300 text-corp-navy text-xs font-semibold shadow-sm transition">Outreach Copilot</button>
+          <button onclick="openJdAuditor()" class="px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold shadow-sm transition">JD Audit</button>
+          <button onclick="switchSection('sourcer')" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">Auto-Source</button>
+          <button onclick="switchSection('toolkit'); switchAiTab('boolean');" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-xs font-semibold transition">AI Boolean</button>
+          <button onclick="openAddCandidateModal()" class="px-3.5 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold shadow-sm transition">+ Submit Candidate</button>
         </div>
       </header>
 
@@ -239,7 +239,10 @@
               <select id="pipeScope" onchange="renderPipeline()" class="px-3.5 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg"><option value="MINE">My Candidates</option><option value="ALL">All Agency Candidates</option></select>
               <select id="pipeStage" onchange="renderPipeline()" class="px-3.5 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg"><option value="ALL">All Stages</option><option value="Sourced">Sourced</option><option value="Screened">Screened</option><option value="Submitted">Submitted</option><option value="Interview">Interview</option><option value="Placed">Placed</option><option value="Rejected">Rejected</option></select>
             </div>
-            <button onclick="openAddCandidateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Add Candidate</button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openResumeFormatter()" class="px-4 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-300 text-teal-950 text-xs font-semibold transition">Blind Resume Formatter</button>
+              <button onclick="openAddCandidateModal()" class="px-4 py-2 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-xs font-semibold transition">+ Add Candidate</button>
+            </div>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
@@ -583,9 +586,9 @@
     }
 
     const META = {
-      desk: ['Recruiting Desk', 'Assigned mandates, AI outreach & rebuttals, Day-1 JD audits, and candidate pipeline.'],
+      desk: ['Recruiting Desk', 'Assigned mandates, AI outreach & rebuttals, Blind Resume formatter, Day-1 JD audits, and candidate pipeline.'],
       mandates: ['Active Mandates & Market Pulse', 'Audit Day-1 feasibility, generate outreach kits, view W2/C2C/1099/C2H & work-auth rules, or auto-source live profiles.'],
-      pipeline: ['Candidate Pipeline & Scorecards', 'Add candidates with AI Voice/Notes Auto-Fill, generate AI Submittal Packs, and lock Digital RTRs.'],
+      pipeline: ['Candidate Pipeline & Scorecards', 'Add candidates with AI Voice/Notes Auto-Fill, format Blind Branded Resumes, generate Submittal Packs, and lock Digital RTRs.'],
       sourcer: ['AI Auto-Sourcing Engine', 'Fetch, filter, and rank eligible live LinkedIn profiles directly inside your workspace.'],
       toolkit: ['AI Boolean & Screening Tools', 'Gemini AI Boolean strings, Native LinkedIn & Google X-Ray search, PII stripping, and DB search.'],
       margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and fees across USA (W2/C2C/1099/C2H), Dubai (AED), and India (INR).'],
@@ -729,7 +732,7 @@
           <td class="px-4 py-4"><div class="font-semibold text-slate-800">${esc(m?m.title:c.mandate_id)}</div><div class="text-[11px] font-medium text-corp-teal mt-0.5">${esc(c.expected_rate)}</div>${c.skill_ratings?`<div class="text-[10px] text-slate-500 mt-1">${esc(c.skill_ratings)}</div>`:''}</td>
           <td class="px-4 py-4 max-w-[200px]">${riskBadge(c.joining_risk)}<div class="text-[10px] text-slate-500 mt-1">${esc(c.risk_notes||'Standard notice check')}</div></td>
           <td class="px-4 py-4 space-y-1.5"><select onchange="updateStage('${esc(c.id)}', this.value)" class="px-2.5 py-1 rounded text-[11px] font-semibold border-0 cursor-pointer stage-badge-${esc(c.stage)}">${['Sourced','Screened','Submitted','Interview','Placed','Rejected'].map(st=>`<option value="${st}" ${c.stage===st?'selected':''}>${st}</option>`).join('')}</select>${c.client_decision&&c.client_decision!=='Pending'?`<div class="text-[10px] font-semibold ${c.client_decision==='Approved for Interview'?'text-emerald-700':'text-rose-600'}">Client: ${esc(c.client_decision)}</div>`:''}</td>
-          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="copyText('${esc(proofUrl)}', this)" title="Copy 90-sec AI Skill-Proof link for candidate" class="px-2.5 py-1.5 rounded-lg border ${proofBtnCls} text-[11px] font-semibold">${esc(proofBtnLabel)}</button><button onclick="openRtrModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openSubmittalPack('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-semibold">Submittal Pack</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
+          <td class="px-5 py-4 text-right"><div class="inline-flex flex-wrap justify-end gap-1.5"><button onclick="copyText('${esc(proofUrl)}', this)" title="Copy 90-sec AI Skill-Proof link for candidate" class="px-2.5 py-1.5 rounded-lg border ${proofBtnCls} text-[11px] font-semibold">${esc(proofBtnLabel)}</button><button onclick="openRtrModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-corp-teal/40 bg-sky-50 hover:bg-sky-100 text-corp-navy text-[11px] font-semibold">${c.rtr_status==='Signed'?'RTR Locked':'RTR Link'}</button><button onclick="openResumeFormatter('${esc(c.id)}')" title="Reformat Resume into SI Branded Blind / VMS PDF" class="px-2.5 py-1.5 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-950 text-[11px] font-semibold">Blind Resume</button><button onclick="openSubmittalPack('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-corp-navy hover:bg-corp-teal text-white text-[11px] font-semibold">Submittal Pack</button><button onclick="openScorecard('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy text-[11px] font-semibold">Blind PDF</button><button onclick="openEditCandidateModal('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold">Edit</button><button onclick="deleteCandidate('${esc(c.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold">Delete</button></div></td>
         </tr>`;
       }).join('') || '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">No candidates in pipeline yet.</td></tr>';
     }
@@ -1095,6 +1098,15 @@
         formId: 'empCandidateForm',
         getMandates: () => state.mandates,
         getUser: () => currentUser
+      });
+    }
+  </script>
+  <script src="resume-formatter.js"></script>
+  <script>
+    if (window.initResumeFormatter) {
+      window.initResumeFormatter({
+        getPipeline: () => state.pipeline,
+        getMandates: () => state.mandates
       });
     }
   </script>
