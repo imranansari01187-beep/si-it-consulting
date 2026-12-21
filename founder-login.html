@@ -53,12 +53,12 @@
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Executive Workspace</div>
           <h2 class="font-display text-3xl font-bold leading-snug text-white">Centralized Operations for Global Delivery</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">Full 5-stage AI recruiting OS: live revenue &amp; SLA leak radar, Cold BD &amp; Split-Desk engine, VMS/Blind branded resume formatter, interview prep &amp; counter-offer shield, team HRMS &amp; payroll, and Client Hiring Rooms across USA, Dubai, and India.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Full 5-stage AI recruiting OS &amp; HRMS: live revenue &amp; SLA leak radar, Cold BD &amp; Split-Desk engine, VMS/Blind branded resume formatter, interview prep &amp; counter-offer shield, quotas, docs vault, expenses, IT ops, and Client Hiring Rooms across USA, Dubai, and India.</p>
         </div>
         <div class="mt-10 pt-8 border-t border-white/10 space-y-3 text-xs text-slate-300">
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Live Revenue &amp; SLA Leak Radar + AI Cold BD &amp; Split-Desk Pitch Engine</span></div>
           <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>AI VMS / Blind Resume Formatter + Voice Auto-Fill &amp; Outreach Copilot</span></div>
-          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Candidate Interview Prep &amp; Counter-Offer Shield + Team HRMS &amp; Payroll</span></div>
+          <div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>Full HRMS, Monthly Quotas, Docs Vault, Expense Approvals &amp; IT Ops</span></div>
         </div>
       </div>
       <div class="text-[11px] text-slate-400">&copy; 2026 SI IT Consulting &amp; Staffing &bull; Internal Operations</div>
@@ -159,7 +159,14 @@
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>HRMS &amp; Payroll</span>
             </span>
-            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase">New</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase">HRMS</span>
+          </button>
+          <button onclick="switchTab('ess')" data-tab="ess" class="sidebar-link w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Targets, Docs &amp; Ops</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold uppercase">New</span>
           </button>
           <button onclick="switchTab('eods')" data-tab="eods" class="sidebar-link w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -314,10 +321,13 @@
         <!-- TAB 9: HRMS & PAYROLL -->
         <section id="tab-hrms" class="hidden space-y-6"><div id="hqHrmsMount"></div></section>
 
-        <!-- TAB 10: EOD LOGS -->
+        <!-- TAB 10: TARGETS, DOCS, EXPENSES & IT OPS -->
+        <section id="tab-ess" class="hidden space-y-6"><div id="hqEssMount"></div></section>
+
+        <!-- TAB 11: EOD LOGS -->
         <section id="tab-eods" class="hidden space-y-4"><div id="hqEodsList" class="space-y-3"></div></section>
 
-        <!-- TAB 11: 3-MARKET MARGIN CALCULATOR (USA W2/C2C/1099/C2H + UAE + INDIA) -->
+        <!-- TAB 12: 3-MARKET MARGIN CALCULATOR (USA W2/C2C/1099/C2H + UAE + INDIA) -->
         <section id="tab-margin" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div><h2 class="font-display text-lg font-bold text-corp-navy">Global Margin &amp; Placement Fee Calculator</h2><p class="text-xs text-slate-500">Calculate spreads &amp; buyouts across USA (W2 / C2C / 1099 / C2H), Dubai/UAE (AED), and India (INR).</p></div>
@@ -387,10 +397,10 @@
           </div>
         </section>
 
-        <!-- TAB 12: BULK RESUME MATCHER -->
+        <!-- TAB 13: BULK RESUME MATCHER -->
         <section id="tab-matcher" class="hidden space-y-6"><div id="hqBulkMatcherMount"></div></section>
 
-        <!-- TAB 13: TEAM CHAT -->
+        <!-- TAB 14: TEAM CHAT -->
         <section id="tab-chat" class="hidden space-y-6"><div id="hqChatMount"></div></section>
       </div>
     </main>
@@ -655,6 +665,7 @@
       await loadAll(); calcHqMargin(); setupRealtime();
       if (window.refreshWorkspaceChat) window.refreshWorkspaceChat();
       if (window.refreshHrmsDesk) window.refreshHrmsDesk();
+      if (window.refreshEmployeeEss) window.refreshEmployeeEss();
       if (window.refreshFounderBdRadar) window.refreshFounderBdRadar();
     }
 
@@ -679,6 +690,8 @@
       if (window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
       if (window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
       if (window.refreshAutoSourcerMandates) window.refreshAutoSourcerMandates();
+      const essEl = document.getElementById('tab-ess');
+      if (essEl && !essEl.classList.contains('hidden') && window.refreshEmployeeEss) window.refreshEmployeeEss();
     }
 
     function setupRealtime() {
@@ -702,6 +715,7 @@
       inquiries: ['Client Hiring Inquiries', 'Direct inbound briefs from the website—audit feasibility or convert into active mandates.'],
       team: ['Team Roster & Access Control', 'Monitor recruiter availability and manage Recruiter Desk logins.'],
       hrms: ['HRMS — Attendance, Leaves & Payroll', 'Track team shift hours, approve/reject leaves, and issue monthly salary + placement commission payslips.'],
+      ess: ['Targets, Docs, Expenses & IT Ops', 'Set monthly recruiter quotas & slabs, publish holidays & offer docs, approve expense claims, and manage assets/IT tickets.'],
       eods: ['Recruiter Daily EOD Logs', 'Review daily calls, screenings, submittals, and interview bookings.'],
       margin: ['Global Margin & Placement Fee Calculator', 'Calculate spreads and fees across USA (W2/C2C/1099/C2H), Dubai (AED), and India (INR).'],
       matcher: ['Bulk Resume Matcher', 'Screen 5 to 100 PDF/DOCX resumes with AI Authenticity Audit and rank Top 10 candidates.'],
@@ -709,7 +723,7 @@
     };
 
     function switchTab(t) {
-      ['overview','bd','mandates','pipeline','sourcer','boolean','inquiries','team','hrms','eods','margin','matcher','chat'].forEach(x => {
+      ['overview','bd','mandates','pipeline','sourcer','boolean','inquiries','team','hrms','ess','eods','margin','matcher','chat'].forEach(x => {
         const el = document.getElementById('tab-' + x);
         if (el) el.classList.toggle('hidden', x !== t);
       });
@@ -718,6 +732,7 @@
       if (t === 'margin') calcHqMargin();
       if (t === 'bd' && window.refreshFounderBdRadar) window.refreshFounderBdRadar();
       if (t === 'hrms' && window.refreshHrmsDesk) window.refreshHrmsDesk();
+      if (t === 'ess' && window.refreshEmployeeEss) window.refreshEmployeeEss();
       if (t === 'sourcer' && window.refreshAutoSourcerMandates) window.refreshAutoSourcerMandates();
       if (t === 'boolean' && window.refreshAiBooleanMandates) window.refreshAiBooleanMandates();
       if (t === 'matcher' && window.refreshBulkMatcherMandates) window.refreshBulkMatcherMandates();
@@ -1317,6 +1332,20 @@
         getUser: () => founder,
         getProfiles: () => db.profiles,
         getPipeline: () => db.pipeline
+      });
+    }
+  </script>
+  <script src="employee-ess.js"></script>
+  <script>
+    if (window.initEmployeeEss) {
+      window.initEmployeeEss({
+        containerId: 'hqEssMount',
+        sb: sb,
+        mode: 'founder',
+        getUser: () => founder,
+        getProfiles: () => db.profiles,
+        getPipeline: () => db.pipeline,
+        getLogs: () => db.logs
       });
     }
   </script>
