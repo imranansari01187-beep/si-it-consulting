@@ -76,12 +76,12 @@
       overflow-x: hidden;
     }
 
-    /* Sticky Header Scroll Transition (Transparent over Bright Hero -> Crisp White on Scroll) */
+    /* Sticky Header Scroll Transition (Light Transparent over Bright Video -> Crisp White on Scroll) */
     #mainHeader {
       transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     }
     #mainHeader.header-transparent {
-      background: linear-gradient(180deg, rgba(11, 26, 68, 0.70) 0%, rgba(11, 26, 68, 0.14) 100%);
+      background: linear-gradient(180deg, rgba(11, 22, 56, 0.62) 0%, rgba(11, 22, 56, 0.08) 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     #mainHeader.header-solid {
@@ -90,58 +90,47 @@
       border-bottom: 1px solid #E2E8F0;
       box-shadow: 0 4px 20px -4px rgba(15, 33, 86, 0.08);
     }
-    #mainHeader.header-transparent .nav-link { color: rgba(255, 255, 255, 0.95); }
+    #mainHeader.header-transparent .nav-link { color: rgba(255, 255, 255, 0.96); text-shadow: 0 1px 6px rgba(6,11,34,0.35); }
     #mainHeader.header-transparent .nav-link:hover { color: #38BDF8; }
     #mainHeader.header-transparent .brand-primary { color: #FFFFFF; }
-    #mainHeader.header-transparent .brand-sub { color: rgba(226, 232, 240, 0.86); }
-    #mainHeader.header-transparent .cv-btn { color: #FFFFFF; border-color: rgba(255,255,255,0.52); }
-    #mainHeader.header-transparent .cv-btn:hover { background: rgba(255,255,255,0.16); border-color: #FFFFFF; }
+    #mainHeader.header-transparent .brand-sub { color: rgba(241, 245, 249, 0.88); }
+    #mainHeader.header-transparent .cv-btn { color: #FFFFFF; border-color: rgba(255,255,255,0.58); background: rgba(15, 33, 86, 0.22); }
+    #mainHeader.header-transparent .cv-btn:hover { background: rgba(255,255,255,0.18); border-color: #FFFFFF; }
     #mainHeader.header-transparent .mobile-toggle { color: #FFFFFF; }
-    #mainHeader.header-transparent .nav-divider { background-color: rgba(255, 255, 255, 0.28); }
+    #mainHeader.header-transparent .nav-divider { background-color: rgba(255, 255, 255, 0.32); }
 
     #mainHeader.header-solid .nav-link { color: #1E293B; }
     #mainHeader.header-solid .nav-link:hover { color: #0E7490; }
     #mainHeader.header-solid .brand-primary { color: #0F2156; }
     #mainHeader.header-solid .brand-sub { color: #64748B; }
-    #mainHeader.header-solid .cv-btn { color: #0F2156; border-color: #CBD5E1; }
+    #mainHeader.header-solid .cv-btn { color: #0F2156; border-color: #CBD5E1; background: transparent; }
     #mainHeader.header-solid .cv-btn:hover { border-color: #0F2156; background: #F8FAFC; }
     #mainHeader.header-solid .mobile-toggle { color: #0F2156; }
     #mainHeader.header-solid .nav-divider { background-color: #CBD5E1; }
 
-    /* Cinema Motion for Multi-Scene 30s Hero Reel */
-    @keyframes heroPanRight {
-      0% { transform: scale(1.04) translateX(-1.8%); }
-      100% { transform: scale(1.11) translateX(1.8%); }
+    /* Bright & Natural Video Presentation (Center Clear, Soft Vignette Only at Bottom for Headline) */
+    #heroVideo {
+      filter: brightness(1.08) contrast(1.03) saturate(1.06);
+      transition: opacity 0.6s ease;
     }
-    @keyframes heroPanLeft {
-      0% { transform: scale(1.04) translateX(1.8%); }
-      100% { transform: scale(1.11) translateX(-1.8%); }
-    }
-    @keyframes heroSoftZoom {
-      0% { transform: scale(1.02); }
-      100% { transform: scale(1.10); }
-    }
-    .cinema-pan-right { animation: heroPanRight 9s ease-in-out infinite alternate; }
-    .cinema-pan-left  { animation: heroPanLeft 9s ease-in-out infinite alternate; }
-    .cinema-zoom-soft { animation: heroSoftZoom 9s ease-in-out infinite alternate; }
-
-    .hero-scene-layer {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    .hero-scene-layer.is-active {
-      opacity: 1;
+    .hero-light-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(11, 22, 56, 0.36) 0%,
+        rgba(11, 22, 56, 0.06) 36%,
+        rgba(11, 22, 56, 0.18) 58%,
+        rgba(11, 22, 56, 0.72) 84%,
+        rgba(11, 22, 56, 0.88) 100%
+      );
     }
 
-    /* Subtle Glow Ambient Light (Prevents Dark/Pitch-Black Look) */
-    .hero-luminous-glow {
-      background:
-        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 82% 24%, rgba(251, 191, 36, 0.16) 0%, transparent 44%),
-        radial-gradient(circle at 50% 45%, rgba(15, 33, 86, 0.42) 0%, rgba(12, 29, 74, 0.28) 58%, rgba(8, 19, 52, 0.56) 100%);
+    @keyframes subtleZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    .hero-fallback-motion {
+      animation: subtleZoom 22s ease-in-out infinite alternate;
+      filter: brightness(1.08) contrast(1.03);
     }
 
     /* Organic Blob Mask for Vision & Mission Real Human Photos */
@@ -306,198 +295,73 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- 1. LUMINOUS 30-SECOND 5-SCENE AI + HUMAN GLOBAL HIGHLIGHT REEL HERO   -->
-  <!--    (Keeps 4-Person Boardroom Discussion + India / USA / Dubai / Win)  -->
+  <!-- 1. FULL-BLEED BRIGHT AUTO-PLAYING VIDEO HERO (CLEAN EDITORIAL LAYOUT) -->
   <!-- ===================================================================== -->
-  <section id="heroReelSection" class="relative min-h-[92vh] sm:min-h-[96vh] flex items-center justify-center overflow-hidden bg-[#10224E]">
+  <section class="relative min-h-[90vh] sm:min-h-[95vh] flex items-end overflow-hidden bg-corp-navy">
+    <!-- Instant Bright Photo Fallback -->
+    <img
+      src="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      alt="Global staffing and engineering specialists collaborating"
+      class="absolute inset-0 w-full h-full object-cover hero-fallback-motion"
+    />
 
-    <!-- 5-SCENE LIVE VISUAL STACK (Brighter Daylight Exposure — No Pitch-Black Shadows) -->
-    <div id="heroSceneStack" class="absolute inset-0 z-0">
+    <!-- Direct Auto-Playing Continuous Human Video (Opens Immediately, Zero Clicking) -->
+    <!-- Tip: Agar future mein apna single combined MP4 repo mein daalo, toh src="videos/hero.mp4" rakh sakte ho -->
+    <video
+      id="heroVideo"
+      src="https://assets.mixkit.co/videos/4547/4547-720.mp4"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+      poster="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      class="absolute inset-0 w-full h-full object-cover"
+    ></video>
 
-      <!-- SCENE 0 (00:00–00:06): EXISTING 4-PERSON BOARDROOM DISCUSSION (2 Men & 2 Women Preserved!) -->
-      <div class="hero-scene-layer is-active" data-scene-idx="0">
-        <img
-          src="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=1600"
-          alt="Boardroom executive calibration discussion"
-          class="absolute inset-0 w-full h-full object-cover brightness-[1.12] contrast-[1.04]"
-        />
-        <video
-          id="heroVideo0"
-          autoplay
-          muted
-          loop
-          playsinline
-          poster="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=1600"
-          class="absolute inset-0 w-full h-full object-cover brightness-[1.15] contrast-[1.05] saturate-[1.08]"
-        >
-          <source src="https://assets.mixkit.co/videos/4547/4547-720.mp4" type="video/mp4" />
-        </video>
-      </div>
+    <!-- Light Airy Scrim: Center Video Stays Bright & Clear, Soft Depth Only at Bottom for Headline -->
+    <div class="absolute inset-0 hero-light-scrim pointer-events-none"></div>
 
-      <!-- SCENE 1 (00:06–00:12): INDIA DELIVERY HUB — AI SOURCING + LIVE HUMAN SCREENING -->
-      <div class="hero-scene-layer" data-scene-idx="1">
-        <img
-          src="https://images.pexels.com/photos/3184431/pexels-photo-3184431.jpeg?auto=compress&cs=tinysrgb&w=1600"
-          alt="India staffing hub recruiters calibrating candidates"
-          class="absolute inset-0 w-full h-full object-cover brightness-[1.12] contrast-[1.04] cinema-pan-right"
-        />
-        <video
-          id="heroVideo1"
-          autoplay
-          muted
-          loop
-          playsinline
-          poster="https://images.pexels.com/photos/3184431/pexels-photo-3184431.jpeg?auto=compress&cs=tinysrgb&w=1600"
-          class="absolute inset-0 w-full h-full object-cover brightness-[1.12] contrast-[1.05] saturate-[1.06]"
-        >
-          <source src="https://assets.mixkit.co/videos/4661/4661-720.mp4" type="video/mp4" />
-        </video>
-      </div>
+    <!-- Clean Lower Editorial Overlay (Leaves Upper & Center Video Unobstructed) -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-24 sm:pb-32">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-7">
 
-      <!-- SCENE 2 (00:12–00:18): USA ENTERPRISE IT DESK — CLOUD, DATA, SAP & FULL-STACK -->
-      <div class="hero-scene-layer" data-scene-idx="2">
-        <img
-          src="https://images.pexels.com/photos/12899156/pexels-photo-12899156.jpeg?auto=compress&cs=tinysrgb&w=1600"
-          alt="USA Enterprise IT software engineering workspace"
-          class="absolute inset-0 w-full h-full object-cover brightness-[1.14] contrast-[1.05] saturate-[1.08] cinema-pan-left"
-        />
-      </div>
-
-      <!-- SCENE 3 (00:18–00:24): DUBAI / UAE DESK — BIM, EPC & CORE INFRASTRUCTURE -->
-      <div class="hero-scene-layer" data-scene-idx="3">
-        <img
-          src="https://images.pexels.com/photos/1170412/pexels-photo-1170412.jpeg?auto=compress&cs=tinysrgb&w=1600"
-          alt="Dubai and UAE corporate engineering and BIM delivery studio"
-          class="absolute inset-0 w-full h-full object-cover brightness-[1.12] contrast-[1.05] saturate-[1.08] cinema-pan-right"
-        />
-      </div>
-
-      <!-- SCENE 4 (00:24–00:30): AI + HUMAN RESULTS -> SATISFIED CLIENT APPROVAL -->
-      <div class="hero-scene-layer" data-scene-idx="4">
-        <img
-          src="https://images.pexels.com/photos/7698814/pexels-photo-7698814.jpeg?auto=compress&cs=tinysrgb&w=1600"
-          alt="Satisfied global clients and delivery team celebrating placement success"
-          class="absolute inset-0 w-full h-full object-cover brightness-[1.12] contrast-[1.05] saturate-[1.08] cinema-zoom-soft"
-        />
-      </div>
-    </div>
-
-    <!-- BALANCED LUMINOUS LIGHT-GLOW OVERLAY (Bright & Vibrant, Never Pitch-Black) -->
-    <div class="absolute inset-0 z-10 pointer-events-none hero-luminous-glow"></div>
-    <div class="absolute inset-x-0 bottom-0 h-44 z-10 pointer-events-none bg-gradient-to-t from-[#0B1C47]/80 via-[#0F2156]/35 to-transparent"></div>
-
-    <!-- HERO FOREGROUND CONTENT -->
-    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-24 pb-44 sm:pb-48">
-
-      <!-- Top Corridor + Live AI+Human Tag -->
-      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/45 backdrop-blur-md border border-white/25 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-100 shadow-lg mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>USA (MSP &bull; W2/C2C/1099/C2H) &bull; Dubai (UAE) &bull; Pan-India Delivery</span>
-        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-sky-400/25 border border-sky-300/40 text-sky-100 text-[9.5px] tracking-widest">AI + HUMAN OS</span>
-      </div>
-
-      <!-- EXACT BRAND HEADLINE PRESERVED -->
-      <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-extrabold text-white tracking-tight leading-[1.05] uppercase drop-shadow-[0_4px_24px_rgba(6,15,44,0.48)] mb-5">
-        Vision To Power<br/>
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-white to-amber-200">Global Talent &amp; Business</span>
-      </h1>
-
-      <!-- UPGRADED EXECUTIVE COPY -->
-      <p class="text-sm sm:text-lg lg:text-[19px] text-white/95 font-normal max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_12px_rgba(6,15,44,0.5)] mb-8">
-        The AI-accelerated workforce partner for <strong class="text-white font-bold">Enterprise IT</strong>, <strong class="text-white font-bold">Core Engineering &amp; BIM</strong>, and <strong class="text-white font-bold">Pan-India Corporate Leadership</strong>&mdash;combining <span class="text-cyan-200 font-semibold">AI sourcing speed with human technical vetting</span>, SI Verified anti-proxy scorecards, and <span class="text-amber-200 font-semibold">Zero-Login Client Hiring Rooms</span> within 24&ndash;48 hours.
-      </p>
-
-      <!-- PRIMARY ACTION BUTTONS -->
-      <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-        <a href="#hire" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-corp-plum to-pink-600 hover:from-corp-plumHover hover:to-pink-500 text-white text-xs font-bold uppercase tracking-[0.14em] shadow-xl shadow-fuchsia-950/35 transition">
-          Submit Hiring Requirement &rarr;
-        </a>
-        <a href="#mandates" class="px-7 py-3.5 rounded-full bg-slate-900/45 hover:bg-slate-900/65 backdrop-blur-md border border-white/35 text-white text-xs font-bold uppercase tracking-[0.14em] transition">
-          Explore Active Mandates
-        </a>
-        <a href="client-room.html" class="px-6 py-3.5 rounded-full bg-amber-400/20 hover:bg-amber-400/35 backdrop-blur-md border border-amber-300/60 text-amber-100 text-xs font-bold uppercase tracking-[0.14em] transition">
-          Live Client Room
-        </a>
-      </div>
-
-      <!-- TRUST PROOF STRIP -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] sm:text-xs font-semibold text-white/95 drop-shadow">
-        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-300 font-bold">&#10003;</span> AI Speed + Human Calibration</span>
-        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-300 font-bold">&#10003;</span> SI Verified Anti-Proxy Vetting</span>
-        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-300 font-bold">&#10003;</span> 48-Hour Shortlist SLA</span>
-      </div>
-    </div>
-
-    <!-- HEADFIELD-STYLE 30-SECOND LIVE HIGHLIGHT & SUBTITLE CONTROLLER -->
-    <div class="absolute bottom-14 sm:bottom-20 lg:bottom-24 inset-x-0 z-30 px-4 sm:px-6">
-      <div class="max-w-5xl mx-auto rounded-2xl bg-[#0B1C47]/70 backdrop-blur-xl border border-white/25 shadow-2xl px-4 py-3 sm:px-5 sm:py-3.5">
-
-        <!-- Live Subtitle + AI/Human Context Row -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-white/15">
-          <div class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
-            <span id="reelStageChip" class="shrink-0 px-2.5 py-0.5 rounded-full bg-cyan-400 text-[#08163B] text-[10px] font-extrabold uppercase tracking-wider">
-              01 &bull; Calibration
-            </span>
-            <p id="reelSubtitleText" class="text-xs sm:text-[13.5px] font-semibold text-white leading-snug">
-              Aligning on hiring specs, real market rates &amp; 48-hour SLA with our delivery leads.
-            </p>
+        <!-- Left: Exact Brand Headline & Crisp Positioning -->
+        <div class="max-w-3xl text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/45 backdrop-blur-md border border-white/25 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-200 mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            USA (W2 &bull; C2C &bull; 1099 &bull; C2H) &bull; Dubai (UAE) &bull; Pan-India
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="reelAiTag" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold text-cyan-200">
-              AI + Human: Day-1 JD &amp; Rate Audit
-            </span>
-            <span id="reelTimer" class="font-mono text-[11px] font-bold text-slate-200 px-2 py-0.5 rounded bg-white/10">00:00 / 00:30</span>
-            <button type="button" id="reelToggleBtn" onclick="toggleHeroReel()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[10px] font-bold uppercase tracking-wider transition">
-              Pause
-            </button>
-          </div>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.06] uppercase drop-shadow-[0_3px_18px_rgba(6,11,34,0.6)]">
+            Vision To Power<br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-white to-amber-200">Global Talent &amp; Business</span>
+          </h1>
+
+          <p class="mt-3.5 text-sm sm:text-base text-slate-100/95 font-normal max-w-2xl leading-relaxed drop-shadow-[0_2px_10px_rgba(6,11,34,0.65)]">
+            Precision hiring across <strong class="text-white font-semibold">Enterprise IT</strong>, <strong class="text-white font-semibold">Core Engineering &amp; BIM</strong>, and <strong class="text-white font-semibold">Pan-India Corporate Leadership</strong>&mdash;delivered with SI Verified anti-proxy scorecards &amp; Zero-Login Client Rooms within 24&ndash;48 hours.
+          </p>
         </div>
 
-        <!-- 5-Scene Interactive 30s Progress Bar -->
-        <div class="grid grid-cols-5 gap-1.5 sm:gap-2.5 pt-2.5">
-          <button type="button" onclick="jumpHeroScene(0)" data-reel-btn="0" class="group text-left focus:outline-none">
-            <div class="h-1.5 w-full rounded-full bg-white/20 overflow-hidden mb-1">
-              <div class="reel-bar h-full rounded-full bg-cyan-300" data-reel-bar="0" style="width:0%"></div>
-            </div>
-            <div class="text-[9.5px] sm:text-[10.5px] font-bold text-white/95 truncate group-hover:text-cyan-200">01 Calibration</div>
-          </button>
-
-          <button type="button" onclick="jumpHeroScene(1)" data-reel-btn="1" class="group text-left focus:outline-none">
-            <div class="h-1.5 w-full rounded-full bg-white/20 overflow-hidden mb-1">
-              <div class="reel-bar h-full rounded-full bg-emerald-300" data-reel-bar="1" style="width:0%"></div>
-            </div>
-            <div class="text-[9.5px] sm:text-[10.5px] font-bold text-white/80 truncate group-hover:text-cyan-200">02 India Hub</div>
-          </button>
-
-          <button type="button" onclick="jumpHeroScene(2)" data-reel-btn="2" class="group text-left focus:outline-none">
-            <div class="h-1.5 w-full rounded-full bg-white/20 overflow-hidden mb-1">
-              <div class="reel-bar h-full rounded-full bg-sky-300" data-reel-bar="2" style="width:0%"></div>
-            </div>
-            <div class="text-[9.5px] sm:text-[10.5px] font-bold text-white/80 truncate group-hover:text-cyan-200">03 USA IT</div>
-          </button>
-
-          <button type="button" onclick="jumpHeroScene(3)" data-reel-btn="3" class="group text-left focus:outline-none">
-            <div class="h-1.5 w-full rounded-full bg-white/20 overflow-hidden mb-1">
-              <div class="reel-bar h-full rounded-full bg-amber-300" data-reel-bar="3" style="width:0%"></div>
-            </div>
-            <div class="text-[9.5px] sm:text-[10.5px] font-bold text-white/80 truncate group-hover:text-cyan-200">04 Dubai BIM</div>
-          </button>
-
-          <button type="button" onclick="jumpHeroScene(4)" data-reel-btn="4" class="group text-left focus:outline-none">
-            <div class="h-1.5 w-full rounded-full bg-white/20 overflow-hidden mb-1">
-              <div class="reel-bar h-full rounded-full bg-teal-300" data-reel-bar="4" style="width:0%"></div>
-            </div>
-            <div class="text-[9.5px] sm:text-[10.5px] font-bold text-white/80 truncate group-hover:text-cyan-200">05 Client Win</div>
-          </button>
+        <!-- Right: Clean Direct Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 shrink-0 lg:pb-1">
+          <a href="#hire" class="px-6 py-3 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-[0.12em] shadow-xl transition whitespace-nowrap">
+            Submit Requirement &rarr;
+          </a>
+          <a href="#mandates" class="px-5 py-3 rounded-full bg-slate-900/50 hover:bg-slate-900/70 backdrop-blur-md border border-white/35 text-white text-xs font-bold uppercase tracking-[0.12em] transition whitespace-nowrap">
+            Active Mandates
+          </a>
+          <a href="client-room.html" class="px-5 py-3 rounded-full bg-amber-400/20 hover:bg-amber-400/35 backdrop-blur-md border border-amber-300/60 text-amber-100 text-xs font-bold uppercase tracking-[0.12em] transition whitespace-nowrap">
+            Client Room
+          </a>
         </div>
+
       </div>
     </div>
 
-    <!-- SWEEPING ORGANIC WHITE WAVE -->
+    <!-- Sweeping White Bottom Wave -->
     <div class="absolute bottom-0 left-0 right-0 z-20 leading-none pointer-events-none">
       <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="w-full h-16 sm:h-24 lg:h-32 fill-white">
-        <path d="M0,58 C280,10 520,148 840,122 C1100,100 1280,22 1440,90 L1440,160 L0,160 Z"></path>
+        <path d="M0,56 C280,8 520,145 840,120 C1100,98 1280,20 1440,88 L1440,160 L0,160 Z"></path>
       </svg>
     </div>
   </section>
@@ -700,7 +564,7 @@
         class="absolute inset-0 w-full h-full object-cover object-center"
         loading="lazy"
       />
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/35 via-slate-900/25 to-slate-950/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/30 via-slate-900/20 to-slate-950/55"></div>
 
       <div class="pointer-events-none hidden md:block absolute top-16 right-[28%] w-52 h-44 blob-magenta opacity-75 mix-blend-multiply"></div>
       <div class="pointer-events-none hidden md:block absolute top-8 right-[6%] w-64 h-64 blob-teal opacity-65"></div>
@@ -708,12 +572,12 @@
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex justify-end">
         <div class="max-w-xl bg-slate-950/60 backdrop-blur-md border border-white/20 rounded-2xl p-8 sm:p-10 text-white shadow-2xl">
-          <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-300 mb-3">Human-First Recruiting + AI Precision</div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-300 mb-3">Human-First Recruiting</div>
           <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
             Heading Ahead<br/>In Every Domain
           </h2>
           <p class="text-sm sm:text-base text-slate-100 font-light leading-relaxed mb-6">
-            Great companies aren&rsquo;t built by algorithms alone—they are built by motivated people placed in roles where they genuinely thrive. We pair AI sourcing speed with human technical judgment across Enterprise IT, Core Engineering, and India Corporate teams.
+            Great companies are built by motivated people placed in roles where they genuinely thrive. From Enterprise IT and Core Engineering to India Corporate teams, our sourcing pods treat every hire as a long-term partnership.
           </p>
           <a href="#divisions" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-corp-navy hover:bg-cyan-50 text-xs font-extrabold uppercase tracking-wider transition">
             Explore Our 3 Divisions &rarr;
@@ -764,7 +628,7 @@
             </div>
             <div>
               <h3 class="font-bold text-slate-900 text-base mb-1">&ldquo;SI Verified&rdquo; Anti-Proxy Vetting</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">Live camera ID checks, 90-second AI Skill-Proof scoring, and practitioner technical calibration on every submittal.</p>
+              <p class="text-xs text-slate-500 leading-relaxed">Live camera ID checks, 60-second unedited project intros, and practitioner technical calibration on every submittal.</p>
             </div>
           </div>
 
@@ -773,8 +637,8 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <div>
-              <h3 class="font-bold text-slate-900 text-base mb-1">Joining Certainty &amp; Counter-Offer Shield</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">Honest Green / Amber / Red notice, buyout, relocation, and competing-offer protection to stop post-offer drop-offs.</p>
+              <h3 class="font-bold text-slate-900 text-base mb-1">Joining Certainty &amp; Risk Meter</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">Honest Green / Amber / Red notice, buyout, relocation, and competing-offer scoring to stop post-offer drop-offs.</p>
             </div>
           </div>
 
@@ -784,7 +648,7 @@
             </div>
             <div>
               <h3 class="font-bold text-slate-900 text-base mb-1">Pre-Search Market Reality Pulse</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">Day-1 salary/rate reality audits and 1-page blind scorecards so hiring managers decide in 20 seconds.</p>
+              <p class="text-xs text-slate-500 leading-relaxed">Day-1 salary/rate reality checks and 1-page blind scorecards so hiring managers decide in 20 seconds.</p>
             </div>
           </div>
         </div>
@@ -800,8 +664,8 @@
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Delivering across Enterprise IT, Core Mechanical/Civil/BIM/Electrical Engineering, and India Corporate Non-Tech.</p>
         </div>
         <div>
-          <h3 class="font-bold text-slate-900 text-lg mb-2">Value through AI + practitioner skill</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Combining Tier-1 US MSP delivery discipline with AI-assisted sourcing, blind resume formatting, and cloud ATS workflows.</p>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">Value through real practitioner skill</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Combining Tier-1 US MSP delivery discipline with modern Boolean/X-Ray sourcing and cloud ATS workflows.</p>
         </div>
       </div>
     </div>
@@ -822,7 +686,7 @@
           <img src="https://images.pexels.com/photos/12899156/pexels-photo-12899156.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Software developer working in office" class="w-full h-full object-cover" loading="lazy" />
           <div class="absolute inset-0 bg-slate-950/60 group-hover:bg-corp-navy/75 transition flex flex-col items-center justify-center p-5 text-center">
             <span class="font-display text-xl font-bold text-white">Enterprise IT &amp; Cloud</span>
-            <span class="text-xs text-cyan-200 mt-1 opacity-90">Full-Stack &bull; DevOps &bull; SAP &bull; AI/Data</span>
+            <span class="text-xs text-cyan-200 mt-1 opacity-90">Full-Stack &bull; DevOps &bull; SAP &bull; Cloud &amp; Data</span>
           </div>
         </div>
 
@@ -889,7 +753,7 @@
               <ul class="space-y-2.5 text-sm text-slate-700">
                 <li class="flex items-start gap-2.5"><span class="text-corp-teal font-bold">&#10003;</span><span><strong>Software &amp; Full-Stack:</strong> Java, .NET, Python, React, Angular, Node.js, Go, Mobile</span></li>
                 <li class="flex items-start gap-2.5"><span class="text-corp-teal font-bold">&#10003;</span><span><strong>Cloud, DevOps &amp; SRE:</strong> AWS, Azure, GCP, Kubernetes, Terraform, CI/CD</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-corp-teal font-bold">&#10003;</span><span><strong>Data, AI &amp; Analytics:</strong> Data Engg, Snowflake, Databricks, GenAI/LLMs, ML</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-corp-teal font-bold">&#10003;</span><span><strong>Data &amp; Analytics:</strong> Data Engg, Snowflake, Databricks, Power BI, Data Platforms</span></li>
                 <li class="flex items-start gap-2.5"><span class="text-corp-teal font-bold">&#10003;</span><span><strong>ERP &amp; Cloud Apps:</strong> SAP S/4HANA, Salesforce, ServiceNow, Oracle, Workday</span></li>
                 <li class="flex items-start gap-2.5"><span class="text-corp-teal font-bold">&#10003;</span><span><strong>Cybersecurity &amp; QA:</strong> IAM, SOC, AppSec, Selenium/Playwright, Infra</span></li>
               </ul>
@@ -1311,7 +1175,7 @@
           <h4 class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-white mb-4">Divisions</h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
             <li><a href="#divisions" class="hover:text-cyan-300 transition">Enterprise IT &amp; Cloud</a></li>
-            <li><a href="#divisions" class="hover:text-cyan-300 transition">Data, AI &amp; SAP ERP</a></li>
+            <li><a href="#divisions" class="hover:text-cyan-300 transition">Data, Cloud &amp; SAP ERP</a></li>
             <li><a href="#divisions" class="hover:text-cyan-300 transition">Core Engineering &amp; BIM</a></li>
             <li><a href="#divisions" class="hover:text-cyan-300 transition">India Non-Tech Corporate</a></li>
           </ul>
@@ -1472,113 +1336,40 @@
     window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
     updateHeaderOnScroll();
 
-    // =========================================================================
-    // 30-SECOND 5-SCENE GLOBAL HIGHLIGHT REEL ENGINE (6s per Scene = 30s Loop)
-    // =========================================================================
-    (function initHeroHighlightReel() {
-      const SCENE_MS = 6000;
-      const TOTAL_MS = SCENE_MS * 5; // 30,000 ms
-      const REEL_DATA = [
-        {
-          chip: '01 • Calibration',
-          chipCls: 'bg-cyan-400 text-[#08163B]',
-          subtitle: 'Step 1 — Aligning on exact hiring specs, real market rates & 48-hour SLA before sourcing starts.',
-          aiTag: 'AI + Human: Day-1 JD & Rate Audit'
-        },
-        {
-          chip: '02 • India Hub',
-          chipCls: 'bg-emerald-400 text-[#08163B]',
-          subtitle: 'Step 2 — India delivery hub pairs AI auto-sourcing with live human screening & 90s Anti-Proxy Skill-Proof.',
-          aiTag: 'AI + Human: Skill-Proof + Digital RTR'
-        },
-        {
-          chip: '03 • USA IT Desk',
-          chipCls: 'bg-sky-400 text-[#08163B]',
-          subtitle: 'Step 3 — USA Enterprise IT desk delivering pre-vetted Cloud, AI, SAP & Full-Stack talent (W2 / C2C / 1099 / C2H).',
-          aiTag: 'USA MSP: VMS Blind Branded Resumes'
-        },
-        {
-          chip: '04 • Dubai BIM',
-          chipCls: 'bg-amber-300 text-[#08163B]',
-          subtitle: 'Step 4 — Dubai & UAE engineering desk vetting AutoCAD, Revit BIM, STAAD-Pro & EPC leaders for fast GCC mobilization.',
-          aiTag: 'Dubai / UAE: Engineer-Led Calibration'
-        },
-        {
-          chip: '05 • Client Win',
-          chipCls: 'bg-teal-300 text-[#08163B]',
-          subtitle: 'Step 5 — Zero-Login Client Hiring Rooms, 1-click interview approval & Counter-Offer Shield for Day-1 joining.',
-          aiTag: 'Outcome: Fast Approvals • Satisfied Clients'
-        }
+    // Seamless Continuous Hero Video Playlist (Auto-Starts Immediately, Zero Clicking)
+    (function initContinuousHeroVideo() {
+      const vid = document.getElementById('heroVideo');
+      if (!vid) return;
+
+      const CLIPS = [
+        'https://assets.mixkit.co/videos/4547/4547-720.mp4',
+        'https://assets.mixkit.co/videos/4661/4661-720.mp4'
       ];
+      let clipIdx = 0;
 
-      let elapsedMs = 0;
-      let activeIdx = -1;
-      let isPaused = false;
-      let lastTs = performance.now();
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.play().catch(() => {});
 
-      const layers = document.querySelectorAll('#heroSceneStack .hero-scene-layer');
-      const bars = document.querySelectorAll('.reel-bar');
-      const chipEl = document.getElementById('reelStageChip');
-      const subEl = document.getElementById('reelSubtitleText');
-      const aiEl = document.getElementById('reelAiTag');
-      const timerEl = document.getElementById('reelTimer');
-      const toggleBtn = document.getElementById('reelToggleBtn');
+      vid.addEventListener('ended', function () {
+        clipIdx = (clipIdx + 1) % CLIPS.length;
+        vid.style.opacity = '0.35';
+        setTimeout(() => {
+          vid.src = CLIPS[clipIdx];
+          vid.load();
+          vid.play().catch(() => {});
+          vid.style.opacity = '1';
+        }, 250);
+      });
 
-      function applyScene(idx) {
-        if (idx === activeIdx) return;
-        activeIdx = idx;
-        layers.forEach((layer, i) => {
-          layer.classList.toggle('is-active', i === idx);
-          const v = layer.querySelector('video');
-          if (v) {
-            v.muted = true;
-            if (i === idx) v.play().catch(() => {});
-          }
-        });
-        const meta = REEL_DATA[idx];
-        if (chipEl) {
-          chipEl.textContent = meta.chip;
-          chipEl.className = `shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${meta.chipCls}`;
+      vid.addEventListener('error', function () {
+        if (clipIdx === 0 && CLIPS.length > 1) {
+          clipIdx = 1;
+          vid.src = CLIPS[1];
+          vid.load();
+          vid.play().catch(() => {});
         }
-        if (subEl) subEl.textContent = meta.subtitle;
-        if (aiEl) aiEl.textContent = meta.aiTag;
-      }
-
-      window.jumpHeroScene = function (idx) {
-        elapsedMs = idx * SCENE_MS;
-        applyScene(idx);
-      };
-
-      window.toggleHeroReel = function () {
-        isPaused = !isPaused;
-        if (toggleBtn) toggleBtn.textContent = isPaused ? 'Play' : 'Pause';
-      };
-
-      function tick(now) {
-        const dt = Math.min(now - lastTs, 120);
-        lastTs = now;
-        if (!isPaused) {
-          elapsedMs = (elapsedMs + dt) % TOTAL_MS;
-        }
-        const idx = Math.floor(elapsedMs / SCENE_MS);
-        const localPct = ((elapsedMs % SCENE_MS) / SCENE_MS) * 100;
-        applyScene(idx);
-
-        bars.forEach((b, i) => {
-          if (i < idx) b.style.width = '100%';
-          else if (i === idx) b.style.width = localPct.toFixed(1) + '%';
-          else b.style.width = '0%';
-        });
-
-        if (timerEl) {
-          const sec = Math.floor(elapsedMs / 1000);
-          timerEl.textContent = `00:${String(sec).padStart(2, '0')} / 00:30`;
-        }
-        requestAnimationFrame(tick);
-      }
-
-      applyScene(0);
-      requestAnimationFrame(tick);
+      });
     })();
 
     // Fallback Evergreen Mandates (only used if cloud table is empty)
