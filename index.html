@@ -76,12 +76,12 @@
       overflow-x: hidden;
     }
 
-    /* Sticky Header Scroll Transition (Subtle Top Tint over Bright Video -> Crisp White on Scroll) */
+    /* Sticky Header Scroll Transition (Transparent over Bright Video -> Crisp White on Scroll) */
     #mainHeader {
       transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     }
     #mainHeader.header-transparent {
-      background: linear-gradient(180deg, rgba(11, 22, 56, 0.65) 0%, rgba(11, 22, 56, 0.12) 100%);
+      background: linear-gradient(180deg, rgba(11, 22, 56, 0.58) 0%, rgba(11, 22, 56, 0.10) 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     #mainHeader.header-solid {
@@ -90,14 +90,14 @@
       border-bottom: 1px solid #E2E8F0;
       box-shadow: 0 4px 20px -4px rgba(15, 33, 86, 0.08);
     }
-    #mainHeader.header-transparent .nav-link { color: rgba(255, 255, 255, 0.96); text-shadow: 0 1px 6px rgba(6,11,34,0.4); }
+    #mainHeader.header-transparent .nav-link { color: rgba(255, 255, 255, 0.96); text-shadow: 0 1px 6px rgba(6,11,34,0.35); }
     #mainHeader.header-transparent .nav-link:hover { color: #38BDF8; }
     #mainHeader.header-transparent .brand-primary { color: #FFFFFF; }
-    #mainHeader.header-transparent .brand-sub { color: rgba(241, 245, 249, 0.9); }
-    #mainHeader.header-transparent .cv-btn { color: #FFFFFF; border-color: rgba(255,255,255,0.6); background: rgba(15, 33, 86, 0.25); }
-    #mainHeader.header-transparent .cv-btn:hover { background: rgba(255,255,255,0.2); border-color: #FFFFFF; }
+    #mainHeader.header-transparent .brand-sub { color: rgba(241, 245, 249, 0.88); }
+    #mainHeader.header-transparent .cv-btn { color: #FFFFFF; border-color: rgba(255,255,255,0.55); background: rgba(15, 33, 86, 0.22); }
+    #mainHeader.header-transparent .cv-btn:hover { background: rgba(255,255,255,0.16); border-color: #FFFFFF; }
     #mainHeader.header-transparent .mobile-toggle { color: #FFFFFF; }
-    #mainHeader.header-transparent .nav-divider { background-color: rgba(255, 255, 255, 0.35); }
+    #mainHeader.header-transparent .nav-divider { background-color: rgba(255, 255, 255, 0.30); }
 
     #mainHeader.header-solid .nav-link { color: #1E293B; }
     #mainHeader.header-solid .nav-link:hover { color: #0E7490; }
@@ -108,53 +108,21 @@
     #mainHeader.header-solid .mobile-toggle { color: #0F2156; }
     #mainHeader.header-solid .nav-divider { background-color: #CBD5E1; }
 
-    /* Seamless 5-Visual Pure Video Showcase (Zero Flash Crossfade, Full Daylight Clarity) */
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      transition: opacity 0.95s ease-in-out;
-      will-change: opacity;
+    /* Subtle Ken Burns motion on Hero fallback photo */
+    @keyframes subtleZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
     }
-    .hero-media {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: brightness(1.06) contrast(1.03) saturate(1.05);
+    .hero-fallback-motion {
+      animation: subtleZoom 22s ease-in-out infinite alternate;
     }
 
-    @keyframes camDriftRight {
-      0% { transform: scale(1.02) translate3d(-1.6%, 0, 0); }
-      100% { transform: scale(1.10) translate3d(1.6%, -0.6%, 0); }
-    }
-    @keyframes camDriftLeft {
-      0% { transform: scale(1.03) translate3d(1.6%, 0, 0); }
-      100% { transform: scale(1.11) translate3d(-1.6%, -0.6%, 0); }
-    }
-    @keyframes camZoomIn {
-      0% { transform: scale(1.00) translate3d(0, 0, 0); }
-      100% { transform: scale(1.09) translate3d(0, -0.8%, 0); }
-    }
-    .motion-right { animation: camDriftRight 6.5s ease-in-out infinite alternate; }
-    .motion-left  { animation: camDriftLeft 6.5s ease-in-out infinite alternate; }
-    .motion-zoom  { animation: camZoomIn 6.5s ease-in-out infinite alternate; }
-
-    /* Minimal Top/Bottom Edge Feather Only — Center of Video Stays 100% Clear & Bright */
-    .video-edge-feather {
-      background: linear-gradient(
-        180deg,
-        rgba(11, 22, 56, 0.36) 0%,
-        rgba(11, 22, 56, 0.00) 22%,
-        rgba(11, 22, 56, 0.00) 80%,
-        rgba(11, 22, 56, 0.32) 100%
-      );
-    }
-
-    #heroLiveCaption {
-      transition: opacity 0.3s ease;
+    /* Balanced Luminous Glow Overlay (Preserves Bright Daylight Video & Text Contrast) */
+    .hero-glow-overlay {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(251, 191, 36, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 48%, rgba(11, 22, 56, 0.44) 0%, rgba(11, 22, 56, 0.24) 60%, rgba(11, 22, 56, 0.50) 100%);
     }
 
     /* Organic Blob Mask for Vision & Mission Real Human Photos */
@@ -319,155 +287,71 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- 1A. PURE FULL-BLEED AUTO-PLAYING VISUAL SHOWCASE (NO TEXT ON VIDEO)   -->
-  <!--     5 Scenes x 6 Seconds = 30-Second Seamless Loop                    -->
-  <!--     Drop local MP4s into videos/ folder anytime to auto-upgrade!      -->
+  <!-- 1. BRIGHT GLOWING DISCUSSION VIDEO HERO + CENTERED HEADLINE           -->
   <!-- ===================================================================== -->
-  <section aria-label="Global Staffing Showcase Reel" class="relative h-[66vh] sm:h-[76vh] min-h-[430px] max-h-[760px] w-full overflow-hidden bg-slate-900">
+  <section class="relative min-h-[88vh] sm:min-h-[92vh] flex items-center justify-center overflow-hidden bg-corp-navy">
+    <img
+      src="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      alt="Dedicated corporate staffing and engineering discussion"
+      class="absolute inset-0 w-full h-full object-cover hero-fallback-motion brightness-[1.12] contrast-[1.04]"
+    />
 
-    <!-- SCENE 0 (00–06s): 4-Person Boardroom Discussion Live Video -->
-    <div class="hero-slide" data-slide="0" style="opacity: 1; z-index: 2;">
-      <video
-        id="heroDiscussionVideo"
-        src="https://assets.mixkit.co/videos/4547/4547-720.mp4"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=1600"
-        class="hero-media"
-      ></video>
-    </div>
+    <!-- Single Seamless Discussion Video Only (Brightened for Natural Glow) -->
+    <video
+      id="heroVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      class="absolute inset-0 w-full h-full object-cover brightness-[1.15] contrast-[1.04] saturate-[1.06]"
+    >
+      <source src="https://assets.mixkit.co/videos/4547/4547-720.mp4" type="video/mp4" />
+    </video>
 
-    <!-- SCENE 1 (06–12s): India Delivery & Technical Vetting Hub -->
-    <div class="hero-slide" data-slide="1" style="opacity: 0; z-index: 1;">
-      <img
-        src="https://images.pexels.com/photos/3184431/pexels-photo-3184431.jpeg?auto=compress&cs=tinysrgb&w=1600"
-        alt="India technical recruiters calibrating candidate shortlists"
-        loading="eager"
-        class="hero-media motion-right"
-      />
-      <video
-        src="videos/india-hub.mp4"
-        autoplay muted loop playsinline preload="metadata"
-        oncanplay="this.style.display='block'"
-        class="hero-media absolute inset-0"
-        style="display: none;"
-      ></video>
-    </div>
+    <!-- Soft Light-Preserving Glow Overlay (Not Pitch Black) -->
+    <div class="absolute inset-0 hero-glow-overlay pointer-events-none"></div>
 
-    <!-- SCENE 2 (12–18s): USA Enterprise IT Desk -->
-    <div class="hero-slide" data-slide="2" style="opacity: 0; z-index: 1;">
-      <img
-        src="https://images.pexels.com/photos/12899156/pexels-photo-12899156.jpeg?auto=compress&cs=tinysrgb&w=1600"
-        alt="USA Enterprise IT software and cloud engineering workspace"
-        loading="eager"
-        class="hero-media motion-left"
-      />
-      <video
-        src="videos/usa-it.mp4"
-        autoplay muted loop playsinline preload="metadata"
-        oncanplay="this.style.display='block'"
-        class="hero-media absolute inset-0"
-        style="display: none;"
-      ></video>
-    </div>
-
-    <!-- SCENE 3 (18–24s): Dubai & UAE Core Engineering / BIM Studio -->
-    <div class="hero-slide" data-slide="3" style="opacity: 0; z-index: 1;">
-      <img
-        src="https://images.pexels.com/photos/1170412/pexels-photo-1170412.jpeg?auto=compress&cs=tinysrgb&w=1600"
-        alt="Dubai and UAE corporate engineering and BIM workspace"
-        loading="eager"
-        class="hero-media motion-right"
-      />
-      <video
-        src="videos/dubai-bim.mp4"
-        autoplay muted loop playsinline preload="metadata"
-        oncanplay="this.style.display='block'"
-        class="hero-media absolute inset-0"
-        style="display: none;"
-      ></video>
-    </div>
-
-    <!-- SCENE 4 (24–30s): Satisfied Clients & Placement Outcome -->
-    <div class="hero-slide" data-slide="4" style="opacity: 0; z-index: 1;">
-      <img
-        src="https://images.pexels.com/photos/7698814/pexels-photo-7698814.jpeg?auto=compress&cs=tinysrgb&w=1600"
-        alt="Satisfied global clients and delivery specialists celebrating successful placement"
-        loading="eager"
-        class="hero-media motion-zoom"
-      />
-      <video
-        src="videos/client-win.mp4"
-        autoplay muted loop playsinline preload="metadata"
-        oncanplay="this.style.display='block'"
-        class="hero-media absolute inset-0"
-        style="display: none;"
-      ></video>
-    </div>
-
-    <!-- Ultra-Light Edge Feather (Center Video Remains 100% Unobstructed & Bright) -->
-    <div class="absolute inset-0 video-edge-feather pointer-events-none" style="z-index: 10;"></div>
-
-    <!-- Subtle Floating Corner Caption + 5-Scene Indicator Dots (Zero Obstruction) -->
-    <div class="absolute bottom-6 left-4 right-4 sm:left-8 sm:right-8 flex items-center justify-between gap-3 pointer-events-none" style="z-index: 20;">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/25 text-[10.5px] sm:text-xs font-bold tracking-wide text-white shadow-lg">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-        <span id="heroLiveCaption">Boardroom Calibration &bull; Role Specs, Rates &amp; 48h SLA</span>
+    <!-- Centered Brand Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-20 pb-28">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/45 backdrop-blur-md border border-white/25 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-100 shadow-sm mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        USA (MSP &bull; W2/C2C/1099/C2H) &bull; Dubai (UAE) &bull; Pan-India Delivery &bull; 24&ndash;48h SLA
       </div>
 
-      <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/50 backdrop-blur-md border border-white/20">
-        <span class="reel-dot w-5 h-1.5 rounded-full bg-cyan-300 transition-all duration-300"></span>
-        <span class="reel-dot w-1.5 h-1.5 rounded-full bg-white/45 transition-all duration-300"></span>
-        <span class="reel-dot w-1.5 h-1.5 rounded-full bg-white/45 transition-all duration-300"></span>
-        <span class="reel-dot w-1.5 h-1.5 rounded-full bg-white/45 transition-all duration-300"></span>
-        <span class="reel-dot w-1.5 h-1.5 rounded-full bg-white/45 transition-all duration-300"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 1B. DEDICATED EXECUTIVE BRAND STATEMENT BAND (OFF THE VIDEO)          -->
-  <!--     Clean, High-Contrast Placement for "VISION TO POWER"              -->
-  <!-- ===================================================================== -->
-  <section class="relative bg-gradient-to-b from-white via-slate-50/80 to-white border-b border-slate-200/80 py-14 sm:py-16 lg:py-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-corp-navy/5 border border-corp-navy/15 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-corp-teal mb-5">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        USA (MSP &bull; W2 / C2C / 1099 / C2H) &bull; Dubai (UAE) &bull; Pan-India Delivery
-      </div>
-
-      <h1 class="font-display text-3xl sm:text-5xl lg:text-[62px] font-extrabold text-corp-navy tracking-tight leading-[1.06] uppercase">
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-extrabold text-white tracking-tight leading-[1.06] uppercase drop-shadow-[0_4px_24px_rgba(6,11,34,0.52)] mb-5">
         Vision To Power<br/>
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-corp-teal via-corp-navy to-corp-copper">
-          Global Talent &amp; Business
-        </span>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-white to-amber-200">Global Talent &amp; Business</span>
       </h1>
 
-      <p class="mt-5 text-sm sm:text-base lg:text-lg text-slate-600 font-normal max-w-3xl mx-auto leading-relaxed">
-        Precision recruitment across <strong class="text-corp-navy font-semibold">Enterprise IT</strong>, <strong class="text-corp-navy font-semibold">Core Engineering &amp; BIM</strong>, and <strong class="text-corp-navy font-semibold">India Corporate Leadership</strong>&mdash;delivered with SI Verified anti-proxy scorecards &amp; Zero-Login Client Hiring Rooms within 24&ndash;48 hours.
+      <p class="text-base sm:text-lg lg:text-[19px] text-white/95 font-normal max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_12px_rgba(6,11,34,0.55)] mb-8">
+        The global workforce delivery partner for <strong class="text-white font-semibold">Enterprise IT</strong>, <strong class="text-white font-semibold">Core Engineering &amp; BIM</strong>, and <strong class="text-white font-semibold">Pan-India leadership</strong>. Accelerating high-trust hiring with SI Verified anti-proxy screening, secure RTR compliance, and interactive Zero-Login Client Rooms&mdash;delivering vetted talent within <strong class="text-white font-semibold">24 to 48 hours</strong>.
       </p>
 
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-        <a href="#hire" class="px-7 py-3.5 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-[0.14em] shadow-lg shadow-corp-plum/25 transition">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#hire" class="px-7 py-3.5 rounded-full bg-corp-plum hover:bg-corp-plumHover text-white text-xs font-bold uppercase tracking-[0.14em] shadow-xl transition">
           Submit Hiring Requirement &rarr;
         </a>
-        <a href="#mandates" class="px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-corp-navy text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition">
+        <a href="#mandates" class="px-7 py-3.5 rounded-full bg-slate-900/45 hover:bg-slate-900/65 backdrop-blur-md border border-white/35 text-white text-xs font-bold uppercase tracking-[0.14em] transition">
           Explore Active Mandates
         </a>
-        <a href="client-room.html" class="px-6 py-3.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-[0.14em] transition">
+        <a href="client-room.html" class="px-6 py-3.5 rounded-full bg-amber-400/20 hover:bg-amber-400/35 backdrop-blur-md border border-amber-300/60 text-amber-100 text-xs font-bold uppercase tracking-[0.14em] transition">
           Live Client Room
         </a>
       </div>
 
-      <div class="mt-8 pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs font-semibold text-slate-600">
-        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600 font-bold">&#10003;</span> SI Verified Anti-Proxy Vetting</span>
-        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600 font-bold">&#10003;</span> 24&ndash;48 Hour Calibrated Shortlist SLA</span>
-        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600 font-bold">&#10003;</span> Zero-Login Client Hiring Rooms</span>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] sm:text-xs font-semibold text-white/95 drop-shadow">
+        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-300 font-bold">&#10003;</span> SI Verified Anti-Proxy Screening</span>
+        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-300 font-bold">&#10003;</span> 48-Hour SLA Guarantee</span>
+        <span class="inline-flex items-center gap-1.5"><span class="text-emerald-300 font-bold">&#10003;</span> Zero-Login Client Hiring Rooms</span>
       </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0 z-20 leading-none pointer-events-none">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="w-full h-20 sm:h-28 lg:h-36 fill-white">
+        <path d="M0,48 C280,0 520,145 840,118 C1100,96 1280,18 1440,86 L1440,160 L0,160 Z"></path>
+      </svg>
     </div>
   </section>
 
@@ -669,7 +553,7 @@
         class="absolute inset-0 w-full h-full object-cover object-center"
         loading="lazy"
       />
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/30 via-slate-900/20 to-slate-950/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/35 via-slate-900/25 to-slate-950/55"></div>
 
       <div class="pointer-events-none hidden md:block absolute top-16 right-[28%] w-52 h-44 blob-magenta opacity-75 mix-blend-multiply"></div>
       <div class="pointer-events-none hidden md:block absolute top-8 right-[6%] w-64 h-64 blob-teal opacity-65"></div>
@@ -681,8 +565,8 @@
           <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
             Heading Ahead<br/>In Every Domain
           </h2>
-          <p class="text-sm sm:text-base text-slate-100 font-light leading-relaxed mb-6">
-            Great companies are built by motivated people placed in roles where they genuinely thrive. From Enterprise IT and Core Engineering to India Corporate teams, our sourcing pods treat every hire as a long-term partnership.
+          <p class="text-sm sm:text-base text-slate-200 font-light leading-relaxed mb-6">
+            Great companies aren&rsquo;t built by algorithms alone—they are built by motivated people placed in roles where they genuinely thrive. From Enterprise IT and Core Engineering to India Corporate teams, our sourcing pods treat every hire as a long-term partnership.
           </p>
           <a href="#divisions" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-corp-navy hover:bg-cyan-50 text-xs font-extrabold uppercase tracking-wider transition">
             Explore Our 3 Divisions &rarr;
@@ -1441,86 +1325,15 @@
     window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
     updateHeaderOnScroll();
 
-    // =========================================================================
-    // 5-SCENE AUTO-PLAYING SHOWCASE REEL (6 SECONDS EACH = 30s CONTINUOUS LOOP)
-    // =========================================================================
-    (function initHeroShowcaseReel() {
-      const slides = Array.from(document.querySelectorAll('.hero-slide'));
-      const dots = Array.from(document.querySelectorAll('.reel-dot'));
-      const captionEl = document.getElementById('heroLiveCaption');
-      if (!slides.length) return;
-
-      const SCENES = [
-        { ms: 6000, caption: 'Boardroom Calibration • Role Specs, Rates & 48h SLA' },
-        { ms: 6000, caption: 'India Delivery Hub • Live Technical Screening & Vetting' },
-        { ms: 6000, caption: 'USA Enterprise IT Desk • Cloud, Software & MSP Staffing' },
-        { ms: 6000, caption: 'Dubai & UAE Desk • BIM, Civil, Mechanical & EPC Engineering' },
-        { ms: 6000, caption: 'Client Success • Verified Shortlists & High-Trust Placements' }
-      ];
-
-      let current = 0;
-
-      // Ensure first scene video starts playing immediately
-      const firstVid = slides[0].querySelector('video');
-      if (firstVid) {
-        firstVid.muted = true;
-        firstVid.loop = true;
-        firstVid.playsInline = true;
-        firstVid.play().catch(() => {});
+    // Ensure Hero Ambient Discussion Video Plays Continuously Without Interruptions
+    (function ensureHeroVideoPlays() {
+      const vid = document.getElementById('heroVideo');
+      if (vid) {
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.play().catch(() => {});
       }
-
-      function updateDots(activeIdx) {
-        dots.forEach((d, i) => {
-          if (i === activeIdx) {
-            d.className = 'reel-dot w-5 h-1.5 rounded-full bg-cyan-300 transition-all duration-300';
-          } else {
-            d.className = 'reel-dot w-1.5 h-1.5 rounded-full bg-white/45 transition-all duration-300';
-          }
-        });
-      }
-
-      function scheduleNext() {
-        setTimeout(() => {
-          const prevIdx = current;
-          const nextIdx = (current + 1) % slides.length;
-
-          // Keep previous slide visible underneath while next dissolves smoothly on top
-          slides[prevIdx].style.zIndex = '2';
-          slides[prevIdx].style.opacity = '1';
-
-          const nextVid = slides[nextIdx].querySelector('video');
-          if (nextVid && nextVid.readyState >= 2) {
-            try { nextVid.currentTime = 0; } catch (e) {}
-            nextVid.play().catch(() => {});
-          }
-
-          slides[nextIdx].style.zIndex = '3';
-          slides[nextIdx].style.opacity = '0';
-          void slides[nextIdx].offsetWidth;
-          slides[nextIdx].style.opacity = '1';
-
-          updateDots(nextIdx);
-          if (captionEl) {
-            captionEl.style.opacity = '0';
-            setTimeout(() => {
-              captionEl.textContent = SCENES[nextIdx].caption;
-              captionEl.style.opacity = '1';
-            }, 260);
-          }
-
-          setTimeout(() => {
-            slides[prevIdx].style.opacity = '0';
-            slides[prevIdx].style.zIndex = '1';
-            slides[nextIdx].style.zIndex = '2';
-          }, 1000);
-
-          current = nextIdx;
-          scheduleNext();
-        }, SCENES[current].ms);
-      }
-
-      updateDots(0);
-      scheduleNext();
     })();
 
     // Fallback Evergreen Mandates (only used if cloud table is empty)
