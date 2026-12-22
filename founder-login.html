@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Executive Portal | SI IT Consulting &amp; Staffing</title>
   <meta name="robots" content="noindex, nofollow" />
-  <script src="//cdn.tailwindcss.com"></script>
-  <script src="//cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link id="siFavicon" rel="icon" type="image/png" href="" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -17,9 +18,9 @@
       }
     }
   </script>
-  <link rel="preconnect" href="//fonts.googleapis.com">
-  <link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
-  <link href="//fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; color: #1E293B; background: #F8FAFC; }
     .sidebar-link { color: #CBD5E1; border-left: 3px solid transparent; }
@@ -38,109 +39,126 @@
       body:not(.si-printing-jd-audit) #printableScorecard { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; padding: 24px !important; background: #FFF !important; }
       .no-print { display: none !important; }
     }
-    /* SI Workspace Login Loader */
-#siPortalLoader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.4s ease, visibility 0.4s ease;
-}
-#siPortalLoader.is-visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-#siPortalLoader.is-hiding {
-  opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
-  visibility: hidden;
-}
-.si-loader-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
-}
-.si-loader-logo {
-  width: 78px;
-  height: 78px;
-  object-fit: contain;
-  margin-bottom: 10px;
-}
-.si-loader-si {
-  font-size: 46px;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: 0.06em;
-  color: #0b1f4d;
-}
-.si-loader-name {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #0b1f4d;
-  margin-top: 4px;
-  text-transform: uppercase;
-}
-.si-loader-tag {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  color: #0e7490;
-  text-transform: uppercase;
-  margin-top: 6px;
-}
-.si-loader-track {
-  width: 170px;
-  height: 4px;
-  border-radius: 999px;
-  background: #e2e8f0;
-  overflow: hidden;
-  margin-top: 22px;
-}
-.si-loader-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #051d47 0%, #0062cc 55%, #0ea5e9 100%);
-}
-.si-loader-fill.animate-bar {
-  animation: siBarLoad 1.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-.si-loader-status {
-  margin-top: 12px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #64748b;
-  letter-spacing: 0.04em;
-}
-@keyframes siBarLoad {
-  0%   { width: 0%; }
-  45%  { width: 62%; }
-  100% { width: 100%; }
-}
+
+    /* SI Workspace Post-Login Loader */
+    #siPortalLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #siPortalLoader.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #siPortalLoader.is-hiding {
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+      visibility: hidden;
+    }
+    .si-loader-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .si-loader-logo {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .si-loader-si {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: 0.06em;
+      color: #0b1f4d;
+    }
+    .si-loader-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #0b1f4d;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+    .si-loader-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: #0e7490;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .si-loader-track {
+      width: 176px;
+      height: 4px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 22px;
+    }
+    .si-loader-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #051d47 0%, #0062cc 55%, #0ea5e9 100%);
+    }
+    .si-loader-fill.animate-bar {
+      animation: siBarLoad 1.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .si-loader-status {
+      margin-top: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.04em;
+    }
+    @keyframes siBarLoad {
+      0%   { width: 0%; }
+      45%  { width: 64%; }
+      100% { width: 100%; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-corp-teal selection:text-white">
+
+  <!-- 0. SI POST-LOGIN WORKSPACE LOADER (Triggers After Credentials Verified) -->
+  <div id="siPortalLoader" aria-hidden="true">
+    <div class="si-loader-box">
+      <img src="" alt="SI IT Consulting Logo" class="si-brand-logo si-loader-logo" />
+      <div class="si-loader-si">SI</div>
+      <div class="si-loader-name">IT CONSULTING</div>
+      <div class="si-loader-tag">INNOVATE &bull; HIRE &bull; GROW</div>
+      <div class="si-loader-track">
+        <div id="siLoaderBarFill" class="si-loader-fill"></div>
+      </div>
+      <div id="siLoaderStatusText" class="si-loader-status">Opening Executive Workspace...</div>
+    </div>
+  </div>
 
   <!-- 1. LOGIN VIEW -->
   <section id="loginView" class="min-h-screen grid lg:grid-cols-12 bg-white">
     <div class="hidden lg:flex lg:col-span-5 bg-corp-deep text-white p-12 flex-col justify-between border-r border-slate-800">
       <div>
         <a href="index.html" class="inline-flex items-center gap-3">
-          <svg viewBox="0 0 56 56" class="w-10 h-10" fill="none"><polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#38BDF8" stroke-width="2.2"/><rect x="17" y="38" width="5" height="4" rx="1" fill="#38BDF8"/><rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#0E7490"/><rect x="34" y="33" width="5" height="9" rx="1" fill="#E2E8F0"/><text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text></svg>
-          <div class="leading-tight"><div class="text-base font-extrabold tracking-tight text-white">SI IT <span class="text-sky-400 font-semibold">CONSULTING</span></div><div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Global Staffing &amp; Talent</div></div>
+          <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-sm">
+            <img src="" alt="SI IT Consulting Logo" class="si-brand-logo w-full h-full object-contain" />
+          </div>
+          <div class="leading-tight"><div class="text-base font-extrabold tracking-tight text-white">SI IT <span class="text-sky-400 font-semibold">CONSULTING</span></div><div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Innovate &bull; Hire &bull; Grow</div></div>
         </a>
         <div class="mt-16 space-y-4">
           <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-400">Executive Workspace</div>
@@ -158,7 +176,10 @@
 
     <div class="lg:col-span-7 flex flex-col justify-between p-6 sm:p-12 bg-slate-50/50">
       <div class="flex items-center justify-between gap-3">
-        <a href="index.html" class="lg:hidden flex items-center gap-2.5"><span class="text-sm font-extrabold text-corp-navy">SI IT CONSULTING</span></a>
+        <a href="index.html" class="lg:hidden flex items-center gap-2.5">
+          <img src="" alt="SI Logo" class="si-brand-logo w-8 h-8 object-contain" />
+          <span class="text-sm font-extrabold text-corp-navy">SI IT CONSULTING</span>
+        </a>
         <div class="ml-auto flex items-center gap-2 text-xs">
           <a href="employee-login.html" class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/70 font-semibold transition">Recruiter Desk</a>
           <a href="index.html" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-corp-navy font-semibold transition">&larr; Main Website</a>
@@ -187,7 +208,9 @@
       <div>
         <div class="px-5 py-4 flex items-center justify-between border-b border-white/10">
           <a href="index.html" class="flex items-center gap-2.5">
-            <svg viewBox="0 0 56 56" class="w-9 h-9 shrink-0" fill="none"><polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="#0F2156" stroke="#38BDF8" stroke-width="2.2"/><text x="28" y="32" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">SI</text></svg>
+            <div class="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center shrink-0">
+              <img src="" alt="SI Logo" class="si-brand-logo w-full h-full object-contain" />
+            </div>
             <div class="leading-tight"><div class="text-sm font-bold text-white tracking-tight">SI IT <span class="text-sky-400">Executive</span></div><div class="text-[10px] font-medium text-slate-400 flex items-center gap-1.5 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Connected</div></div>
           </a>
           <button onclick="document.getElementById('hqNav').classList.toggle('hidden')" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-white" aria-label="Menu"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -621,6 +644,38 @@
   </div>
 
   <script>
+    // =========================================================================
+    // OFFICIAL SI LOGO (EMBEDDED DIRECTLY — ZERO BROKEN IMAGES)
+    // =========================================================================
+    const SI_LOGO_URI = "data:image/png;base64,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";
+    document.querySelectorAll('.si-brand-logo').forEach(img => { img.src = SI_LOGO_URI; });
+    const favEl = document.getElementById('siFavicon');
+    if (favEl) favEl.href = SI_LOGO_URI;
+
+    function startSILoginLoader(statusText) {
+      const loader = document.getElementById('siPortalLoader');
+      const bar = document.getElementById('siLoaderBarFill');
+      const txt = document.getElementById('siLoaderStatusText');
+      if (!loader) return;
+      if (txt && statusText) txt.textContent = statusText;
+      loader.classList.remove('is-hiding');
+      loader.classList.add('is-visible');
+      if (bar) {
+        bar.classList.remove('animate-bar');
+        void bar.offsetWidth;
+        bar.classList.add('animate-bar');
+      }
+    }
+
+    function hideSILoginLoader() {
+      const loader = document.getElementById('siPortalLoader');
+      if (!loader) return;
+      loader.classList.add('is-hiding');
+      setTimeout(() => {
+        loader.classList.remove('is-visible', 'is-hiding');
+      }, 460);
+    }
+
     const SUPABASE_URL = 'https:' + '//gncbszbmuuzgrxgcxvmn.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_TDO_8auSKMTvs9juTbnfkQ_oFQ8AFMG';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -736,10 +791,10 @@
       const { data, error } = await sb.auth.signInWithPassword({ email: document.getElementById('hqEmail').value.trim().toLowerCase(), password: document.getElementById('hqPassword').value });
       btn.disabled = false; btn.textContent = 'Sign In';
       if (error) { err.textContent = error.message; err.classList.remove('hidden'); return; }
-      await verifyFounder(data.user);
+      await verifyFounder(data.user, true);
     }
 
-    async function verifyFounder(user) {
+    async function verifyFounder(user, showLoader = false) {
       const { data: prof } = await sb.from('profiles').select('*').eq('id', user.id).single();
       if (!prof || prof.role !== 'founder') {
         await sb.auth.signOut();
@@ -747,18 +802,29 @@
         err.textContent = 'Access denied. Only authorized Co-Founders can access this portal.';
         err.classList.remove('hidden'); return;
       }
+
       founder = prof;
+      let loaderDelay = Promise.resolve();
+      if (showLoader) {
+        startSILoginLoader('Opening Executive Workspace...');
+        loaderDelay = new Promise(resolve => setTimeout(resolve, 1700));
+      }
+
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('hqApp').classList.remove('hidden');
       document.getElementById('founderNameLabel').textContent = prof.full_name;
       document.getElementById('founderEmailLabel').textContent = prof.title || prof.email;
       const fAv = document.getElementById('founderAvatar');
       if (fAv) fAv.innerHTML = prof.avatar_url ? `<img src="${esc(prof.avatar_url)}" class="w-full h-full object-cover" />` : esc((prof.full_name || 'SI').split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase());
-      await loadAll(); calcHqMargin(); setupRealtime();
+
+      await Promise.all([loadAll(), loaderDelay]);
+      calcHqMargin(); setupRealtime();
       if (window.refreshWorkspaceChat) window.refreshWorkspaceChat();
       if (window.refreshHrmsDesk) window.refreshHrmsDesk();
       if (window.refreshEmployeeEss) window.refreshEmployeeEss();
       if (window.refreshFounderBdRadar) window.refreshFounderBdRadar();
+
+      if (showLoader) hideSILoginLoader();
     }
 
     async function handleFounderLogout() {
@@ -1330,7 +1396,7 @@
 
     (async function boot() {
       const { data: { session } } = await sb.auth.getSession();
-      if (session && session.user) await verifyFounder(session.user);
+      if (session && session.user) await verifyFounder(session.user, false);
     })();
   </script>
   <script src="bulk-matcher.js"></script>
