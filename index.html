@@ -9,9 +9,16 @@
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="SI IT Consulting & Staffing | Global Talent Partner (USA, Dubai & India)" />
   <meta property="og:description" content="Precision recruitment across Enterprise IT, Core Engineering & BIM, and India Corporate roles — backed by US MSP delivery discipline and practitioner-led vetting." />
+  <meta property="og:image" content="si-intro.png" />
   <meta property="og:type" content="website" />
 
-  <!-- Preload Hero Video for Instant Start -->
+  <!-- Official Company Favicon & App Icon -->
+  <link rel="icon" type="image/png" href="si-logo.png" />
+  <link rel="apple-touch-icon" href="si-logo.png" />
+
+  <!-- Preload Brand Intro & Hero Discussion Video for Instant Zero-Lag Transition -->
+  <link rel="preload" as="image" href="si-intro.png" />
+  <link rel="preload" as="image" href="si-logo.png" />
   <link rel="preload" as="video" href="https://assets.mixkit.co/videos/4547/4547-720.mp4" type="video/mp4" />
 
   <!-- Schema.org Structured Data -->
@@ -20,6 +27,7 @@
     "@context": "https://schema.org",
     "@type": "EmploymentAgency",
     "name": "SI IT Consulting & Staffing",
+    "logo": "si-logo.png",
     "description": "Global staffing and recruitment partner specializing in Enterprise IT, Core Engineering (AutoCAD, Revit, STAAD-Pro, BIM/EPC), and India Corporate Non-Tech hiring across USA, Dubai (UAE), and India.",
     "areaServed": ["United States", "United Arab Emirates", "India"],
     "founder": [
@@ -79,6 +87,32 @@
       overflow-x: hidden;
     }
 
+    /* Brand Intro Splash Screen (Shows 1.8s Before Discussion Video) */
+    @keyframes introLogoReveal {
+      0% { opacity: 0; transform: scale(0.92); }
+      25% { opacity: 1; transform: scale(1.00); }
+      100% { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes introBarFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    #brandIntroSplash {
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+    #brandIntroSplash.splash-hide {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-reveal-img {
+      animation: introLogoReveal 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-progress-fill {
+      animation: introBarFill 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
     /* Sticky Header Scroll Transition (Airy Transparent over Glowing Video -> Crisp White on Scroll) */
     #mainHeader {
       transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
@@ -101,6 +135,7 @@
     #mainHeader.header-transparent .cv-btn:hover { background: rgba(255,255,255,0.20); border-color: #FFFFFF; }
     #mainHeader.header-transparent .mobile-toggle { color: #FFFFFF; }
     #mainHeader.header-transparent .nav-divider { background-color: rgba(255, 255, 255, 0.35); }
+    #mainHeader.header-transparent .logo-pill { background: rgba(255, 255, 255, 0.96); box-shadow: 0 4px 14px rgba(6, 11, 34, 0.28); }
 
     #mainHeader.header-solid .nav-link { color: #1E293B; }
     #mainHeader.header-solid .nav-link:hover { color: #0E7490; }
@@ -110,8 +145,9 @@
     #mainHeader.header-solid .cv-btn:hover { border-color: #0F2156; background: #F8FAFC; }
     #mainHeader.header-solid .mobile-toggle { color: #0F2156; }
     #mainHeader.header-solid .nav-divider { background-color: #CBD5E1; }
+    #mainHeader.header-solid .logo-pill { background: transparent; box-shadow: none; }
 
-    /* Clean Luminous Base Gradient While Video Buffers (Zero Unrelated Photo Flash) */
+    /* Clean Luminous Base Gradient While Video Buffers */
     .hero-glow-bg {
       background: linear-gradient(135deg, #132C6B 0%, #10497A 52%, #0E7490 100%);
     }
@@ -189,37 +225,50 @@
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-corp-plum selection:text-white">
 
-  <!-- STICKY NAVIGATION (CLEAN PUBLIC MENU — CLIENT & CANDIDATE PORTALS ONLY) -->
+  <!-- ===================================================================== -->
+  <!-- 0. OFFICIAL BRAND INTRO SPLASH (1.8 SECONDS BEFORE DISCUSSION VIDEO)  -->
+  <!-- ===================================================================== -->
+  <div id="brandIntroSplash" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center px-6">
+    <div class="w-full max-w-xl flex flex-col items-center text-center">
+      <img
+        src="si-intro.png"
+        alt="SI IT Consulting — Innovate • Hire • Grow"
+        class="intro-reveal-img w-full max-w-[460px] sm:max-w-[540px] h-auto object-contain select-none"
+        onerror="this.style.display='none'; document.getElementById('introFallbackLockup').classList.remove('hidden');"
+      />
+      <!-- Fallback if si-intro.png is not uploaded yet -->
+      <div id="introFallbackLockup" class="hidden intro-reveal-img flex flex-col items-center">
+        <img src="si-logo.png" alt="SI IT Consulting Logo" class="w-32 h-32 object-contain mb-3" />
+        <div class="font-display text-5xl font-extrabold text-corp-navy tracking-wider">SI</div>
+        <div class="font-display text-2xl font-bold text-corp-navy tracking-[0.14em] mt-1">IT CONSULTING</div>
+        <div class="text-xs font-semibold tracking-[0.22em] text-corp-teal uppercase mt-2">Innovate &bull; Hire &bull; Grow</div>
+      </div>
+
+      <!-- Subtle Sleek Loading Bar -->
+      <div class="w-40 h-1 rounded-full bg-slate-100 overflow-hidden mt-6">
+        <div class="intro-progress-fill h-full rounded-full bg-gradient-to-r from-[#051D47] via-[#0062CC] to-[#0EA5E9]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION (CLEAN PUBLIC MENU — OFFICIAL SI LOGO SET) -->
   <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 header-transparent">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 xl:gap-6">
-      <!-- SI IT Consulting Unique Hexagonal Summit Crest Logo -->
+      <!-- Official SI IT Consulting Company Logo -->
       <a href="#" class="flex items-center gap-2.5 group shrink-0">
-        <div class="relative w-10 h-10 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
-          <svg viewBox="0 0 56 56" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SI IT Consulting Logo">
-            <defs>
-              <linearGradient id="siCrestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0F2156"/>
-                <stop offset="100%" stop-color="#060D28"/>
-              </linearGradient>
-              <linearGradient id="siBorderGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#0EA5E9"/>
-                <stop offset="100%" stop-color="#D99B26"/>
-              </linearGradient>
-            </defs>
-            <polygon points="28,2 51,15 51,41 28,54 5,41 5,15" fill="url(#siCrestGrad)" stroke="url(#siBorderGrad)" stroke-width="2.2"/>
-            <polygon points="28,7 46,17.5 46,38.5 28,49 10,38.5 10,17.5" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
-            <rect x="17" y="38" width="5" height="4" rx="1" fill="#0EA5E9"/>
-            <rect x="25.5" y="35.5" width="5" height="6.5" rx="1" fill="#D99B26"/>
-            <rect x="34" y="33" width="5" height="9" rx="1" fill="#10B981"/>
-            <text x="28" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17" letter-spacing="1.2">SI</text>
-          </svg>
+        <div class="logo-pill relative w-11 h-11 rounded-xl p-1 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105">
+          <img
+            src="si-logo.png"
+            alt="SI IT Consulting & Staffing Official Logo"
+            class="w-full h-full object-contain"
+          />
         </div>
         <div class="leading-tight whitespace-nowrap">
           <div class="text-base sm:text-lg tracking-tight font-extrabold whitespace-nowrap">
             <span class="brand-primary transition-colors">SI IT</span>
             <span class="text-corp-copper font-semibold ml-1">CONSULTING</span>
           </div>
-          <div class="brand-sub text-[9.5px] font-semibold tracking-[0.16em] uppercase whitespace-nowrap transition-colors">Global Staffing &amp; Talent</div>
+          <div class="brand-sub text-[9.5px] font-semibold tracking-[0.16em] uppercase whitespace-nowrap transition-colors">Innovate &bull; Hire &bull; Grow</div>
         </div>
       </a>
 
@@ -286,11 +335,11 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- 1. BRIGHT GLOWING DISCUSSION VIDEO HERO (ZERO UNEXPECTED IMAGE FLASH) -->
+  <!-- 1. BRIGHT GLOWING DISCUSSION VIDEO HERO (STARTS RIGHT AFTER INTRO)    -->
   <!-- ===================================================================== -->
   <section class="relative min-h-[88vh] sm:min-h-[92vh] flex items-center justify-center overflow-hidden hero-glow-bg">
 
-    <!-- Single Seamless Discussion Video Only (No Fallback Image, No Poster Flash) -->
+    <!-- Single Seamless Discussion Video Only (Zero Unexpected Image Flash) -->
     <video
       id="heroVideo"
       autoplay
@@ -1138,7 +1187,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 12. COSMIC STARRY EXECUTIVE FOOTER (CLEAN — EXTERNAL PORTALS ONLY)    -->
+  <!-- 12. COSMIC STARRY EXECUTIVE FOOTER (OFFICIAL SI LOGO SET)             -->
   <!-- ===================================================================== -->
   <footer class="starry-footer text-slate-300 pt-14 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1191,17 +1240,16 @@
         </div>
 
         <div class="col-span-2 md:col-span-1 lg:text-right">
-          <div class="inline-block mb-3">
-            <svg viewBox="0 0 56 56" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="28,3 50,15.5 50,40.5 28,53 6,40.5 6,15.5" fill="#FFFFFF"/>
-              <rect x="17" y="37" width="4.5" height="4" rx="1" fill="#0E7490"/>
-              <rect x="25.5" y="34.5" width="4.5" height="6.5" rx="1" fill="#C76926"/>
-              <rect x="34" y="32" width="4.5" height="9" rx="1" fill="#10B981"/>
-              <text x="28" y="29" text-anchor="middle" fill="#0F2156" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="1">SI</text>
-            </svg>
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white p-1.5 shadow-lg mb-3">
+            <img
+              src="si-logo.png"
+              alt="SI IT Consulting Official Logo"
+              class="w-full h-full object-contain"
+            />
           </div>
           <div class="text-xs font-bold text-cyan-300">SI IT Consulting &amp; Staffing</div>
-          <div class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+          <div class="text-[10px] font-semibold tracking-widest uppercase text-slate-300 mt-0.5">Innovate &bull; Hire &bull; Grow</div>
+          <div class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
             Remote-First Global Operations<br/>
             USA &bull; Dubai (UAE) &bull; India
           </div>
@@ -1218,11 +1266,14 @@
     </div>
   </footer>
 
-  <!-- CANDIDATE APPLY MODAL (DIRECT SUPABASE CLOUD + PDF RESUME UPLOAD + CAL.COM LINK) -->
+  <!-- CANDIDATE APPLY MODAL (OFFICIAL LOGO + DIRECT SUPABASE CLOUD) -->
   <div id="applyModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto border-t-4 border-corp-plum">
       <button onclick="closeApplyModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">&times;</button>
-      <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-corp-teal">Candidate Cloud Fast-Track</div>
+      <div class="flex items-center gap-2.5 mb-1">
+        <img src="si-logo.png" alt="SI Logo" class="w-7 h-7 object-contain" />
+        <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-corp-teal">Candidate Cloud Fast-Track</div>
+      </div>
       <h3 id="applyModalTitle" class="font-display text-xl font-bold text-corp-navy mt-1">Apply for Mandate</h3>
       <p id="applyModalSub" class="text-xs text-slate-500 mb-5">Upload your PDF/DOCX resume directly into our live recruiting desk.</p>
 
@@ -1318,28 +1369,45 @@
     window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
     updateHeaderOnScroll();
 
-    // Smoothly Reveal Discussion Video Only When Ready (Zero Unexpected Image Flash)
-    (function ensureHeroVideoPlays() {
+    // =========================================================================
+    // 1.8s BRAND INTRO SPLASH -> SMOOTH HANDOFF TO DISCUSSION VIDEO
+    // =========================================================================
+    (function initIntroAndHeroVideo() {
+      const splash = document.getElementById('brandIntroSplash');
       const vid = document.getElementById('heroVideo');
-      if (!vid) return;
 
       const revealVideo = () => {
+        if (!vid) return;
         vid.classList.remove('opacity-0');
         vid.classList.add('opacity-100');
       };
 
-      vid.muted = true;
-      vid.loop = true;
-      vid.playsInline = true;
-
-      if (vid.readyState >= 2) {
-        revealVideo();
-      } else {
-        vid.addEventListener('loadeddata', revealVideo, { once: true });
-        vid.addEventListener('playing', revealVideo, { once: true });
+      if (vid) {
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        if (vid.readyState >= 2) {
+          revealVideo();
+        } else {
+          vid.addEventListener('loadeddata', revealVideo, { once: true });
+          vid.addEventListener('playing', revealVideo, { once: true });
+        }
+        // Start pre-buffering immediately behind the splash
+        vid.play().catch(() => {});
       }
 
-      vid.play().catch(() => {});
+      // Show official brand intro for 1.8 seconds, then smoothly reveal the discussion video
+      if (splash) {
+        setTimeout(() => {
+          if (vid) {
+            try { vid.currentTime = 0; } catch (e) {}
+            vid.play().catch(() => {});
+            revealVideo();
+          }
+          splash.classList.add('splash-hide');
+          setTimeout(() => splash.remove(), 700);
+        }, 1800);
+      }
     })();
 
     // Fallback Evergreen Mandates (only used if cloud table is empty)
