@@ -2,7 +2,7 @@
 // Multi-Wave Parallel Search (Serper + Tavily + Exa.ai + Firecrawl)
 // + Auto-Relaxation Loop (Targets 15-20+ Eligible Profiles per JD)
 // + Zero-Latency Role/Skill Synonym Expander + Recruiter-Noise Pre-Filter
-// + Strict Country Geo-Gate + 3-Tier AI Ranking (Gemini Auto-Failover + Groq Backup + Smart Local Ranker)
+// + Strict Country Geo-Gate + 3-Tier AI Ranking (GEMINI_MODEL #1 -> Full Flash -> Pro -> Flash-Lite -> Groq Backup)
 
 const MIN_TARGET_CANDIDATES = 15;
 const MAX_RETURN_CANDIDATES = 20;
@@ -507,15 +507,16 @@ async function discoverGeminiModels(apiKey) {
         !/(image|audio|tts|live|vision|embedding|aqa|robotics|computer|learnlm|deep-research|nano|veo|imagen)/i.test(name)
       );
 
+    // Prioritize: Latest Full Flash (tier 30) -> Latest Pro (tier 20) -> Flash-Lite backup (tier 10)
     const scoreModel = name => {
       const verMatch = name.match(/gemini-(\d+(?:\.\d+)?)/i);
       const ver = verMatch ? parseFloat(verMatch[1]) : 2.0;
       let tier = 0;
-      if (/flash-lite/i.test(name)) tier = 30;
-      else if (/flash/i.test(name)) tier = 20;
-      else if (/pro/i.test(name)) tier = 10;
-      const previewPenalty = /(preview|exp)/i.test(name) ? -0.4 : 0.2;
-      const latestBonus = /latest/i.test(name) ? 0.5 : 0;
+      if (/flash-lite/i.test(name)) tier = 10;
+      else if (/flash/i.test(name)) tier = 30;
+      else if (/pro/i.test(name)) tier = 20;
+      const previewPenalty = /(preview|exp)/i.test(name) ? -0.25 : 0.2;
+      const latestBonus = /latest/i.test(name) ? 0.4 : 0;
       return tier + ver + previewPenalty + latestBonus;
     };
 
@@ -955,19 +956,19 @@ Return STRICT JSON only:
   ]
 }`;
 
-    // --- 1. GEMINI AUTO-DISCOVERED FAILOVER ---
+    // --- 1. GEMINI MODEL PRIORITY (GEMINI_MODEL -> Latest Full Flash -> Pro -> Flash-Lite Backup) ---
     if (geminiKey && msLeft() > 2500) {
-      const discovered = await discoverGeminiModels(geminiKey);
       const envModel = cleanEnv(process.env.GEMINI_MODEL).replace(/^models\//, '');
+      const discovered = await discoverGeminiModels(geminiKey);
       const candidatesModels = [
+        envModel,
         cachedWorkingModel,
-        ...discovered,
-        envModel
+        ...discovered
       ].filter((m, i, a) => m && !deadModels.has(m) && a.indexOf(m) === i);
 
       const busyModels = [];
 
-      for (const model of candidatesModels.slice(0, 5)) {
+      for (const model of candidatesModels.slice(0, 6)) {
         if (msLeft() < 2000) break;
         try {
           const aiResp = await callGemini(model, geminiKey, rankPrompt, Math.min(8000, msLeft()));
